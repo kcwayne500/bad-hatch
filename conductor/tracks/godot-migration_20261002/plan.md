@@ -1,0 +1,75 @@
+# Implementation Plan — Godot Migration
+
+*Track ID: `godot-migration_20261002`*
+
+TDD throughout: every code task is Red (write tests, confirm failing) → Green
+(minimum implementation) → Refactor. The C# sources stay in-repo as the
+porting reference until Phase 7.
+
+## Phase 1: Documentation & Project Scaffold
+
+- [ ] Task: Update conductor docs before implementation — `tech-stack.md`
+  (Godot 4.7.2, GDScript, gd-tools, new dev commands, revised
+  "explicitly not chosen" record), `product.md` engine references,
+  `workflow.md` development-commands section
+- [ ] Task: Scaffold Godot 4.7.2 project at `godot/` (`project.godot`,
+  scenes/, scripts/, tests/), install `gd-tools-cli`, run `gd-tools init`,
+  update `.gitignore`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 2: Deterministic Primitives (TDD)
+
+- [ ] Task: Port `DeterministicRngTests` → write failing
+  `tests/test_seeded_rng.gd` → implement `scripts/sim/seeded_rng.gd`
+- [ ] Task: Port `WorldStateTests` + config/pet coverage → failing tests →
+  implement `scripts/sim/battle_config.gd`, `sim_pet.gd`, `world.gd`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 3: Battle Simulation Core (TDD)
+
+- [ ] Task: Port `MeleeAttackTests`, `MovementTests`, `DodgeTests` → failing
+  tests → implement simulator movement/attack
+- [ ] Task: Port `TargetSelectionTests`, `RetreatBehaviorTests`,
+  `ProjectileTests` → failing tests → implement targeting, retreat behavior,
+  projectiles
+- [ ] Task: Port `BattleResolutionTests`, `EventStreamTests` → failing tests →
+  implement battle resolution + event stream
+- [ ] Task: Port `BattleReportTests` → failing tests → implement
+  `scripts/sim/battle_report.gd`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 4: Raise Sim, Director, Full Determinism (TDD)
+
+- [ ] Task: Port `RaiseStateTests`, `SliceFlowTests` → failing tests →
+  implement `scripts/sim/raise_state.gd`, `slice_flow.gd`
+- [ ] Task: Port `BattleDirectorTests` → failing tests → implement
+  `scripts/sim/battle_director.gd` (event → ViewCommand mapping)
+- [ ] Task: Port `AcceptanceTests`, `DeterministicReplayTests`, `SmokeTests` →
+  full-sim acceptance + same-seed replay green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 5: Headless Sim CLI
+
+- [ ] Task: Implement headless `run`/`batch` script (JSON config, `--seed`,
+  batch balance stats) using existing `BattlePets.Cli/samples/*.json`;
+  verify outputs against the C# Cli before it is removed
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 6: Slice Presentation Parity
+
+- [ ] Task: Build SpriteFrames resources from `art/` frame sequences +
+  `manifest.json` (Hamster, Fox, FoxFrost, FoxChampion × idle/walk/attack/
+  hurt/ko; one-shot vs loop semantics)
+- [ ] Task: Port Battle scene + `BattleController` replay loop (30
+  ticks/sec), HP bars, log text
+- [ ] Task: Port Raise scene + SliceFlow panel; wire the 3-battle ladder
+  (hamster → FoxFrost → FoxChampion)
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 7: Art Scripts & Unity Removal
+
+- [ ] Task: Retarget `art/scripts/build_unity_strips.py` and
+  `recolor_variant.py` to output into the Godot project
+- [ ] Task: Delete `unity/`, `BattlePets.sln`, `BattlePets.Sim`,
+  `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
