@@ -16,7 +16,7 @@
       strips (pipeline scripts)
 - [x] Task: Write `art/scripts/recolor_variant.py` (hue-shift fox → 2
       opponents) — visual check
-- [ ] Task: `SliceAnimBuilder.cs` (editor script): builds AnimationClips +
+- [x] Task: `SliceAnimBuilder.cs` (editor script): builds AnimationClips +
       prefab per pet from strips
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
