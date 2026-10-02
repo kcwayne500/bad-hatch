@@ -69,7 +69,7 @@ porting reference until Phase 7.
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   `[2cc0b1f]`
 
-## Phase 7: Art Scripts & Unity Removal
+## Phase 7: Art Scripts & Unity Removal `[checkpoint: 32e11d7]`
 
 - [x] Task: Retarget `art/scripts/build_state_frames.py` (renamed from
   `build_unity_strips.py`) and `recolor_variant.py` to output into the Godot
