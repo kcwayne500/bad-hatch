@@ -52,11 +52,13 @@ Red → Green → Refactor per workflow.md.
         targets weakest (lowest HP) enemy — all deterministic
 - [x] Task: Implement target selection (Green) (6894f1d — pre-existing,
       verified by characterization tests)
-- [~] Task: Write failing tests for temperament retreat behavior (Red)
-  - [ ] Timid pets retreat below HP threshold; bold pets never retreat
+- [x] Task: Write failing tests for temperament retreat behavior (Red)
+      (0ee58a1)
+  - [x] Timid pets retreat below HP threshold; bold pets never retreat
         first; aggressive pets chase fleeing enemies past safe distance
-- [ ] Task: Implement retreat/hold-ground behavior (Green)
-- [ ] Task: Refactor + coverage check
+- [x] Task: Implement retreat/hold-ground behavior (Green) (0ee58a1)
+- [x] Task: Refactor + coverage check (93.6% line / 86.8% branch on
+      BattlePets.Sim, no refactor needed)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4 — Attacks, Damage & Battle Resolution
