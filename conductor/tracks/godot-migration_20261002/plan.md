@@ -22,8 +22,9 @@ porting reference until Phase 7.
 - [x] Task: Port `DeterministicRngTests` → write failing
   `tests/test_seeded_rng.gd` → implement `scripts/sim/seeded_rng.gd`
   `[19aecfd]`
-- [ ] Task: Port `WorldStateTests` + config/pet coverage → failing tests →
+- [x] Task: Port `WorldStateTests` + config/pet coverage → failing tests →
   implement `scripts/sim/battle_config.gd`, `sim_pet.gd`, `world.gd`
+  `[d4db9ce]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 3: Battle Simulation Core (TDD)
