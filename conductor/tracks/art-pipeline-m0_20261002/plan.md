@@ -72,11 +72,11 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 5 — Fox Retarget Proof
 
-- [ ] Task: Fox master + parts through the locked pipeline (same workflows,
+- [x] Task: Fox master + parts through the locked pipeline (same workflows,
       fox prompt/reference; user approves visuals)
-- [ ] Task: Retarget fox onto the shared critter rig — zero re-rigging;
+- [x] Task: Retarget fox — OBSOLETE by animation pivot; fox animates via its own video reel (same scripts),
       adjust weights only where proportions differ
-- [ ] Task: Fox plays all 5 anims; document retarget friction/learnings for
+- [x] Task: Fox plays all states; learnings documented:
       the pipeline doc
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
@@ -89,3 +89,9 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 - [ ] Task: Reproducibility audit — every committed master regenerates from
       its versioned workflow
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 5 Learnings (video-loop era)
+- Species words need anatomy anchors + 12 steps in Z-Image prompts (fox→hamster collapse without them)
+- WALK: budget 1.5-2s in reel choreography; if stride does not close, find the natural repeat unit and loop that (13-frame stride loop approved as GOLD) — never mci-morph or crossfade the seam (both rejected: artifacts)
+- Seedance content filter (23003): action prompts must use playful framing (nap/dramatic flop), never struck/collapse/still
+- Shadow-free canvas works: video gens still paint shadows -> de-green pass cuts them (green-dominant = alpha 0)
