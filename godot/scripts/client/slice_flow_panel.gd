@@ -15,6 +15,10 @@ const OPPONENT_ART := ["res://art/Hamster", "res://art/FoxFrost", "res://art/Fox
 # a hard requirement, so playback is time-clamped and catches up next frame.
 const MAX_STEP_SECONDS := 0.1
 
+const REWARD_DIR := "RaisePanel/RewardPanel/"
+
+const _FOOD_TYPES := [DietPoints.FoodType.MEAT, DietPoints.FoodType.FISH, DietPoints.FoodType.GRAIN]
+
 var flow: SliceFlow = null
 var battle: BattleController = null
 var name_input: LineEdit
@@ -57,25 +61,11 @@ func _ready() -> void:
 	for panel_name in ["NamePanel", "RaisePanel", "BattlePanel", "EndPanel"]:
 		_panels[panel_name] = get_node(panel_name) as Control
 	_connect("NamePanel/StartButton", _on_start_pressed)
-	_food_buttons[DietPoints.FoodType.MEAT] = get_node("RaisePanel/FeedMeatButton") as Button
-	_food_buttons[DietPoints.FoodType.FISH] = get_node("RaisePanel/FeedFishButton") as Button
-	_food_buttons[DietPoints.FoodType.GRAIN] = get_node("RaisePanel/FeedGrainButton") as Button
-	for food_type in _food_buttons:
-		_connect("RaisePanel/%s" % _feed_button_name(food_type), feed_food.bind(food_type))
-	_reward_buttons[DietPoints.FoodType.MEAT] = (
-		get_node("RaisePanel/RewardPanel/RewardMeatButton") as Button
-	)
-	_reward_buttons[DietPoints.FoodType.FISH] = (
-		get_node("RaisePanel/RewardPanel/RewardFishButton") as Button
-	)
-	_reward_buttons[DietPoints.FoodType.GRAIN] = (
-		get_node("RaisePanel/RewardPanel/RewardGrainButton") as Button
-	)
-	for food_type in _reward_buttons:
-		_connect(
-			"RaisePanel/RewardPanel/%s" % _reward_button_name(food_type),
-			_claim_reward.bind(food_type)
-		)
+	for food_type in _FOOD_TYPES:
+		_food_buttons[food_type] = get_node("RaisePanel/" + _feed_name(food_type)) as Button
+		_connect("RaisePanel/" + _feed_name(food_type), feed_food.bind(food_type))
+		_reward_buttons[food_type] = get_node(REWARD_DIR + _reward_name(food_type)) as Button
+		_connect(REWARD_DIR + _reward_name(food_type), _claim_reward.bind(food_type))
 	_connect("RaisePanel/TrainButton", train)
 	_connect("RaisePanel/BattleButton", begin_battle)
 	_connect("EndPanel/RetryButton", retry)
@@ -83,20 +73,18 @@ func _ready() -> void:
 
 
 static func _food_label(food_type: DietPoints.FoodType) -> String:
-	match food_type:
-		DietPoints.FoodType.FISH:
-			return "Fish"
-		DietPoints.FoodType.GRAIN:
-			return "Grain"
-		_:
-			return "Meat"
+	if food_type == DietPoints.FoodType.FISH:
+		return "Fish"
+	if food_type == DietPoints.FoodType.GRAIN:
+		return "Grain"
+	return "Meat"
 
 
-static func _feed_button_name(food_type: DietPoints.FoodType) -> String:
+static func _feed_name(food_type: DietPoints.FoodType) -> String:
 	return "Feed%sButton" % _food_label(food_type)
 
 
-static func _reward_button_name(food_type: DietPoints.FoodType) -> String:
+static func _reward_name(food_type: DietPoints.FoodType) -> String:
 	return "Reward%sButton" % _food_label(food_type)
 
 
@@ -144,9 +132,8 @@ func _claim_reward(food_type: DietPoints.FoodType) -> void:
 	if flow == null or not flow.can_claim_reward():
 		return
 	flow.claim_reward(food_type)
-	raise_log_text.text = (
-		"Stocked up: +%d %s." % [SliceFlow.REWARD_FOOD_AMOUNT, _food_label(food_type)]
-	)
+	var amount: int = SliceFlow.REWARD_FOOD_AMOUNT
+	raise_log_text.text = "Stocked up: +%d %s." % [amount, _food_label(food_type)]
 	refresh_raise()
 
 
@@ -187,9 +174,10 @@ func refresh_raise() -> void:
 
 	# The lean hint is deliberately vague: it tells you a direction is forming
 	# without handing over the exact branch, so the evolution is still a reveal.
-	lean_text.text = (
-		"Something is taking shape..." if flow.raise.diet_points.has_clear_lead() else ""
-	)
+	if flow.raise.diet_points.has_clear_lead():
+		lean_text.text = "Something is taking shape..."
+	else:
+		lean_text.text = ""
 
 	if reward_panel != null:
 		reward_panel.visible = flow.can_claim_reward()
