@@ -55,6 +55,7 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
   [checkpoint: 57ec2a7 - approved by user]
 
 ## Phase 4 — Rig & Proof Animations
+> ANIMATION PIVOT (user verdict 2026-10-02): hand-keyed 5-bone rig animation shipped (ed4a019) but rejected as 'too basic, no fluidity'. Final animation architecture: idle = code-driven squash & stretch of the master (build_idle_frames.py, deterministic, pixel-perfect); action states (walk/attack/hurt/ko) = ONE 4s video reel (Seedance, free tier) sliced by motion-spike detection, keyed (key_frames.py), looped (sprite-gen video-loop), de-greened + alpha-binarized into GIFs (build_state_gifs.py). Shadow-free master canvas prevents baked shadows. MCI/interpolation proven viable for subtle deltas only; one-gen sprite-sheet grids rejected (weak layout control). Scripts committed 4b23109.
 
 - [x] Task: Import layered hamster into Unity; build the shared ~25-bone
       critter Skeleton2D rig template + mesh deform weights (bone set
