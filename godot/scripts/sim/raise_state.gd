@@ -42,8 +42,8 @@ var species: PetConfig.Species = PetConfig.Species.FOX
 var evolution_interval: int = 0
 ## Slots spent in the current interval. Reset to 0 when an interval closes.
 var actions_taken: int = 0
-## Branch chosen at evolution; only meaningful once has_evolved() is true.
-var evolution_branch: EvolutionBranch.Branch = EvolutionBranch.Branch.POWER
+## Branch chosen at evolution, or NONE while still juvenile.
+var evolution_branch: EvolutionBranch.Branch = EvolutionBranch.Branch.NONE
 ## Evolved form's name; empty while the pet is still juvenile.
 var evolution_name: String = ""
 
@@ -77,7 +77,8 @@ func feed(food_type: DietPoints.FoodType = DietPoints.FoodType.MEAT) -> bool:
 	return true
 
 
-## Add food stock (e.g., from a round reward). Stock is never negative.
+## Add food stock (e.g., from a round reward). Callers pass a positive amount;
+## consume() is what enforces the floor at zero.
 func restock_food(food_type: DietPoints.FoodType, amount: int) -> void:
 	food_inventory.restock(food_type, amount)
 

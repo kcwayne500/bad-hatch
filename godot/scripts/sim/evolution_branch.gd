@@ -3,7 +3,10 @@ extends RefCounted
 ## Evolution branch determination and stat modifiers (spec FR2).
 ## Dominant diet wins; ties break toward species' natural lean.
 
-enum Branch { POWER, SPEED, TANK }
+## NONE is the juvenile default: it means "no branch yet", so a caller that reads
+## the branch before evolution gets a neutral value rather than a real branch
+## it might mistake for a decision.
+enum Branch { NONE, POWER, SPEED, TANK }
 
 const BRANCH_NAMES: Dictionary = {
 	Branch.POWER:
@@ -30,14 +33,10 @@ const SPECIES_LEAN: Dictionary = {
 
 
 static func determine_branch(diet_points: DietPoints, species: PetConfig.Species) -> Branch:
-	var dominant: DietPoints.FoodType = diet_points.dominant_type()
-	var total: int = diet_points.total_points()
-	if total == 0:
+	if diet_points.total_points() == 0:
 		return SPECIES_LEAN[species]
-	var dominant_points: int = diet_points.get_points(dominant)
-	if dominant_points > total * 0.5:
-		return _food_type_to_branch(dominant)
-	# No clear majority — check for tie
+	# A single food at the top wins outright. Only a tie (two or three foods
+	# sharing the max) falls through to the species lean.
 	var points_list: Array = []
 	for ft in DietPoints.FoodType.values():
 		points_list.append(diet_points.get_points(ft))
@@ -48,7 +47,6 @@ static func determine_branch(diet_points: DietPoints, species: PetConfig.Species
 			tied.append(ft)
 	if tied.size() == 1:
 		return _food_type_to_branch(tied[0])
-	# Tie — break toward species lean
 	return SPECIES_LEAN[species]
 
 
