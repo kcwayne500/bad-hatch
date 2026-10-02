@@ -19,7 +19,8 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 2 — Determinism Foundation & Tick Loop
 
-- [~] Task: Write failing tests for deterministic RNG and world state (Red)
+- [x] Task: Write failing tests for deterministic RNG and world state (Red)
+      (f498474)
   - [ ] Seeded RNG produces identical sequences for identical seeds across
         runs
   - [ ] World initializes from battle config (pets, teams, arena bounds,
