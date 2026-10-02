@@ -8,6 +8,9 @@ extends RefCounted
 
 const BASE_SEED := 20261002
 
+## Food units granted by a round reward (spec FR2).
+const REWARD_FOOD_AMOUNT := 2
+
 ## Nibbles (hamster) -> Frost (fox variant) -> Champion.
 static var ladder: Array[LadderOpponent] = [
 	LadderOpponent.new("Nibbles", PetStats.new(80.0, 8.0, 15, 1.0, 0.5, 0.0, 0.0)),
@@ -21,6 +24,8 @@ var slice_complete: bool = false
 var opponent_name: String:
 	get:
 		return ladder[battle_index].name
+## True when a won round is owed a food restock the player has not spent yet.
+var _reward_pending: bool = false
 var _base_stats: PetStats
 
 
@@ -45,4 +50,19 @@ func report_result(winner) -> bool:
 		return false
 	battle_index += 1
 	slice_complete = battle_index >= ladder.size()
+	_reward_pending = true
 	return true
+
+
+## True when the player has an unclaimed food reward from a won round.
+func can_claim_reward() -> bool:
+	return _reward_pending
+
+
+## Spend the pending reward on the chosen food type. No-op when nothing is
+## pending, so a claim can never be double-dipped.
+func claim_reward(food_type: DietPoints.FoodType) -> void:
+	if not _reward_pending:
+		return
+	raise.restock_food(food_type, REWARD_FOOD_AMOUNT)
+	_reward_pending = false

@@ -37,12 +37,12 @@
 
 ## Phase 4 — Slice Flow & Rewards (TDD, headless)
 
-- [ ] Task: Write failing tests: `SliceFlow` grants food rewards after round wins
+- [x] Task: Write failing tests: `SliceFlow` grants food rewards after round wins
       (draft-pick reward includes food stock, player picks 1 of 3)
-- [ ] Task: Implement food reward in `SliceFlow` until green
-- [ ] Task: Write failing tests: diet points persist across battles in a run
+- [x] Task: Implement food reward in `SliceFlow` until green
+- [x] Task: Write failing tests: diet points persist across battles in a run
       (feeding between rounds accumulates, evolution happens once)
-- [ ] Task: Implement diet persistence in `SliceFlow` until green
+- [x] Task: Implement diet persistence in `SliceFlow` until green
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 5 — UI Integration
