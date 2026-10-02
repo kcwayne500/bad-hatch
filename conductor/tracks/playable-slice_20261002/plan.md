@@ -12,9 +12,9 @@
 
 ## Phase 2 — Art Prep & Unity Import
 
-- [ ] Task: Export fox + hamster state frame sequences → Unity-ready sprite
+- [x] Task: Export fox + hamster state frame sequences → Unity-ready sprite
       strips (pipeline scripts)
-- [ ] Task: Write `art/scripts/recolor_variant.py` (hue-shift fox → 2
+- [x] Task: Write `art/scripts/recolor_variant.py` (hue-shift fox → 2
       opponents) — visual check
 - [ ] Task: `SliceAnimBuilder.cs` (editor script): builds AnimationClips +
       prefab per pet from strips

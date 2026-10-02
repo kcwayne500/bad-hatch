@@ -1,0 +1,37 @@
+{
+  "walk": {
+    "fps": 24.0,
+    "frames": 13,
+    "loop": true,
+    "width": 640,
+    "height": 640
+  },
+  "attack": {
+    "fps": 24.0,
+    "frames": 20,
+    "loop": true,
+    "width": 640,
+    "height": 640
+  },
+  "hurt": {
+    "fps": 24.0,
+    "frames": 22,
+    "loop": false,
+    "width": 640,
+    "height": 640
+  },
+  "ko": {
+    "fps": 24.0,
+    "frames": 28,
+    "loop": false,
+    "width": 640,
+    "height": 640
+  },
+  "idle": {
+    "fps": 0,
+    "frames": 1,
+    "loop": true,
+    "width": 640,
+    "height": 640
+  }
+}
