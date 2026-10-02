@@ -8,7 +8,7 @@ porting reference until Phase 7.
 
 ## Phase 1: Documentation & Project Scaffold
 
-- [ ] Task: Update conductor docs before implementation — `tech-stack.md`
+- [~] Task: Update conductor docs before implementation — `tech-stack.md`
   (Godot 4.7.2, GDScript, gd-tools, new dev commands, revised
   "explicitly not chosen" record), `product.md` engine references,
   `workflow.md` development-commands section
