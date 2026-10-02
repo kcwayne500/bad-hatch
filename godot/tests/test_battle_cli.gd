@@ -51,3 +51,35 @@ func test_run_batch_is_deterministic_across_invocations():
 	var first := BattleCli.run_batch(SAMPLE, 5, 300)
 	var second := BattleCli.run_batch(SAMPLE, 5, 300)
 	assert_eq(first, second)
+
+
+func test_main_rejects_missing_and_unknown_commands():
+	assert_eq(BattleCli.main([]), 1)
+	assert_eq(BattleCli.main(["frobnicate"]), 1)
+
+
+func test_main_reports_missing_options_instead_of_crashing():
+	assert_eq(BattleCli.main(["run", "--seed", "7"]), 1)
+	assert_eq(BattleCli.main(["run", "--config", SAMPLE]), 1)
+	assert_eq(BattleCli.main(["batch", "--count", "2"]), 1)
+
+
+func test_main_rejects_unusable_numbers():
+	# Silent coercion would run a deterministic seed-0 battle, or divide by
+	# zero in the win-percentage line, and still exit 0.
+	assert_eq(BattleCli.main(["run", "--config", SAMPLE, "--seed", "abc"]), 1)
+	assert_eq(BattleCli.main(["batch", "--config", SAMPLE, "--count", "0"]), 1)
+	assert_eq(BattleCli.main(["batch", "--config", SAMPLE, "--count", "many"]), 1)
+
+
+func test_main_reports_a_missing_or_malformed_config():
+	assert_eq(BattleCli.main(["batch", "--config", "res://samples/nope.json"]), 1)
+	assert_null(BattleCli.load_config("user://malformed_config.json"))
+	var file := FileAccess.open("user://malformed_config.json", FileAccess.WRITE)
+	file.store_string('{"Seed": 1, "Bounds": {"Width": 20, "Height": 10}}')
+	file.close()
+	assert_null(BattleCli.load_config("user://malformed_config.json"))
+
+
+func test_main_runs_a_batch_and_exits_zero():
+	assert_eq(BattleCli.main(["batch", "--config", SAMPLE, "--count", "2"]), 0)

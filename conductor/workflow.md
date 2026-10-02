@@ -251,6 +251,10 @@ gd-tools init          # run once from the godot/ project root
 
 ### Daily Development
 
+Run `gd-tools` from the **`godot/` project root** — from the repository root it
+fails with `project.godot not found`. Run the art and comfy commands below from
+the repository root.
+
 ```powershell
 # Run the full test suite (headless)
 gd-tools test
@@ -263,10 +267,10 @@ gd-tools lint
 gd-tools format --check
 
 # Run one battle from a JSON config (headless sim CLI)
-godot --headless --path godot --script scripts/cli/sim_cli.gd -- run --config art/samples/melee-vs-ranged.json --seed 42
+godot --headless --script res://scripts/cli/battle_cli_main.gd -- run --config res://samples/melee-vs-ranged.json --seed 42
 
 # Batch 100 seeded battles with balance stats
-godot --headless --path godot --script scripts/cli/sim_cli.gd -- batch --config art/samples/melee-vs-ranged.json --count 100
+godot --headless --script res://scripts/cli/battle_cli_main.gd -- batch --config res://samples/melee-vs-ranged.json --count 100
 
 # Art pipeline: run the comfy CLI (needs Python Scripts dir on PATH; server on 127.0.0.1:8188)
 $env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts"
@@ -287,6 +291,8 @@ py art/scripts/build_idle_frames.py   # code-driven squash & stretch idle (no AI
 ```
 
 ### Before Committing
+
+From `godot/`:
 
 ```powershell
 # Full suite green + coverage gate before every commit (workflow rule)

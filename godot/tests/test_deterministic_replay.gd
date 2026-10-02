@@ -23,7 +23,9 @@ func _command_repr(command) -> String:
 		if command.winner != null:
 			winner_key = str(BattleEnums.Team.find_key(command.winner))
 		return "BattleEnd:%d:%s" % [command.tick, winner_key]
-	return "UnknownCommand"
+	# fail() aborts the test; the empty string is never used.
+	fail("Unhandled command in replay fingerprint: %s" % command.get_class())
+	return ""
 
 
 func _reprs(commands: Array) -> Array[String]:

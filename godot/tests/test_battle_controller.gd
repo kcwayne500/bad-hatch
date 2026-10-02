@@ -3,8 +3,6 @@ extends GdToolsTest
 ## from BattleController.cs: runs the sim to completion, maps the event stream
 ## to ViewCommands, replays them at 30 ticks/sec into sprite/HP-bar/log views.
 
-const STATS := [100.0, 100.0, 15, 1.0, 0.5, 0.0, 0.0]
-
 
 func _make_controller() -> BattleController:
 	var controller := BattleController.new()
@@ -49,10 +47,10 @@ func test_replay_finishes_with_winner_and_empty_hp_for_loser():
 	assert_eq(controller.winner, BattleEnums.Team.A)
 	assert_eq(enemy[1].value, 0.0)
 	# Ported C# semantics: the loser may land one same-tick hit before the KO
-	# (pet snapshot is taken at loop start, matching C# Where()), so the
-	# winner's HP can be below max.
-	assert_lt(player[1].value, player[1].max_value)
-	assert_gt(player[1].value, 0.0)
+	# (pet snapshot is taken at loop start, matching C# Where()). The sim is
+	# fully seeded, so that hit is worth exactly 10 damage — pin the number
+	# instead of accepting any value inside a range.
+	assert_eq(player[1].value, 90.0, "Beta lands exactly one 10-damage hit on tick 1")
 	assert_true(controller.log_label.text.length() > 0, "log should show final message")
 
 
@@ -83,7 +81,7 @@ func test_playhead_gates_command_application():
 	assert_eq(player[0].animation, "walk")
 
 
-func test_oneshot_anims_retrigger_looper_anims_dedup():
+func test_loser_plays_ko_anim_and_stays_down():
 	var controller := _make_controller()
 	var frames := SpriteFramesBuilder.build("res://art/Fox")
 	var player := _make_side(frames)
@@ -107,6 +105,11 @@ func test_oneshot_anims_retrigger_looper_anims_dedup():
 
 	# The losing side should have played the ko one-shot at least once.
 	assert_true(enemy[0].animation == "ko", "loser should end in ko anim")
+	# ko is non-looping in every art manifest, so the engine fires
+	# animation_finished once it plays out. A knockout is terminal: the
+	# defeated pet must never stand back up.
+	enemy[0].animation_finished.emit()
+	assert_eq(enemy[0].animation, "ko", "a knocked-out pet must stay down")
 
 
 func test_battle_scene_plays_through_named_nodes():

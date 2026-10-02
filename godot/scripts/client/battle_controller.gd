@@ -4,10 +4,16 @@ extends Node
 ## to completion at begin(), maps the event stream to ViewCommands via
 ## BattleDirector.map(), then replays those commands at 30 ticks/sec into the
 ## registered views (AnimatedSprite2D per pet, HP bar per pet, one log label).
-## One-shot anims (attack/hurt/ko) retrigger; loopers (idle/walk) dedupe.
+## Loop semantics come from each species manifest.json: loopers (idle/walk/
+## attack) dedupe, one-shots (hurt/ko) return to idle — except ko, which is
+## terminal.
 
 const TICKS_PER_SECOND := 30.0
-const ONE_SHOT_ANIMS := ["attack", "hurt", "ko"]
+const KO_ANIM := "ko"
+
+# Sim cap for the presentation layer. Far above any slice battle, but still a
+# cap: an unresolved fight becomes a draw rather than replaying forever.
+const SIM_TICK_LIMIT := 1000
 
 var log_label: Label = null
 var finished := false
@@ -23,7 +29,7 @@ var _sides := {}
 ## Run the deterministic sim to completion and prepare the replay.
 func begin(config: BattleConfig) -> void:
 	var sim := Simulator.new(config)
-	var result := sim.run_to_completion(10000)
+	var result := sim.run_to_completion(SIM_TICK_LIMIT)
 	_events = sim.events
 	_commands = BattleDirector.map(_events)
 	_playhead = 0.0
@@ -95,15 +101,22 @@ func _play_anim(pet_id: int, anim: String) -> void:
 	if side.size() == 0:
 		return
 	var sprite: AnimatedSprite2D = side[0]
-	var is_one_shot: bool = anim in ONE_SHOT_ANIMS
-	if not is_one_shot and sprite.animation == anim and sprite.is_playing():
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim):
+		return
+	# Loop semantics live in manifest.json (SpriteFramesBuilder applies them),
+	# so ask the resource instead of keeping a second list in sync here.
+	var loops := sprite.sprite_frames.get_animation_loop(anim)
+	if loops and sprite.animation == anim and sprite.is_playing():
 		return
 	sprite.play(anim)
-	if is_one_shot:
+	if not loops:
 		if not sprite.animation_finished.is_connected(_on_one_shot_finished):
 			sprite.animation_finished.connect(_on_one_shot_finished.bind(sprite))
 
 
 func _on_one_shot_finished(sprite: AnimatedSprite2D) -> void:
-	if sprite.animation in ONE_SHOT_ANIMS:
-		sprite.play("idle")
+	# A knockout is terminal: returning the loser to idle seconds after it died
+	# would erase the decisive moment of the fight.
+	if sprite.animation == KO_ANIM:
+		return
+	sprite.play("idle")

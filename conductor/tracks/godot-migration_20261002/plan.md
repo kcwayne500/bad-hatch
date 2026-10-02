@@ -83,3 +83,22 @@ porting reference until Phase 7.
   `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore` `[32e11d7]`
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   `[32e11d7]`
+
+## Phase: Review Fixes
+
+Findings from `conductor-review` (2026-10-03). All Critical/High/Medium items
+plus the cheap Low items; the art pipeline was left untouched.
+
+- [x] Task: Fix the crash when the finished ladder is retried, clamp long
+  playback frames, and stop KO'd pets from returning to idle
+- [x] Task: Port the dropped `SimulatorTests` contract (tick 0 at construction,
+  one tick per `step()`, tick-cap draw) and re-wire `test_acceptance` to pass
+  temperament positionally (it was landing in the archetype slot)
+- [x] Task: Harden the CLI boundary — validate options, numbers and config
+  shape with readable messages instead of crashing, and cover `main()` with
+  tests
+- [x] Task: Delete the dead `RaiseController` duplicate, read loop semantics
+  from `SpriteFrames`, guard a missing art directory, fix the misleading
+  raise-panel copy and the exhausted-ladder message
+- [x] Task: Correct `conductor/workflow.md` CLI commands and add
+  `conductor/code_styleguides/gdscript.md` in place of the retired C# guide

@@ -65,7 +65,11 @@ func test_out_of_range_pets_never_attack() -> void:
 	var sim := Simulator.new(BattleConfig.new(13, ArenaBounds.new(40.0, 10.0), team_a, team_b))
 	for i in 20:
 		sim.step()
-	assert_eq(_attacked_on_team(sim, BattleEnums.Team.A).size(), 0)
+	var attacks := 0
+	for event in sim.events:
+		if event is BattleEvents.AttackedEvent:
+			attacks += 1
+	assert_eq(attacks, 0, "neither team may attack out of range")
 	assert_eq(_pet(sim, BattleEnums.Team.B).current_hp, 100.0)
 
 

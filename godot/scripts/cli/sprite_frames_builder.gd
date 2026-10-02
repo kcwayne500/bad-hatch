@@ -10,10 +10,21 @@ const STATES := ["idle", "walk", "attack", "hurt", "ko"]
 
 static func build(species_dir: String) -> SpriteFrames:
 	var frames := SpriteFrames.new()
+	if not DirAccess.dir_exists_absolute(species_dir):
+		push_error("Sprite art directory '%s' is missing." % species_dir)
+		return frames
 	var manifest_path := species_dir + "/manifest.json"
 	var manifest: Dictionary = {}
 	if FileAccess.file_exists(manifest_path):
-		manifest = JSON.parse_string(FileAccess.open(manifest_path, FileAccess.READ).get_as_text())
+		var parsed = JSON.parse_string(
+			FileAccess.open(manifest_path, FileAccess.READ).get_as_text()
+		)
+		if parsed is Dictionary:
+			manifest = parsed
+		else:
+			push_error(
+				"Sprite manifest '%s' is not a JSON object; falling back to 24 fps." % manifest_path
+			)
 	for state in STATES:
 		var state_dir: String = species_dir + "/" + state
 		var pngs := _sorted_frames(state_dir)

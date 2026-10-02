@@ -1,13 +1,8 @@
 extends GdToolsTest
-## Tests for the raise-phase presentation (RaiseController port) and the
-## playable-slice flow panel (SliceFlowPanel port): Name → Raise → Battle →
-## End, feeding/training between ladder battles, headless playthrough.
-
-const BASE_STATS := [100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0]
-
-
-func _stats() -> PetStats:
-	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)
+## Tests for the playable-slice flow panel (SliceFlowPanel port), which owns
+## the raise phase inline: Name → Raise → Battle → End, feeding/training
+## between ladder battles, headless playthrough, and the exhausted-ladder
+## state left behind once the final rung is won.
 
 
 func _make_raise_panel() -> SliceFlowPanel:
@@ -17,7 +12,7 @@ func _make_raise_panel() -> SliceFlowPanel:
 	return panel
 
 
-func test_raise_controller_paints_hunger_energy_day():
+func test_panel_paints_hunger_energy_day():
 	var raise := _make_raise_panel()
 	raise.start_game("Rusty")
 	raise.refresh_raise()
@@ -96,3 +91,35 @@ func test_defeat_shows_end_panel_with_retry():
 	panel.retry()
 	assert_eq(panel.current_panel(), "raise")
 	assert_eq(panel.end_text.text, "")
+
+
+func test_retry_after_champion_starts_a_fresh_run():
+	var panel := _make_raise_panel()
+	assert_true(panel.run_headless_playthrough().begins_with("OK:"))
+	assert_true(panel.flow.slice_complete)
+	# The ladder has no fourth rung: retrying must not walk off the end of it.
+	panel.retry()
+	assert_eq(panel.current_panel(), "raise")
+	assert_false(panel.flow.slice_complete)
+	assert_eq(panel.flow.battle_index, 0)
+
+
+func test_begin_battle_after_champion_is_a_no_op():
+	var panel := _make_raise_panel()
+	panel.run_headless_playthrough()
+	var finished_battle := panel.battle
+	panel.begin_battle()
+	assert_true(
+		panel.battle == finished_battle, "no new opponent is created once the ladder is won"
+	)
+	assert_eq(panel.current_panel(), "end", "the champion screen stays up")
+
+
+func test_long_frame_does_not_fast_forward_the_whole_battle():
+	var panel := _make_raise_panel()
+	panel.start_game("Rusty")
+	panel.begin_battle()
+	# A hitching frame must be clamped: the player has to be able to read the
+	# fight, so one 10-second frame cannot resolve a 4-second battle.
+	panel.tick(10.0)
+	assert_false(panel.battle.finished)

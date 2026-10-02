@@ -3,12 +3,25 @@ extends GdToolsTest
 ## the event stream (the contract the raising system plugs into), while any
 ## other unchanged config stays individually stable.
 
-static var _stats := PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)
-
 
 func _config(temperament: int) -> BattleConfig:
-	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", _stats, temperament)]
-	var team_b: Array[PetConfig] = [PetConfig.new("Beta", _stats)]
+	# PetStats is a mutable RefCounted handed out by reference, so each side
+	# gets its own copy — C# records were value types.
+	#
+	# GDScript has no named arguments (unlike the C# `Temperament: temperament`),
+	# so archetype, stance and temperament must all be passed positionally.
+	var team_a: Array[PetConfig] = [
+		PetConfig.new(
+			"Alpha",
+			PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0),
+			BattleEnums.Archetype.MELEE,
+			BattleEnums.Stance.NEUTRAL,
+			temperament
+		)
+	]
+	var team_b: Array[PetConfig] = [
+		PetConfig.new("Beta", PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0))
+	]
 	return BattleConfig.new(7, ArenaBounds.new(20.0, 10.0), team_a, team_b)
 
 
@@ -27,7 +40,9 @@ func _event_type_name(event) -> String:
 	for check in checks:
 		if check[0]:
 			return check[1]
-	return "UnknownEvent"
+	# fail() aborts the test; the empty string is never used.
+	fail("Unhandled event type in fingerprint: %s" % event.get_class())
+	return ""
 
 
 func _fingerprint(sim: Simulator) -> String:

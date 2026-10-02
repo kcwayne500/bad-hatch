@@ -10,6 +10,11 @@ const BATTLE_SCENE := "res://scenes/battle.tscn"
 const PLAYER_ART := "res://art/Hamster"
 const OPPONENT_ART := ["res://art/Hamster", "res://art/FoxFrost", "res://art/FoxChampion"]
 
+# Longest single playback step. A hitch (first frame, GC, alt-tab) must not
+# dump the whole command stream into one frame — following the fight at 1x is
+# a hard requirement, so playback is time-clamped and catches up next frame.
+const MAX_STEP_SECONDS := 0.1
+
 var flow: SliceFlow = null
 var battle: BattleController = null
 var name_input: LineEdit
@@ -23,6 +28,12 @@ var end_text: Label
 var _panels := {}
 var _battle_host: Node = null
 var _reported := true
+
+
+## Default starter stats for the slice (C# PlayerBaseStats). Lives with the
+## panel because it is the only caller; RaiseState owns the rules.
+static func default_base_stats() -> PetStats:
+	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)
 
 
 func _ready() -> void:
@@ -57,7 +68,7 @@ func _on_start_pressed() -> void:
 ## Begin a run. An empty/whitespace name falls back to "Rusty" (C# parity).
 func start_game(pet_name: String = "") -> void:
 	var chosen := pet_name.strip_edges() if pet_name != "" else ""
-	flow = SliceFlow.new(RaiseController.default_base_stats(), chosen if chosen != "" else "Rusty")
+	flow = SliceFlow.new(default_base_stats(), chosen if chosen != "" else "Rusty")
 	raise_log_text.text = "%s joins the arena!" % flow.raise.name
 	_show("RaisePanel")
 	refresh_raise()
@@ -78,7 +89,9 @@ func train() -> void:
 	if ok:
 		raise_log_text.text = "Training pays off (+%d power)." % RaiseState.POWER_PER_TRAIN
 	else:
-		raise_log_text.text = "Too tired to train. Feed first!"
+		# Energy has no regeneration in the slice, so feeding cannot help here —
+		# saying otherwise would send the player in circles.
+		raise_log_text.text = "%s is too tired to train. Rest is coming soon." % flow.raise.name
 	refresh_raise()
 
 
@@ -91,14 +104,16 @@ func refresh_raise() -> void:
 
 
 func begin_battle() -> void:
-	if flow == null:
+	# The ladder is finite: once every rung is won there is no next opponent, so
+	# refuse here instead of letting SliceFlow.next_battle() index past its end.
+	if flow == null or flow.slice_complete:
 		return
 	_clear_battle()
 	var packed := load(BATTLE_SCENE) as PackedScene
 	battle = packed.instantiate() as BattleController
 	_battle_host.add_child(battle)
 	var player_frames := SpriteFramesBuilder.build(PLAYER_ART)
-	var opponent_dir: String = OPPONENT_ART[mini(flow.battle_index, OPPONENT_ART.size() - 1)]
+	var opponent_dir: String = OPPONENT_ART[flow.battle_index]
 	battle.setup(player_frames, SpriteFramesBuilder.build(opponent_dir), flow.next_battle())
 	battle.log_label = battle_log_text
 	_reported = false
@@ -113,10 +128,16 @@ func _process(delta: float) -> void:
 func tick(delta: float) -> void:
 	if flow == null or battle == null or battle.finished or _reported:
 		return
-	battle.advance(delta)
+	battle.advance(minf(delta, MAX_STEP_SECONDS))
 	if not battle.finished:
 		return
 	_reported = true
+	if battle.winner == null:
+		# The sim times out into a draw; calling it a defeat would contradict
+		# the "Draw!" line already on screen.
+		end_text.text = "%s's bout ended in a draw. Try the next opponent." % flow.raise.name
+		_show("EndPanel")
+		return
 	var won := flow.report_result(battle.winner)
 	if flow.slice_complete:
 		end_text.text = "Slice complete! %s is champion of the ladder." % flow.raise.name
@@ -132,6 +153,10 @@ func tick(delta: float) -> void:
 
 func retry() -> void:
 	end_text.text = ""
+	if flow != null and flow.slice_complete:
+		# The ladder is won — a retry means a brand-new run, not another rung.
+		start_game(flow.raise.name)
+		return
 	_show("RaisePanel")
 	refresh_raise()
 
@@ -176,5 +201,8 @@ func _show(panel_name: String) -> void:
 
 func _clear_battle() -> void:
 	if battle != null:
+		# Detach first: queue_free() is deferred to end of frame, so the old
+		# sprites would keep drawing under the new battle for the rest of it.
+		_battle_host.remove_child(battle)
 		battle.queue_free()
 		battle = null
