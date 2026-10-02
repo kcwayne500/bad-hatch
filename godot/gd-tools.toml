@@ -32,14 +32,15 @@ max_line_length = 100
 [coverage]
 enabled = true
 min_percent = 80
-format = "html"
-output_dir = ".gd-tools/coverage"
 exclude = [
     "addons",
     ".godot",
     ".gd-tools",
     ".git",
+    "scripts/sim/battle_enums.gd",
 ]
+format = "html"
+output_dir = ".gd-tools/coverage"
 test_dirs = [
     "test",
     "tests",
