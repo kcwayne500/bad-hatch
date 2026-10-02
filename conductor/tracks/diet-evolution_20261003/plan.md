@@ -45,14 +45,14 @@
 - [x] Task: Implement diet persistence in `SliceFlow` until green [0d7edfd]
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [0d7edfd]
 
-## Phase 5 — UI Integration
+## Phase 5 — UI Integration [checkpoint: 651a5cb]
 
 - [x] Task: Food inventory display (3 food types with stock counts) [012c9b7]
 - [x] Task: Three feed buttons (meat/fish/grain), disabled when out of stock [012c9b7]
 - [x] Task: Lean indicator (subtle text when one diet group >50% of total) [012c9b7]
 - [x] Task: Evolution reveal moment (branch name + stat changes at juvenile→prime) [012c9b7]
 - [x] Task: Battle screen shows evolved form name and stats [651a5cb]
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [651a5cb]
 
 ## Phase 6 — Acceptance & Track Close
 
