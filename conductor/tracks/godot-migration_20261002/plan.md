@@ -15,7 +15,8 @@ porting reference until Phase 7.
 - [x] Task: Scaffold Godot 4.7.2 project at `godot/` (`project.godot`,
   scenes/, scripts/, tests/), install `gd-tools-cli`, run `gd-tools init`,
   update `.gitignore` `[ce209ba]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[ce209ba]`
 
 ## Phase 2: Deterministic Primitives (TDD) `[checkpoint: d4db9ce]`
 
@@ -25,7 +26,8 @@ porting reference until Phase 7.
 - [x] Task: Port `WorldStateTests` + config/pet coverage → failing tests →
   implement `scripts/sim/battle_config.gd`, `sim_pet.gd`, `world.gd`
   `[d4db9ce]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[d4db9ce]`
 
 ## Phase 3: Battle Simulation Core (TDD) `[checkpoint: 35d4273]`
 
@@ -38,7 +40,8 @@ porting reference until Phase 7.
   implement battle resolution + event stream `[ff75025]`
 - [x] Task: Port `BattleReportTests` → failing tests → implement
   `scripts/sim/battle_report.gd` `[35d4273]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[35d4273]`
 
 ## Phase 4: Raise Sim, Director, Full Determinism (TDD) `[checkpoint: c1f34b3]`
 
@@ -48,14 +51,16 @@ porting reference until Phase 7.
   `scripts/sim/battle_director.gd` (event → ViewCommand mapping) `[5e21c9e]`
 - [x] Task: Port `AcceptanceTests`, `DeterministicReplayTests`, `SmokeTests` →
   full-sim acceptance + same-seed replay green `[c1f34b3]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[c1f34b3]`
 
 ## Phase 5: Headless Sim CLI `[checkpoint: 44f2f65]`
 
 - [x] Task: Implement headless `run`/`batch` script (JSON config, `--seed`,
   batch balance stats) using existing `BattlePets.Cli/samples/*.json`;
   verify outputs against the C# Cli before it is removed `[44f2f65]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[44f2f65]`
 
 ## Phase 6: Slice Presentation Parity `[checkpoint: 2cc0b1f]`
 
