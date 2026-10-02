@@ -9,7 +9,7 @@ config_version=5
 config/name="Battle Pets"
 config/description="Premium PC autobattler — Digimon World Championship meets Super Auto Pets."
 config/version="0.1.0"
-run/main_scene=""
+run/main_scene="res://scenes/slice_flow.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
