@@ -40,14 +40,14 @@ porting reference until Phase 7.
   `scripts/sim/battle_report.gd` `[35d4273]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 4: Raise Sim, Director, Full Determinism (TDD)
+## Phase 4: Raise Sim, Director, Full Determinism (TDD) `[checkpoint: c1f34b3]`
 
 - [x] Task: Port `RaiseStateTests`, `SliceFlowTests` → failing tests →
   implement `scripts/sim/raise_state.gd`, `slice_flow.gd` `[cc9a841]`
 - [x] Task: Port `BattleDirectorTests` → failing tests → implement
   `scripts/sim/battle_director.gd` (event → ViewCommand mapping) `[5e21c9e]`
-- [ ] Task: Port `AcceptanceTests`, `DeterministicReplayTests`, `SmokeTests` →
-  full-sim acceptance + same-seed replay green
+- [x] Task: Port `AcceptanceTests`, `DeterministicReplayTests`, `SmokeTests` →
+  full-sim acceptance + same-seed replay green `[c1f34b3]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 5: Headless Sim CLI
