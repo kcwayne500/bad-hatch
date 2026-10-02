@@ -12,14 +12,14 @@
 - [x] Task: Implement `FoodInventory` until green [e65bdb2]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 2 — Evolution Branch Determination (TDD, headless)
+## Phase 2 — Evolution Branch Determination (TDD, headless) [checkpoint: a03a91e]
 
-- [~] Task: Write failing tests: branch determination logic
-      (dominant diet wins, tie-break toward species lean, all 3 branches per species)
-- [ ] Task: Implement `EvolutionBranch` enum + `determine_branch()` until green
-- [ ] Task: Write failing tests: branch stat modifiers
-      (Power: +30% atk/−10% spd, Speed: +30% spd/−10% hp, Tank: +30% hp+armor/−10% atk)
-- [ ] Task: Implement `apply_branch_modifiers()` until green
+- [x] Task: Write failing tests: branch determination logic
+      (dominant diet wins, tie-break toward species lean, all 3 branches per species) [a03a91e]
+- [x] Task: Implement `EvolutionBranch` enum + `determine_branch()` until green [a03a91e]
+- [x] Task: Write failing tests: branch stat modifiers
+      (Power: +30% atk/−10% spd, Speed: +30% spd/−10% hp, Tank: +30% hp+armor/−10% atk) [a03a91e]
+- [x] Task: Implement `apply_branch_modifiers()` until green [a03a91e]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 3 — RaiseState Integration (TDD, headless)
