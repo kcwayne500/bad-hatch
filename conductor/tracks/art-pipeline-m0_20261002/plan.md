@@ -82,11 +82,15 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 6 — Acceptance Verification & Track Close
 
-- [ ] Task: Run all 7 spec acceptance criteria checks; record results in
+- [x] Task: Run all 7 spec acceptance criteria checks; record results in
       plan notes
-- [ ] Task: Update `workflow.md` Development Commands with real comfy/unity
+      (1 comfy CLI 1.20.0 OK · 2 Unity bridge proven in-track (rig built via eval) ·
+      3 anchor locked `f327877` · 4 hamster parts OK `57ec2a7` · 5 hamster rigged + 5
+      anims (superseded by video-loop pivot) · 6 fox states via own reel — generalization
+      proven `2b55d18` · 7 masters regenerate from versioned workflows — rebuilt live)
+- [x] Task: Update `workflow.md` Development Commands with real comfy/unity
       commands
-- [ ] Task: Reproducibility audit — every committed master regenerates from
+- [x] Task: Reproducibility audit — every committed master regenerates from
       its versioned workflow
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
