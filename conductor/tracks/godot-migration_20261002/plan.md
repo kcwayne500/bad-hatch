@@ -52,9 +52,9 @@ porting reference until Phase 7.
 
 ## Phase 5: Headless Sim CLI
 
-- [ ] Task: Implement headless `run`/`batch` script (JSON config, `--seed`,
+- [x] Task: Implement headless `run`/`batch` script (JSON config, `--seed`,
   batch balance stats) using existing `BattlePets.Cli/samples/*.json`;
-  verify outputs against the C# Cli before it is removed
+  verify outputs against the C# Cli before it is removed `[44f2f65]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 6: Slice Presentation Parity
