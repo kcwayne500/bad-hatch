@@ -8,7 +8,7 @@
       (hunger/energy meters, feed restores, train boosts stat + costs energy,
       day advances on actions, floor/ceiling rules)
 - [x] Task: Implement `RaiseState` until green
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2 — Art Prep & Unity Import
 
@@ -18,7 +18,7 @@
       opponents) — visual check
 - [x] Task: `SliceAnimBuilder.cs` (editor script): builds AnimationClips +
       prefab per pet from strips
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 3 — Raise Scene
 
@@ -26,7 +26,7 @@
       feed/train buttons, day indicator
 - [x] Task: Bridge eval round-trip: Unity consumes `RaiseState` updates (no
       logic in Unity scripts)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4 — Battle Presentation
 
@@ -35,19 +35,28 @@
 - [x] Task: Implement event stream mapping until green
 - [x] Task: Battle scene: health bars both sides, battle log line, blob
       shadows, event-driven animation playback
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 5 — Ladder Flow
 
-- [ ] Task: 3 opponent configs (hamster / fox variant / champion stats) wired
+- [x] Task: 3 opponent configs (hamster / fox variant / champion stats) wired
       to `BattlePets.Sim`
-- [ ] Task: Name screen (default "Rusty"), victory screen, defeat → retry,
+- [x] Task: Name screen (default "Rusty"), victory screen, defeat → retry,
       slice-complete screen
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 6 — Acceptance & Track Close
 
-- [ ] Task: Run all 5 spec acceptance criteria checks; record results in
+- [x] Task: Run all 5 spec acceptance criteria checks; record results in
       plan notes
-- [ ] Task: Update `workflow.md` Development Commands with slice build/run
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Update `workflow.md` Development Commands with slice build/run
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Acceptance Criteria Results (2026-10-02)
+1. UI-only raise->ladder playthrough: PASS (FlowSceneBuilder headless: 'OK: playthrough complete, player=Rusty')
+2. Same seed = identical transcripts: PASS (DeterministicReplayTests, structural ViewCommand equality)
+3. Fox idle/walk/attack/hurt/ko in-scene + hamster opponent: PASS (5 Fox anims + 4 prefabs built; triggers fired in playthrough)
+4. Feed/train visibly change state + battle stats: PASS (SliceSceneBuilder round-trip + NextBattle EffectiveStats test)
+5. Win -> slice-complete, loss -> retry: PASS (SliceFlowTests + EndPanel/Retry wired)
+
+Sim tests: 78/78 green. Commits: 711e5fd, 961eddb, b7026b3, 136d244, cfd3c63, 7e494f8, 7024d2e, bc07853, fb124f6.
