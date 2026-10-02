@@ -29,9 +29,13 @@ var _reward_pending: bool = false
 var _base_stats: PetStats
 
 
-func _init(base_stats: PetStats, pet_name: String = "Rusty") -> void:
+func _init(
+	base_stats: PetStats,
+	pet_name: String = "Rusty",
+	species: PetConfig.Species = PetConfig.Species.FOX
+) -> void:
 	_base_stats = base_stats
-	raise = RaiseState.new(base_stats, pet_name)
+	raise = RaiseState.new(base_stats, pet_name, species)
 
 
 ## Deterministic battle config for the current rung. The seed is derived

@@ -26,6 +26,9 @@ const ENERGY_MAX := 100.0
 ## prime. Evolution happens exactly once, at this interval boundary.
 const EVOLUTION_INTERVAL := 3
 
+## Raising actions allowed per interval. Spec: 3 intervals x 3 action slots.
+const ACTIONS_PER_INTERVAL := 3
+
 var name: String
 var day: int = 1
 var hunger: float = 70.0
@@ -37,6 +40,8 @@ var species: PetConfig.Species = PetConfig.Species.FOX
 
 ## Interval at which the pet evolved, or 0 while still juvenile.
 var evolution_interval: int = 0
+## Slots spent in the current interval. Reset to 0 when an interval closes.
+var actions_taken: int = 0
 ## Branch chosen at evolution; only meaningful once has_evolved() is true.
 var evolution_branch: EvolutionBranch.Branch = EvolutionBranch.Branch.POWER
 ## Evolved form's name; empty while the pet is still juvenile.
@@ -68,6 +73,7 @@ func feed(food_type: DietPoints.FoodType = DietPoints.FoodType.MEAT) -> bool:
 	hunger = minf(HUNGER_MAX, hunger + HUNGER_PER_FEED)
 	diet_points.feed(food_type)
 	_advance_day()
+	_count_action()
 	return true
 
 
@@ -84,6 +90,7 @@ func train() -> bool:
 	energy -= ENERGY_PER_TRAIN
 	bonus_power += POWER_PER_TRAIN
 	_advance_day()
+	_count_action()
 	return true
 
 
@@ -94,9 +101,26 @@ func _advance_day() -> void:
 	hunger = maxf(0.0, hunger - HUNGER_DECAY_PER_DAY)
 
 
+## Spend one raising slot. Filling the interval's budget closes the interval,
+## which is what eventually triggers evolution. Deliberately the only path to
+## prime: if the trigger lived outside the action economy, a caller could
+## simply never fire it and the pet would stay juvenile forever.
+func _count_action() -> void:
+	actions_taken += 1
+	if actions_taken >= ACTIONS_PER_INTERVAL:
+		actions_taken = 0
+		advance_interval()
+
+
 ## Close out a raising interval. On the juvenile->prime boundary the pet
 ## evolves: its branch is locked in from the accumulated diet points and its
 ## evolved name is recorded. Later intervals never re-evolve.
+##
+## This is a boundary marker over the action economy, NOT a time step: it does
+## not advance the day or decay hunger. Each action already costs a day, so
+## charging a day here too would make nine actions span twelve days purely as
+## an artifact of where the counter sits. Callers normally reach this through
+## _count_action() rather than directly.
 func advance_interval() -> void:
 	var was_evolved: bool = has_evolved()
 	evolution_interval += 1

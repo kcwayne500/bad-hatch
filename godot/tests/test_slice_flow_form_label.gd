@@ -45,7 +45,7 @@ func test_form_label_shows_evolved_name_and_branch_stats() -> void:
 	_evolve_to_meat_branch(panel)
 	panel.begin_battle()
 	var text: String = panel.form_text.text
-	assert_true(text.contains("Feral Fox"), "got: %s" % text)
+	assert_true(text.contains("Brawler Hamster"), "got: %s" % text)
 	# POWER branch: attack x1.3, move speed x0.9 on the untrained base.
 	assert_true(text.contains("ATK 13"), "got: %s" % text)
 	assert_true(text.contains("SPD 0.90"), "got: %s" % text)

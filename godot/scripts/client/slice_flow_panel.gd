@@ -8,6 +8,10 @@ extends Control
 
 const BATTLE_SCENE := "res://scenes/battle.tscn"
 const PLAYER_ART := "res://art/Hamster"
+## The player is drawn as a hamster, so it must also raise as one: naming it a
+## fox evolution ("Feral Fox") while a hamster sprite stands in the arena reads
+## as a bug to the player.
+const PLAYER_SPECIES := PetConfig.Species.HAMSTER
 const OPPONENT_ART := ["res://art/Hamster", "res://art/FoxFrost", "res://art/FoxChampion"]
 
 # Longest single playback step. A hitch (first frame, GC, alt-tab) must not
@@ -42,9 +46,11 @@ var _reported := true
 
 
 ## Default starter stats for the slice (C# PlayerBaseStats). Lives with the
-## panel because it is the only caller; RaiseState owns the rules.
+## panel because it is the only caller; RaiseState owns the rules. Armor starts
+## at 0.10 so the TANK branch's +30% armor is a real stat move rather than
+## 0.0 * 1.3.
 static func default_base_stats() -> PetStats:
-	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)
+	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.1, 0.0)
 
 
 func _ready() -> void:
@@ -103,7 +109,7 @@ func _on_start_pressed() -> void:
 ## Begin a run. An empty/whitespace name falls back to "Rusty" (C# parity).
 func start_game(pet_name: String = "") -> void:
 	var chosen := pet_name.strip_edges() if pet_name != "" else ""
-	flow = SliceFlow.new(default_base_stats(), chosen if chosen != "" else "Rusty")
+	flow = SliceFlow.new(default_base_stats(), chosen if chosen != "" else "Rusty", PLAYER_SPECIES)
 	raise_log_text.text = "%s joins the arena!" % flow.raise.name
 	_show("RaisePanel")
 	refresh_raise()

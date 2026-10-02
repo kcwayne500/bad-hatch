@@ -61,3 +61,22 @@
 - [x] Task: Strengthen `code_styleguides/gdscript.md` with the coverage-injection
       and parse-check rules this track hit [see note]
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [af2c11e]
+
+## Phase: Review Fixes
+
+Raised by `conductor-review` after the track was closed. Findings and
+suggested diffs are in the git note on the review commit.
+
+- [~] Task: Critical — close the raising interval from the action count so a
+      player can actually reach prime (`advance_interval` was test-only)
+- [ ] Task: High — thread species from the panel so the hamster the player sees
+      is not named a Feral Fox
+- [ ] Task: Medium — give the starter non-zero armor so TANK's +30% is real
+- [ ] Task: Medium — add `Branch.NONE` so `evolution_branch` has no lying default
+- [ ] Task: Medium — normalize LF endings and add `.gitattributes`
+- [ ] Task: Low — drop the unreachable early return in `determine_branch`
+- [ ] Task: Low — remove the never-read `PetConfig.species` field
+- [ ] Task: Low — correct the `restock_food` docstring
+- [ ] Task: Low — document that `advance_interval` is a boundary marker, not a
+      time step (deliberately does NOT advance the day)
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
