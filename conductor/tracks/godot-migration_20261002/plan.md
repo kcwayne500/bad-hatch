@@ -50,7 +50,7 @@ porting reference until Phase 7.
   full-sim acceptance + same-seed replay green `[c1f34b3]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 5: Headless Sim CLI
+## Phase 5: Headless Sim CLI `[checkpoint: 44f2f65]`
 
 - [x] Task: Implement headless `run`/`batch` script (JSON config, `--seed`,
   batch balance stats) using existing `BattlePets.Cli/samples/*.json`;
