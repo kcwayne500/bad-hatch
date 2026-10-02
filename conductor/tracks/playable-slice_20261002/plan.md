@@ -22,9 +22,9 @@
 
 ## Phase 3 — Raise Scene
 
-- [ ] Task: Unity scene: fox display (squash-idle + action feedback), meters,
+- [x] Task: Unity scene: fox display (squash-idle + action feedback), meters,
       feed/train buttons, day indicator
-- [ ] Task: Bridge eval round-trip: Unity consumes `RaiseState` updates (no
+- [x] Task: Bridge eval round-trip: Unity consumes `RaiseState` updates (no
       logic in Unity scripts)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 

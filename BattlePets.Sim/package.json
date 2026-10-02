@@ -1,0 +1,6 @@
+{
+  "name": "com.battlepets.sim",
+  "displayName": "BattlePets Sim",
+  "version": "0.1.0",
+  "description": "Deterministic simulation core shared by the headless test suite and the Unity client."
+}
