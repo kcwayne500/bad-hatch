@@ -29,8 +29,8 @@ porting reference until Phase 7.
 
 ## Phase 3: Battle Simulation Core (TDD)
 
-- [ ] Task: Port `MeleeAttackTests`, `MovementTests`, `DodgeTests` → failing
-  tests → implement simulator movement/attack
+- [x] Task: Port `MeleeAttackTests`, `MovementTests`, `DodgeTests` → failing
+  tests → implement simulator movement/attack `[e570cc3]`
 - [ ] Task: Port `TargetSelectionTests`, `RetreatBehaviorTests`,
   `ProjectileTests` → failing tests → implement targeting, retreat behavior,
   projectiles
