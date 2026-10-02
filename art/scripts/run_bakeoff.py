@@ -44,7 +44,11 @@ def comfy_json(args: list[str], timeout: int = 600) -> dict:
 
 def run_one(model: str, cfg: dict, config: dict, seed: int) -> Path:
     """Generate one image and copy it to art/bakeoff/<model>_seed<seed>.png."""
-    workflow = ROOT / "art" / "workflows" / "bakeoff" / cfg["workflow"]
+    # Work on a throwaway copy so the versioned workflow files stay canonical.
+    scratch = ROOT / "art" / "bakeoff" / "_scratch"
+    scratch.mkdir(parents=True, exist_ok=True)
+    workflow = scratch / cfg["workflow"]
+    shutil.copyfile(ROOT / "art" / "workflows" / "bakeoff" / cfg["workflow"], workflow)
     out_dir = ROOT / config["output_dir"]
     dest = out_dir / config["output_name_template"].format(model=model, seed=seed)
 
