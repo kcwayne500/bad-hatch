@@ -100,3 +100,6 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 - WALK: budget 1.5-2s in reel choreography; if stride does not close, find the natural repeat unit and loop that (13-frame stride loop approved as GOLD) — never mci-morph or crossfade the seam (both rejected: artifacts)
 - Seedance content filter (23003): action prompts must use playful framing (nap/dramatic flop), never struck/collapse/still
 - Shadow-free canvas works: video gens still paint shadows -> de-green pass cuts them (green-dominant = alpha 0)
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions (31bf4c0)
+
