@@ -74,6 +74,6 @@ porting reference until Phase 7.
 - [x] Task: Retarget `art/scripts/build_state_frames.py` (renamed from
   `build_unity_strips.py`) and `recolor_variant.py` to output into the Godot
   project `[67d2cd3]`
-- [ ] Task: Delete `unity/`, `BattlePets.sln`, `BattlePets.Sim`,
-  `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore`
+- [x] Task: Delete `unity/`, `BattlePets.sln`, `BattlePets.Sim`,
+  `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore` `[32e11d7]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
