@@ -19,8 +19,9 @@ porting reference until Phase 7.
 
 ## Phase 2: Deterministic Primitives (TDD)
 
-- [ ] Task: Port `DeterministicRngTests` → write failing
+- [x] Task: Port `DeterministicRngTests` → write failing
   `tests/test_seeded_rng.gd` → implement `scripts/sim/seeded_rng.gd`
+  `[19aecfd]`
 - [ ] Task: Port `WorldStateTests` + config/pet coverage → failing tests →
   implement `scripts/sim/battle_config.gd`, `sim_pet.gd`, `world.gd`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
