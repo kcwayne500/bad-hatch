@@ -12,9 +12,9 @@ porting reference until Phase 7.
   (Godot 4.7.2, GDScript, gd-tools, new dev commands, revised
   "explicitly not chosen" record), `product.md` engine references,
   `workflow.md` development-commands section `[57a4453]`
-- [ ] Task: Scaffold Godot 4.7.2 project at `godot/` (`project.godot`,
+- [x] Task: Scaffold Godot 4.7.2 project at `godot/` (`project.godot`,
   scenes/, scripts/, tests/), install `gd-tools-cli`, run `gd-tools init`,
-  update `.gitignore`
+  update `.gitignore` `[ce209ba]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2: Deterministic Primitives (TDD)
