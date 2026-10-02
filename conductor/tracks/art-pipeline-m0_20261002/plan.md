@@ -40,7 +40,8 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 - [x] Task: Generate gallery; present side-by-side to user for anchor pick
 - [x] Task: Lock anchor model + style prompt into
       `art/workflows/style-anchor.json`; commit
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: ada5eba — approved by user]
 
 ## Phase 3 — Hamster Master & Parts
 
