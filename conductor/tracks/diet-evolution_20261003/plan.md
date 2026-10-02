@@ -14,7 +14,7 @@
 
 ## Phase 2 — Evolution Branch Determination (TDD, headless)
 
-- [ ] Task: Write failing tests: branch determination logic
+- [~] Task: Write failing tests: branch determination logic
       (dominant diet wins, tie-break toward species lean, all 3 branches per species)
 - [ ] Task: Implement `EvolutionBranch` enum + `determine_branch()` until green
 - [ ] Task: Write failing tests: branch stat modifiers
