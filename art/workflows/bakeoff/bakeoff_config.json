@@ -1,0 +1,15 @@
+{
+  "_comment": "Phase 2 style bake-off manifest. Same prompt + same seeds across 4 local models. Workflows are localized copies of comfy templates (local model filenames baked in).",
+  "prompt": "Right-facing side profile of a chubby hamster standing upright, cute pet game character art, soft rounded shapes, clean readable silhouette, warm friendly expression, simple fur shading, flat neutral light-grey background, full body in frame, centered, game-ready character illustration.",
+  "negative": "text, watermark, complex background, human, photorealistic grit, hard outlines unless the style calls for them",
+  "seeds": [101, 202, 303, 404],
+  "models": {
+    "qwen": { "workflow": "qwen_t2i.json", "prompt_addr": "76/6.text", "seed_addr": "76/3.seed", "negative_addr": "76/7.text", "notes": "unet qwen_image_2.1_int8_convrot + qwen3vl_8b_w4a8_heretic encoder + qwen_image_2.1_vae_bf16; 20 steps cfg 4" },
+    "zimage": { "workflow": "zimage_t2i.json", "prompt_addr": "57.text", "seed_addr": "57.seed", "notes": "z_image_turbo_int8; 8 steps cfg 1" },
+    "krea2": { "workflow": "krea2_t2i.json", "prompt_addr": "30.value", "seed_addr": "30.seed_1", "notes": "krea2_turbo_int8; prompt-expander LLM disabled (sampling_mode=off); darkbrush LoRA strength 0; 8 steps cfg 1" },
+    "sdxl": { "workflow": "sdxl_t2i.json", "prompt_addr": "6.text", "seed_addr": "13.noise_seed", "negative_addr": "7.text", "notes": "sd_xl_turbo_1.0_fp16; 4 steps (bumped from template 1-step for 1024px) cfg 1" }
+  },
+  "comfy_output_dir": "C:\\Users\\Ansyar\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output",
+  "output_dir": "art/bakeoff",
+  "output_name_template": "{model}_seed{seed}.png"
+}
