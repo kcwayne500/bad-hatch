@@ -31,11 +31,11 @@ porting reference until Phase 7.
 
 - [x] Task: Port `MeleeAttackTests`, `MovementTests`, `DodgeTests` → failing
   tests → implement simulator movement/attack `[e570cc3]`
-- [ ] Task: Port `TargetSelectionTests`, `RetreatBehaviorTests`,
+- [x] Task: Port `TargetSelectionTests`, `RetreatBehaviorTests`,
   `ProjectileTests` → failing tests → implement targeting, retreat behavior,
-  projectiles
-- [ ] Task: Port `BattleResolutionTests`, `EventStreamTests` → failing tests →
-  implement battle resolution + event stream
+  projectiles `[dab7161]`
+- [x] Task: Port `BattleResolutionTests`, `EventStreamTests` → failing tests →
+  implement battle resolution + event stream `[ff75025]`
 - [ ] Task: Port `BattleReportTests` → failing tests → implement
   `scripts/sim/battle_report.gd`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
