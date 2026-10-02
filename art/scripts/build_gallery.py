@@ -43,6 +43,26 @@ def main() -> int:
                 row.append(f'<td class="missing">missing<br><small>{name}</small></td>')
         cells.append("<tr>" + "".join(row) + "</tr>")
 
+    # Tiebreak section: art/bakeoff/tiebreak_<subject>_<model>.png (if any)
+    tiebreak = {}
+    for f in sorted(BAKEOFF.glob("tiebreak_*_*.png")):
+        parts = f.stem.split("_")  # ["tiebreak", subject, model]
+        if len(parts) == 3:
+            tiebreak.setdefault(parts[1], {})[parts[2]] = f.name
+
+    tiebreak_html = ""
+    if tiebreak:
+        sections = []
+        for subject, by_model in tiebreak.items():
+            imgs = "".join(
+                f'<td><img src="{name}" loading="lazy"><div class="cap">{model}</div></td>'
+                for model, name in by_model.items()
+            )
+            sections.append(
+                f'<h2>Tiebreak: {subject}</h2><table><tr>{imgs}</tr></table>'
+            )
+        tiebreak_html = "".join(sections)
+
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <title>Hamster Style Bake-off</title>
@@ -65,6 +85,7 @@ def main() -> int:
 <tr><th></th>{"".join(f"<th>{MODEL_LABELS.get(m, m)}</th>" for m in models)}</tr>
 {"".join(cells)}
 </table>
+{tiebreak_html}
 </body></html>
 """
     GALLERY.write_text(html, encoding="utf-8")
