@@ -2,7 +2,7 @@
 
 *Track ID: `diet-evolution_20261003`*
 
-## Phase 1 — Diet System Core (TDD, headless)
+## Phase 1 — Diet System Core (TDD, headless) [checkpoint: e65bdb2]
 
 - [x] Task: Write failing tests: `DietPoints` accumulation in `BattlePets.Sim`
       (food type enum, +10 points per feed, deterministic, no decay) [869a143]
