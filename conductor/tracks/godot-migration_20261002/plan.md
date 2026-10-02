@@ -64,14 +64,16 @@ porting reference until Phase 7.
   hurt/ko; one-shot vs loop semantics) `[fe337aa]`
 - [x] Task: Port Battle scene + `BattleController` replay loop (30
   ticks/sec), HP bars, log text `[475521f]`
-- [ ] Task: Port Raise scene + SliceFlow panel; wire the 3-battle ladder
-  (hamster → FoxFrost → FoxChampion)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Port Raise scene + SliceFlow panel; wire the 3-battle ladder
+  (hamster → FoxFrost → FoxChampion) `[2cc0b1f]`
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[2cc0b1f]`
 
 ## Phase 7: Art Scripts & Unity Removal
 
-- [ ] Task: Retarget `art/scripts/build_unity_strips.py` and
-  `recolor_variant.py` to output into the Godot project
+- [x] Task: Retarget `art/scripts/build_state_frames.py` (renamed from
+  `build_unity_strips.py`) and `recolor_variant.py` to output into the Godot
+  project `[67d2cd3]`
 - [ ] Task: Delete `unity/`, `BattlePets.sln`, `BattlePets.Sim`,
   `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
