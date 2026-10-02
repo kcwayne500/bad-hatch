@@ -92,7 +92,8 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
       commands
 - [x] Task: Reproducibility audit — every committed master regenerates from
       its versioned workflow
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 4e0a5eb — approved by user]
 
 ## Phase 5 Learnings (video-loop era)
 - Species words need anatomy anchors + 12 steps in Z-Image prompts (fox→hamster collapse without them)
