@@ -1,0 +1,25 @@
+{
+  "_comment": "Style anchor locked at the Phase 2 bake-off (2026-10-02). All future pet masters are generated against this model + settings + prompt pattern, with DINOv3 style-reference conditioning layered on in Phase 3+. Runner-up (Krea2) workflow kept in art/workflows/bakeoff/ for portraits/UI experiments.",
+  "model": {
+    "checkpoint": "z_image_turbo_int8_convrot.safetensors",
+    "text_encoder": "qwen_3_4b_fp8_mixed.safetensors (CLIPLoader type lumina2)",
+    "vae": "ae.safetensors",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "denoise": 1.0
+  },
+  "workflow": "art/workflows/bakeoff/zimage_t2i.json",
+  "prompt_pattern": "Right-facing side profile of a {species} standing upright, cute pet game character art, soft rounded shapes, clean readable silhouette, warm friendly expression, simple fur shading, flat neutral light-grey background, full body in frame, centered, game-ready character illustration.",
+  "negative_prompt": "text, watermark, complex background, human, photorealistic grit, hard outlines unless the style calls for them",
+  "canvas": { "width": 1024, "height": 1024 },
+  "facing": "right (mirror-flip for team B in-engine)",
+  "hamster_reference_seeds": [101, 202, 303, 404],
+  "reference_image": null,
+  "reference_image_note": "Style-reference hamster master selected in Phase 3; becomes the DINOv3 conditioning input for all later species.",
+  "decision": {
+    "runner_up": "krea2_turbo_int8_convrot (soft painterly; rejected for seam risk when parts are cut + rigged, 2x slower)",
+    "rationale": "Flat cel style gives cleanest BiRefNet part separability, survives Skeleton2D deformation without texture smearing, and is the fastest quality model (15s/image at 1024px on RTX 3070 Ti 8GB)."
+  }
+}
