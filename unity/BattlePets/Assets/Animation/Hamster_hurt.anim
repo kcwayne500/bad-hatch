@@ -13,161 +13,114 @@ AnimationClip:
   m_UseHighQualityCurve: 1
   m_RotationCurves: []
   m_CompressedRotationCurves: []
-  m_EulerCurves:
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.1
-        value: {x: 0, y: 0, z: 9}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.35
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    path: Body_Root
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.1
-        value: {x: 0, y: 0, z: 12}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.35
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    path: Head_Neck
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.1
-        value: {x: 0, y: 0, z: -6}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      - serializedVersion: 3
-        time: 0.35
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-        outWeight: {x: 0.33333334, y: 0.33333334, z: 0}
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    path: Legs_Hips
-  m_PositionCurves:
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-        outWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-      - serializedVersion: 3
-        time: 0.1
-        value: {x: -0.3, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-        outWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-      - serializedVersion: 3
-        time: 0.35
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-        outWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    path: Body_Root
+  m_EulerCurves: []
+  m_PositionCurves: []
   m_ScaleCurves: []
   m_FloatCurves: []
-  m_PPtrCurves: []
-  m_SampleRate: 60
+  m_PPtrCurves:
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: 7a027a02e13d613469c927be13678b36, type: 3}
+    - time: 0.041666668
+      value: {fileID: 21300000, guid: 4e3bf28cb7755fe4a9773d9f68eedba8, type: 3}
+    - time: 0.083333336
+      value: {fileID: 21300000, guid: c42152ad2778d9a43a0e6b0d923d812d, type: 3}
+    - time: 0.125
+      value: {fileID: 21300000, guid: 3a976481fdb43f745b95b5f5428ee92d, type: 3}
+    - time: 0.16666667
+      value: {fileID: 21300000, guid: bc715253c50c5024ea5b02e4d9cdeb08, type: 3}
+    - time: 0.20833334
+      value: {fileID: 21300000, guid: f19dc168fa860554696a90891a0743cc, type: 3}
+    - time: 0.25
+      value: {fileID: 21300000, guid: 476a760b09a3d6a4f89db759b3898a68, type: 3}
+    - time: 0.29166666
+      value: {fileID: 21300000, guid: 54d9dc08cba1d644689a3a755d194302, type: 3}
+    - time: 0.3333333
+      value: {fileID: 21300000, guid: 31fa112e17e270844990bc308b058022, type: 3}
+    - time: 0.37499997
+      value: {fileID: 21300000, guid: a5c8f209b09bd2640aaf0f0a00b6c81b, type: 3}
+    - time: 0.41666663
+      value: {fileID: 21300000, guid: b191866d74ce2fb4693fe59cfe5d110c, type: 3}
+    - time: 0.45833328
+      value: {fileID: 21300000, guid: fae6591c1728bdf4b8954d2d68fe24af, type: 3}
+    - time: 0.49999994
+      value: {fileID: 21300000, guid: 706d064e6e17aed4885f3d25f7639017, type: 3}
+    - time: 0.5416666
+      value: {fileID: 21300000, guid: b3437e3ba6c523c498f2f61f298b1adf, type: 3}
+    - time: 0.5833333
+      value: {fileID: 21300000, guid: 4b31e73c1f70cbb4bbb467cc681cc6a2, type: 3}
+    - time: 0.625
+      value: {fileID: 21300000, guid: 6fdc2d1deae6d05488f9b6b4194855d3, type: 3}
+    - time: 0.6666667
+      value: {fileID: 21300000, guid: 64ac7c825cc97484387278cd46fd214b, type: 3}
+    - time: 0.7083334
+      value: {fileID: 21300000, guid: 668d17742cf112b48967496ede1b89bd, type: 3}
+    - time: 0.75000006
+      value: {fileID: 21300000, guid: 5feeb6a33290fac44a5069e9026871af, type: 3}
+    - time: 0.79166675
+      value: {fileID: 21300000, guid: c80f64958ad48454d96466f3cf6e4bec, type: 3}
+    - time: 0.83333343
+      value: {fileID: 21300000, guid: 39c35a80a49d3554db821bf43a83fe39, type: 3}
+    - time: 0.8750001
+      value: {fileID: 21300000, guid: d26716e8ae5449047b6b34e8ef786da6, type: 3}
+    - time: 0.9166668
+      value: {fileID: 21300000, guid: 46381fcb1028faa4a843ed8a451a7902, type: 3}
+    - time: 0.9583335
+      value: {fileID: 21300000, guid: a04cd687e0f15ca41bc363c93df31480, type: 3}
+    attribute: m_Sprite
+    path: 
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
+  m_SampleRate: 24
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings: []
-    pptrCurveMapping: []
+    genericBindings:
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+      metaData: 0
+    pptrCurveMapping:
+    - {fileID: 21300000, guid: 7a027a02e13d613469c927be13678b36, type: 3}
+    - {fileID: 21300000, guid: 4e3bf28cb7755fe4a9773d9f68eedba8, type: 3}
+    - {fileID: 21300000, guid: c42152ad2778d9a43a0e6b0d923d812d, type: 3}
+    - {fileID: 21300000, guid: 3a976481fdb43f745b95b5f5428ee92d, type: 3}
+    - {fileID: 21300000, guid: bc715253c50c5024ea5b02e4d9cdeb08, type: 3}
+    - {fileID: 21300000, guid: f19dc168fa860554696a90891a0743cc, type: 3}
+    - {fileID: 21300000, guid: 476a760b09a3d6a4f89db759b3898a68, type: 3}
+    - {fileID: 21300000, guid: 54d9dc08cba1d644689a3a755d194302, type: 3}
+    - {fileID: 21300000, guid: 31fa112e17e270844990bc308b058022, type: 3}
+    - {fileID: 21300000, guid: a5c8f209b09bd2640aaf0f0a00b6c81b, type: 3}
+    - {fileID: 21300000, guid: b191866d74ce2fb4693fe59cfe5d110c, type: 3}
+    - {fileID: 21300000, guid: fae6591c1728bdf4b8954d2d68fe24af, type: 3}
+    - {fileID: 21300000, guid: 706d064e6e17aed4885f3d25f7639017, type: 3}
+    - {fileID: 21300000, guid: b3437e3ba6c523c498f2f61f298b1adf, type: 3}
+    - {fileID: 21300000, guid: 4b31e73c1f70cbb4bbb467cc681cc6a2, type: 3}
+    - {fileID: 21300000, guid: 6fdc2d1deae6d05488f9b6b4194855d3, type: 3}
+    - {fileID: 21300000, guid: 64ac7c825cc97484387278cd46fd214b, type: 3}
+    - {fileID: 21300000, guid: 668d17742cf112b48967496ede1b89bd, type: 3}
+    - {fileID: 21300000, guid: 5feeb6a33290fac44a5069e9026871af, type: 3}
+    - {fileID: 21300000, guid: c80f64958ad48454d96466f3cf6e4bec, type: 3}
+    - {fileID: 21300000, guid: 39c35a80a49d3554db821bf43a83fe39, type: 3}
+    - {fileID: 21300000, guid: d26716e8ae5449047b6b34e8ef786da6, type: 3}
+    - {fileID: 21300000, guid: 46381fcb1028faa4a843ed8a451a7902, type: 3}
+    - {fileID: 21300000, guid: a04cd687e0f15ca41bc363c93df31480, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.35
+    m_StopTime: 1.0000001
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -178,7 +131,7 @@ AnimationClip:
     m_LoopBlendPositionY: 0
     m_LoopBlendPositionXZ: 0
     m_KeepOriginalOrientation: 0
-    m_KeepOriginalPositionY: 0
+    m_KeepOriginalPositionY: 1
     m_KeepOriginalPositionXZ: 0
     m_HeightFromFeet: 0
     m_Mirror: 0
