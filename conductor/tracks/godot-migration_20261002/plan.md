@@ -6,7 +6,7 @@ TDD throughout: every code task is Red (write tests, confirm failing) → Green
 (minimum implementation) → Refactor. The C# sources stay in-repo as the
 porting reference until Phase 7.
 
-## Phase 1: Documentation & Project Scaffold
+## Phase 1: Documentation & Project Scaffold `[checkpoint: ce209ba]`
 
 - [x] Task: Update conductor docs before implementation — `tech-stack.md`
   (Godot 4.7.2, GDScript, gd-tools, new dev commands, revised
