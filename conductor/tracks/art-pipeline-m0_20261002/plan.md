@@ -45,9 +45,9 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 3 — Hamster Master & Parts
 
-- [ ] Task: Generate style-locked whole master — right-facing profile,
+- [x] Task: Generate style-locked whole master — right-facing profile,
       DINOv3 reference conditioning; iterate until user approves
-- [ ] Task: Hybrid part generation — regenerate body, head, legs, tail with
+- [~] Task: Hybrid part generation — regenerate body, head, legs, tail with
       the whole master as style/structure reference; user approves each part
       set
 - [ ] Task: BiRefNet cutout → layered PNGs (`hamster_base_<part>.png`);
