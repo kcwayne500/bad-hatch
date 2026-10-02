@@ -20,4 +20,6 @@ public sealed record ProjectileHitEvent(int Tick, SimPet Target, float Damage) :
 
 public sealed record DodgedEvent(int Tick, SimPet Attacker, SimPet Target) : BattleEvent(Tick);
 
+public sealed record KoedEvent(int Tick, SimPet Pet) : BattleEvent(Tick);
+
 public sealed record BattleEndedEvent(int Tick, Team? Winner) : BattleEvent(Tick);

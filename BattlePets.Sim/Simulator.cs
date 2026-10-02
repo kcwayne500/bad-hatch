@@ -20,6 +20,9 @@ public sealed class Simulator
     private readonly List<BattleEvent> _events = [];
     private readonly List<SimPet> _pets;
     private readonly List<Projectile> _projectiles = [];
+    private readonly HashSet<PetId> _koAnnounced = [];
+    private bool _battleOver;
+    private Team? _winner;
 
     public Simulator(BattleConfig config)
     {
@@ -32,6 +35,11 @@ public sealed class Simulator
 
     public void Step()
     {
+        if (_battleOver)
+        {
+            return;
+        }
+
         Tick++;
 
         foreach (var pet in _pets.Where(p => p.IsAlive))
@@ -47,6 +55,45 @@ public sealed class Simulator
         }
 
         AdvanceProjectiles();
+        ResolveKos();
+        ResolveBattleEnd();
+    }
+
+    /// <summary>Emits a KoedEvent for every pet that just died.</summary>
+    private void ResolveKos()
+    {
+        foreach (var pet in _pets.Where(p => !p.IsAlive && _koAnnounced.Add(p.Id)))
+        {
+            _events.Add(new KoedEvent(Tick, pet));
+        }
+    }
+
+    /// <summary>
+    /// Ends the battle the moment one team has no pets left (spec FR3):
+    /// BattleEndedEvent carries the surviving team; simultaneous wipes end
+    /// in a draw. After the battle is over, Step becomes a no-op.
+    /// </summary>
+    private void ResolveBattleEnd()
+    {
+        // A battle only ends when a team loses all of its pets; rosters
+        // without combatants (e.g. empty-team config tests) run to the cap.
+        var aTotal = _pets.Any(p => p.Team == Team.A);
+        var bTotal = _pets.Any(p => p.Team == Team.B);
+        if (!aTotal || !bTotal)
+        {
+            return;
+        }
+
+        var aAlive = _pets.Any(p => p.Team == Team.A && p.IsAlive);
+        var bAlive = _pets.Any(p => p.Team == Team.B && p.IsAlive);
+        if (aAlive && bAlive)
+        {
+            return;
+        }
+
+        _battleOver = true;
+        _winner = aAlive ? Team.A : bAlive ? Team.B : null;
+        _events.Add(new BattleEndedEvent(Tick, _winner));
     }
 
     /// <summary>
@@ -194,8 +241,8 @@ public sealed class Simulator
     }
 
     /// <summary>
-    /// Advances until the tick limit is reached. Phase 2: the only outcome
-    /// at the limit is a draw; team-wipe victory detection arrives in Phase 4.
+    /// Advances until one team is wiped or the tick limit is reached.
+    /// Reaching the tick cap means no team won: a draw.
     /// </summary>
     public BattleResult RunToCompletion(int tickLimit)
     {
@@ -206,12 +253,17 @@ public sealed class Simulator
             _events.Add(new SpawnedEvent(Tick, pet));
         }
 
-        while (Tick < tickLimit)
+        while (!_battleOver && Tick < tickLimit)
         {
             Step();
         }
 
-        _events.Add(new BattleEndedEvent(Tick, Winner: null));
-        return new BattleResult(Winner: null, TicksElapsed: Tick);
+        if (!_battleOver)
+        {
+            _battleOver = true;
+            _events.Add(new BattleEndedEvent(Tick, Winner: null));
+        }
+
+        return new BattleResult(_winner, TicksElapsed: Tick);
     }
 }
