@@ -8,7 +8,7 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 1 — Solution Scaffold
 
-- [~] Task: Scaffold .NET solution and projects
+- [x] Task: Scaffold .NET solution and projects (e062649)
   - [ ] Create `BattlePets.sln` with `BattlePets.Sim` (class library),
         `BattlePets.Sim.Tests` (xUnit), `BattlePets.Cli` (console) —
         targeting current .NET LTS
