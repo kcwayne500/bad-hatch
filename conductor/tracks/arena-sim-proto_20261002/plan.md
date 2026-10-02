@@ -85,7 +85,7 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 5 — CLI Batch Runner & Balance Insight
 
-- [ ] Task: Write failing CLI tests (Red) — `battle run --config --seed`
+- [~] Task: Write failing CLI tests (Red) — `battle run --config --seed`
       produces readable report from event stream
 - [ ] Task: Implement single-battle report (Green)
 - [ ] Task: Write failing batch tests (Red) —
