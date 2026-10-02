@@ -41,15 +41,17 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 3 — Movement & Targeting
 
-- [~] Task: Write failing tests for movement behaviors (Red)
-  - [ ] Melee approaches target into attack range; ranged holds kiting
+- [x] Task: Write failing tests for movement behaviors (Red) (6894f1d)
+  - [x] Melee approaches target into attack range; ranged holds kiting
         threshold
-  - [ ] Pets clamp to arena bounds
-- [ ] Task: Implement steering/movement (Green)
-- [ ] Task: Write failing tests for target selection (Red)
-  - [ ] Nearest-enemy default; re-target on target KO; clever temperament
+  - [x] Pets clamp to arena bounds
+- [x] Task: Implement steering/movement (Green) (6894f1d)
+- [x] Task: Write failing tests for target selection (Red) (characterization
+      — logic shipped with movement commit 6894f1d; tests pin the contract)
+  - [x] Nearest-enemy default; re-target on target KO; clever temperament
         targets weakest (lowest HP) enemy — all deterministic
-- [ ] Task: Implement target selection (Green)
+- [x] Task: Implement target selection (Green) (6894f1d — pre-existing,
+      verified by characterization tests)
 - [ ] Task: Write failing tests for temperament retreat behavior (Red)
   - [ ] Timid pets retreat below HP threshold; bold pets never retreat
         first; aggressive pets chase fleeing enemies past safe distance
