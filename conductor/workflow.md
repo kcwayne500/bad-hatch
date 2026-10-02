@@ -266,6 +266,12 @@ gd-tools test --coverage --min 80
 gd-tools lint
 gd-tools format --check
 
+# Parse check: gd-tools lint and format --check do NOT catch invalid GDScript
+# (e.g. `[Enum.MEMBER] * 3`, which gdlint and gdformat both accept but Godot
+# rejects). `gd-tools test` reports this only as a bare "Unable to load suite
+# script", with no line number. Check the script directly to get the location.
+godot --headless --check-only --script res://scripts/sim/diet_points.gd
+
 # Run one battle from a JSON config (headless sim CLI)
 godot --headless --script res://scripts/cli/battle_cli_main.gd -- run --config res://samples/melee-vs-ranged.json --seed 42
 
