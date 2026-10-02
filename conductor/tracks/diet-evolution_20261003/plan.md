@@ -73,9 +73,9 @@ suggested diffs are in the git note on the review commit.
       is not named a Feral Fox [3752bd5]
 - [x] Task: Medium — give the starter non-zero armor so TANK's +30% is real [3752bd5]
 - [x] Task: Medium — add `Branch.NONE` so `evolution_branch` has no lying default [b6be11e]
-- [ ] Task: Medium — normalize LF endings and add `.gitattributes` (**deferred**:
-      398 tracked files contain CRLF and 494 are LF-only, so this is a
-      repo-wide diff unrelated to this track and needs its own decision)
+- [x] Task: Medium — normalize LF endings and add `.gitattributes` (moved to
+      `master` as a standalone chore, `a6a758d`, to keep this branch's diff
+      about diet and evolution only)
 - [x] Task: Low — drop the unreachable early return in `determine_branch` [b6be11e]
 - [x] Task: Low — remove the never-read `PetConfig.species` field [b6be11e]
 - [x] Task: Low — correct the `restock_food` docstring [b6be11e]
