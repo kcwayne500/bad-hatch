@@ -28,6 +28,7 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
   - [x] Layered-sprite import path verified (PSD import smoke test)
         — deferred to Phase 3 first PSD import (no layered PSD exists yet)
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 13498f6 — approved by user]
 
 ## Phase 2 — Style Bake-off
 
