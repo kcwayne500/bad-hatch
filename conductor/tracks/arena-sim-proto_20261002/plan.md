@@ -66,10 +66,10 @@ Red → Green → Refactor per workflow.md.
 - [x] Task: Write failing tests for melee attacks (Red) — cooldown timing,
       contact-range hit, damage mitigated by armor (384ec99)
 - [x] Task: Implement melee attack resolution (Green) (384ec99)
-- [~] Task: Write failing tests for ranged attacks (Red) — projectile spawn,
-      deterministic travel time, hit
-- [ ] Task: Implement projectile resolution (Green)
-- [ ] Task: Write failing tests for dodge resolution (Red) — dodge stat
+- [x] Task: Write failing tests for ranged attacks (Red) — projectile spawn,
+      deterministic travel time, hit (d712d10)
+- [x] Task: Implement projectile resolution (Green) (d712d10)
+- [~] Task: Write failing tests for dodge resolution (Red) — dodge stat
       deterministically avoids hits from the seeded RNG stream
 - [ ] Task: Implement dodge resolution (Green)
 - [ ] Task: Write failing tests for KO & battle end (Red) — HP→0 removes pet
