@@ -241,47 +241,42 @@ language, framework, and build tools.**
 ### Setup
 
 ```powershell
-# .NET 8 SDK required (checked: 8.0.425)
-dotnet restore
-dotnet build
+# Godot 4.7.2 binary required (gd-tools auto-detects via GODOT_BIN / gd-tools.toml / PATH)
+# gd-tools CLI (test/lint/format/coverage)
+pip install gd-tools-cli
+
+# Bootstrap the Godot project's test addon + configs (idempotent)
+gd-tools init          # run once from the godot/ project root
 ```
 
 ### Daily Development
 
 ```powershell
 # Run the full test suite (headless)
-dotnet test
+gd-tools test
 
-# Run tests with coverage (gate: >80% on BattlePets.Sim)
-dotnet test --collect:"XPlat Code Coverage"
+# Run tests with coverage (gate: >80%)
+gd-tools test --coverage --min 80
 
-# Run one battle from a JSON config
-dotnet run --project BattlePets.Cli -- run --config BattlePets.Cli/samples/melee-vs-ranged.json --seed 42
+# Lint and format check (style gates)
+gd-tools lint
+gd-tools format --check
+
+# Run one battle from a JSON config (headless sim CLI)
+godot --headless --path godot --script scripts/cli/sim_cli.gd -- run --config art/samples/melee-vs-ranged.json --seed 42
 
 # Batch 100 seeded battles with balance stats
-dotnet run --project BattlePets.Cli -- batch --config BattlePets.Cli/samples/melee-vs-ranged.json --count 100
+godot --headless --path godot --script scripts/cli/sim_cli.gd -- batch --config art/samples/melee-vs-ranged.json --count 100
 
 # Art pipeline: run the comfy CLI (needs Python Scripts dir on PATH; server on 127.0.0.1:8188)
 $env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts"
 comfy --json workflow validate --workflow <wf.json>     # preflight
 comfy --json run --workflow <wf.json>                   # submit (watch: jobs watch <prompt_id>)
 
-# Art pipeline: Unity CLI bridge (editor must be open; PATH prefix)
-$env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Unity\bin"
-unity command eval "return BattlePets.Editor.HamsterRigBuilder.Build();" --project-path unity/BattlePets
-
-# Unity batch mode (no editor open; kills lock first if Temp/UnityLockfile exists)
-$unity = "C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Unity.exe"
-& $unity -batchmode -nographics -quit -projectPath D:\Projects\battle-pets\unity\BattlePets `
-  -executeMethod BattlePets.Editor.SliceAnimBuilder.RunBatch -logFile "$env:TEMP\unity_build.log"
-# Other batch entry points: SliceSceneBuilder.RunBatch (raise scene),
-# BattleSceneBuilder.RunBatch (battle scene), FlowSceneBuilder.RunBatch (slice flow scene + playthrough smoke test)
-Select-String -Path "$env:TEMP\unity_build.log" -Pattern "SliceAnimBuilder\]|FAIL|error CS"
-
-# Slice art: Unity-ready frame export + hue-shift opponent variants
-py art/scripts/build_unity_strips.py            # loop5_/hamster4_ assets -> Assets/Art/<Species>/<state>/frame-###.png
-py art/scripts/recolor_variant.py --src unity/BattlePets/Assets/Art/Fox --dst unity/BattlePets/Assets/Art/FoxFrost --hue 150
-py art/scripts/recolor_variant.py --src unity/BattlePets/Assets/Art/Fox --dst unity/BattlePets/Assets/Art/FoxChampion --hue -70 --sat 1.25
+# Slice art: Godot-ready frame export + hue-shift opponent variants
+py art/scripts/build_unity_strips.py            # loop5_/hamster4_ assets -> godot/art/<Species>/<state>/frame-###.png
+py art/scripts/recolor_variant.py --src godot/art/Fox --dst godot/art/FoxFrost --hue 150
+py art/scripts/recolor_variant.py --src godot/art/Fox --dst godot/art/FoxChampion --hue -70 --sat 1.25
 
 
 # Sprite frames -> final state GIFs (key -> loop -> de-green/binarize)
@@ -295,10 +290,10 @@ py art/scripts/build_idle_frames.py   # code-driven squash & stretch idle (no AI
 
 ```powershell
 # Full suite green + coverage gate before every commit (workflow rule)
-dotnet test --collect:"XPlat Code Coverage"
+gd-tools test --coverage --min 80
 
-# Coverage report lands in BattlePets.Sim.Tests/TestResults/<guid>/coverage.cobertura.xml
-# Read line-rate/branch-rate from the <package name="BattlePets.Sim"> element
+# Lint/format must also be clean
+gd-tools lint; gd-tools format --check
 ```
 
 ## Testing Requirements

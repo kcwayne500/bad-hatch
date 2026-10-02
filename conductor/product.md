@@ -149,9 +149,11 @@ Breed a dynasty heir → Adopt again, one decision smarter.*
 ## Tone & Presentation
 - **Cozy but real stakes:** cute presentation; pets can be knocked out, retire,
   or suffer if pushed too hard. Tension drives engagement and streaming.
-- **Art direction:** 2D skeletal animation (Spine/Unity Skeleton2D), 2–3 rig
+- **Art direction:** 2D animation, 2–3 rig
   families (critter, bird, blob/snake), shared animation libraries retargeted
-  across species.
+  across species. Animation technique (frame sequences today; skeletal rig
+  decision — Godot Skeleton2D vs Spine vs layered static parts — deferred to
+  rig milestone-zero).
 - **AI art pipeline:** locally generated creature art (local ComfyUI Desktop,
   RTX 3070 Ti 8 GB — turbo-quant models, no cloud generation) with style
   enforced by prompt discipline + DINOv3 reference conditioning (style-LoRA
@@ -172,13 +174,15 @@ Breed a dynasty heir → Adopt again, one decision smarter.*
   style/structure reference — deformation-safe overlap AND coherent silhouette.
   Evolution branches become part recombinations, not full regenerations.
 - **Cutout:** BiRefNet background removal to layered parts.
-- **Rigging:** Unity Skeleton2D, shared ~25-bone critter rig template
-  (~90% manual; paid once per family, retargeted across species). Rig designed
+- **Rigging:** rig milestone-zero (shared ~25-bone critter rig template,
+  ~90% manual; paid once per family, retargeted across species) — engine
+  choice (Godot Skeleton2D vs Spine) deferred; rig designed
   for the full 12-anim list (idle, idle-breathe, walk, run, melee-attack,
   ranged/special-attack, hurt, KO/faint, victory, eat, sleep, train);
   milestone zero keys only idle/walk/attack/hurt/KO as the retarget proof.
 - **Conventions:** 1024px generation canvas height, cut/layer at native res,
-  never upscale AI output; per-species world-scale normalization in Unity
+  never upscale AI output; per-species world-scale normalization at import
+  time
   (hamster ≈ 0.5u, badger ≈ 0.7u, owl ≈ 0.6u); ComfyUI workflow JSONs +
   prompt templates + seeds versioned in-repo (regeneration must be
   reproducible); `bakeoff/` git-ignored, approved masters committed.
@@ -234,6 +238,6 @@ species-specific part recombinations. Temperament lean = starting bias only.
   success (benchmark: Backpack Battles 1M+ units), Mostly Positive or better.
 
 ## Engine & Team
-- **Engine:** Unity (best-in-class 2D skeletal animation ecosystem, C#).
+- **Engine:** Godot 4.7.2 (GDScript; agent-first tooling via gd-tools).
 - **Approach:** prototype-first; prove the riskiest element (arena sim + art
   pipeline) before committing to production scale.
