@@ -19,6 +19,7 @@ public sealed class Simulator
     private readonly SeededRng _rng;
     private readonly List<BattleEvent> _events = [];
     private readonly List<SimPet> _pets;
+    private readonly List<Projectile> _projectiles = [];
 
     public Simulator(BattleConfig config)
     {
@@ -44,6 +45,8 @@ public sealed class Simulator
             TryAttack(pet);
             pet.TicksSinceLastAttack++;
         }
+
+        AdvanceProjectiles();
     }
 
     /// <summary>
@@ -67,16 +70,54 @@ public sealed class Simulator
 
         pet.TicksSinceLastAttack = 0;
 
+        var damage = MathF.Max(0f, pet.Config.Stats.AttackDamage - target.Config.Stats.Armor);
+
         if (_rng.NextDouble() < target.Config.Stats.DodgeChance)
         {
             _events.Add(new DodgedEvent(Tick, pet, target));
             return;
         }
 
-        var damage = MathF.Max(0f, pet.Config.Stats.AttackDamage - target.Config.Stats.Armor);
+        if (pet.Config.Archetype == Archetype.Ranged)
+        {
+            LaunchProjectile(pet, target, damage);
+            return;
+        }
+
         target.CurrentHp -= damage;
         _events.Add(new AttackedEvent(Tick, pet, target, damage));
     }
+
+    /// <summary>Projectile travel speed in arena units per tick.</summary>
+    private const float ProjectileSpeed = 5f;
+
+    private void LaunchProjectile(SimPet attacker, SimPet target, float damage)
+    {
+        var travelTicks = (int)MathF.Ceiling(Vec2.Distance(attacker.Position, target.Position) / ProjectileSpeed);
+        _projectiles.Add(new Projectile(target, damage, Tick + travelTicks));
+        _events.Add(new ProjectileSpawnedEvent(Tick, attacker, target, damage, Tick + travelTicks));
+    }
+
+    private void AdvanceProjectiles()
+    {
+        for (var i = _projectiles.Count - 1; i >= 0; i--)
+        {
+            var projectile = _projectiles[i];
+            if (projectile.ArrivalTick != Tick)
+            {
+                continue;
+            }
+
+            _projectiles.RemoveAt(i);
+            if (projectile.Target.IsAlive)
+            {
+                projectile.Target.CurrentHp -= projectile.Damage;
+                _events.Add(new ProjectileHitEvent(Tick, projectile.Target, projectile.Damage));
+            }
+        }
+    }
+
+    private sealed record Projectile(SimPet Target, float Damage, int ArrivalTick);
 
     /// <summary>
     /// Target selection (spec FR3): nearest alive enemy by default; Clever
