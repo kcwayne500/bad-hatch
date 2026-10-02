@@ -10,4 +10,6 @@ public abstract record BattleEvent(int Tick);
 
 public sealed record SpawnedEvent(int Tick, WorldPet Pet) : BattleEvent(Tick);
 
+public sealed record MovedEvent(int Tick, PetId Pet, Vec2 From, Vec2 To) : BattleEvent(Tick);
+
 public sealed record BattleEndedEvent(int Tick, Team? Winner) : BattleEvent(Tick);

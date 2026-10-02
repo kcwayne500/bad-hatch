@@ -21,26 +21,27 @@ Red → Green → Refactor per workflow.md.
 
 - [x] Task: Write failing tests for deterministic RNG and world state (Red)
       (f498474)
-  - [ ] Seeded RNG produces identical sequences for identical seeds across
+  - [x] Seeded RNG produces identical sequences for identical seeds across
         runs
-  - [ ] World initializes from battle config (pets, teams, arena bounds,
+  - [x] World initializes from battle config (pets, teams, arena bounds,
         seed)
 - [x] Task: Implement deterministic RNG, config models, tick loop skeleton
       (Green) (efc985a)
   - [x] `BattleConfig`, `PetConfig` (stats incl. armor/dodge, archetype,
         stance field, temperament preset, behavior parameters), immutable
         world state
-  - [ ] `Simulator.Step()` advances one tick; run-to-completion helper;
+  - [x] `Simulator.Step()` advances one tick; run-to-completion helper;
         tick-limit draw
 - [x] Task: Write failing tests for event stream (Red) → implement
       tick-ordered event log (Green) (c91f150)
 - [x] Task: Refactor + verify >80% coverage on new code (c91f150 — 87.6%
       line / 90% branch, no refactor needed)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 1d57757 — approved by user]
 
 ## Phase 3 — Movement & Targeting
 
-- [ ] Task: Write failing tests for movement behaviors (Red)
+- [~] Task: Write failing tests for movement behaviors (Red)
   - [ ] Melee approaches target into attack range; ranged holds kiting
         threshold
   - [ ] Pets clamp to arena bounds

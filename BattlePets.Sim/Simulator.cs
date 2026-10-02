@@ -13,16 +13,96 @@ public sealed class Simulator
 
     public IReadOnlyList<BattleEvent> Events { get; }
 
+    public IReadOnlyList<SimPet> Pets { get; }
+
     private readonly BattleConfig _config;
     private readonly List<BattleEvent> _events = [];
+    private readonly List<SimPet> _pets;
 
     public Simulator(BattleConfig config)
     {
         _config = config;
         Events = _events.AsReadOnly();
+        _pets = World.Create(config).Pets.Select(sp => new SimPet(sp)).ToList();
+        Pets = _pets.AsReadOnly();
     }
 
-    public void Step() => Tick++;
+    public void Step()
+    {
+        foreach (var pet in _pets.Where(p => p.IsAlive))
+        {
+            if (pet.Target is null || !pet.Target.IsAlive)
+            {
+                pet.Target = SelectTarget(pet);
+            }
+
+            MovePet(pet);
+        }
+
+        Tick++;
+    }
+
+    /// <summary>
+    /// Target selection (spec FR3): nearest alive enemy by default; Clever
+    /// temperament targets the weakest enemy (lowest current HP). Ties break
+    /// deterministically by pet id.
+    /// </summary>
+    internal SimPet? SelectTarget(SimPet pet) =>
+        _pets.Where(e => e.Team != pet.Team && e.IsAlive)
+             .Select(e => (Pet: e, Score: pet.Config.Temperament == Temperament.Clever
+                 ? e.CurrentHp
+                 : Vec2.Distance(pet.Position, e.Position)))
+             .OrderBy(x => x.Score)
+             .ThenBy(x => x.Pet.Id.Value)
+             .Select(x => x.Pet)
+             .FirstOrDefault();
+
+    /// <summary>
+    /// Archetype movement (spec FR3): melee approaches until within attack
+    /// range; ranged holds its kiting range (backs away when the target is
+    /// inside it, approaches when outside). All movement clamps to arena
+    /// bounds. Never overshoots the equilibrium distance in one tick.
+    /// </summary>
+    private void MovePet(SimPet pet)
+    {
+        var target = pet.Target;
+        if (target is null)
+        {
+            return;
+        }
+
+        var offset = target.Position - pet.Position;
+        var dist = offset.Length();
+        if (dist < 1e-6f)
+        {
+            return;
+        }
+
+        var dir = offset * (1f / dist);
+        var range = pet.Config.Stats.Range;
+        var speed = pet.Config.Stats.MoveSpeed;
+
+        Vec2 newPos;
+        if (pet.Config.Archetype == Archetype.Ranged)
+        {
+            var step = MathF.Min(speed, MathF.Abs(dist - range));
+            newPos = dist < range ? pet.Position - dir * step : pet.Position + dir * step;
+        }
+        else
+        {
+            newPos = dist > range ? pet.Position + dir * MathF.Min(speed, dist - range) : pet.Position;
+        }
+
+        newPos = new Vec2(
+            Math.Clamp(newPos.X, 0f, _config.Bounds.Width),
+            Math.Clamp(newPos.Y, 0f, _config.Bounds.Height));
+
+        if (newPos != pet.Position)
+        {
+            _events.Add(new MovedEvent(Tick, pet.Id, pet.Position, newPos));
+            pet.Position = newPos;
+        }
+    }
 
     /// <summary>
     /// Advances until the tick limit is reached. Phase 2: the only outcome

@@ -1,6 +1,21 @@
 namespace BattlePets.Sim;
 
-public readonly record struct Vec2(float X, float Y);
+public readonly record struct Vec2(float X, float Y)
+{
+    public static Vec2 operator +(Vec2 a, Vec2 b) => new(a.X + b.X, a.Y + b.Y);
+    public static Vec2 operator -(Vec2 a, Vec2 b) => new(a.X - b.X, a.Y - b.Y);
+    public static Vec2 operator *(Vec2 v, float s) => new(v.X * s, v.Y * s);
+
+    public static float Distance(Vec2 a, Vec2 b)
+    {
+        var d = a - b;
+        return MathF.Sqrt(d.X * d.X + d.Y * d.Y);
+    }
+
+    public float Length() => MathF.Sqrt(X * X + Y * Y);
+
+    public Vec2 Normalized() => Length() is var len && len < 1e-6f ? this : this * (1f / len);
+}
 
 public sealed record PetId(int Value);
 
