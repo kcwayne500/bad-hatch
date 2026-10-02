@@ -1,0 +1,61 @@
+# Plan: Diet-Based Evolution System
+
+*Track ID: `diet-evolution_20261003`*
+
+## Phase 1 — Diet System Core (TDD, headless)
+
+- [ ] Task: Write failing tests: `DietPoints` accumulation in `BattlePets.Sim`
+      (food type enum, +10 points per feed, deterministic, no decay)
+- [ ] Task: Implement `DietPoints` until green
+- [ ] Task: Write failing tests: `FoodInventory` stock tracking
+      (start with 3 of each, consume on feed, no negative stock)
+- [ ] Task: Implement `FoodInventory` until green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 2 — Evolution Branch Determination (TDD, headless)
+
+- [ ] Task: Write failing tests: branch determination logic
+      (dominant diet wins, tie-break toward species lean, all 3 branches per species)
+- [ ] Task: Implement `EvolutionBranch` enum + `determine_branch()` until green
+- [ ] Task: Write failing tests: branch stat modifiers
+      (Power: +30% atk/−10% spd, Speed: +30% spd/−10% hp, Tank: +30% hp+armor/−10% atk)
+- [ ] Task: Implement `apply_branch_modifiers()` until green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 3 — RaiseState Integration (TDD, headless)
+
+- [ ] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
+      (feed with food type consumes stock, adds diet points, advances day)
+- [ ] Task: Extend `RaiseState` with diet system until green
+- [ ] Task: Write failing tests: evolution trigger at juvenile→prime
+      (after 3rd interval, pet evolves based on diet points, stats modified)
+- [ ] Task: Implement evolution trigger in `RaiseState` until green
+- [ ] Task: Write failing tests: `effective_stats()` includes branch modifiers
+      (training bonus + branch modifier stack correctly)
+- [ ] Task: Update `effective_stats()` until green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 4 — Slice Flow & Rewards (TDD, headless)
+
+- [ ] Task: Write failing tests: `SliceFlow` grants food rewards after round wins
+      (draft-pick reward includes food stock, player picks 1 of 3)
+- [ ] Task: Implement food reward in `SliceFlow` until green
+- [ ] Task: Write failing tests: diet points persist across battles in a run
+      (feeding between rounds accumulates, evolution happens once)
+- [ ] Task: Implement diet persistence in `SliceFlow` until green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 5 — UI Integration
+
+- [ ] Task: Food inventory display (3 food types with stock counts)
+- [ ] Task: Three feed buttons (meat/fish/grain), disabled when out of stock
+- [ ] Task: Lean indicator (subtle text when one diet group >50% of total)
+- [ ] Task: Evolution reveal moment (branch name + stat changes at juvenile→prime)
+- [ ] Task: Battle screen shows evolved form name and stats
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 6 — Acceptance & Track Close
+
+- [ ] Task: Run all 8 spec acceptance criteria checks; record results in plan notes
+- [ ] Task: Update `workflow.md` Development Commands if needed
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
