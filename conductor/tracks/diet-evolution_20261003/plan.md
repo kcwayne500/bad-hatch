@@ -54,8 +54,10 @@
 - [x] Task: Battle screen shows evolved form name and stats [651a5cb]
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [651a5cb]
 
-## Phase 6 — Acceptance & Track Close
+## Phase 6 — Acceptance & Track Close [checkpoint: 96b0bd7]
 
-- [ ] Task: Run all 8 spec acceptance criteria checks; record results in plan notes
-- [ ] Task: Update `workflow.md` Development Commands if needed
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Run all 8 spec acceptance criteria checks; record results in plan notes [96b0bd7]
+- [x] Task: Update `workflow.md` Development Commands if needed [af2c11e]
+- [x] Task: Strengthen `code_styleguides/gdscript.md` with the coverage-injection
+      and parse-check rules this track hit [see note]
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [af2c11e]

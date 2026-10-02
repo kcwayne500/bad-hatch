@@ -50,6 +50,19 @@ are the ones a reviewer cannot infer from `gd-tools lint`.
     will, and the coverage tracker then fails to inject into the file
     ("Trackers could not be injected"). Use a single-line expression or an
     intermediate variable instead.
+    The failure is **silent and deceptively reassuring**: the instrumented
+    source fails to parse, the script never reloads, and the file drops out of
+    the coverage plan while the headline coverage percentage goes *up* (the
+    unmeasured file leaves the denominator). `gd-tools lint` and
+    `gd-tools format --check` both pass. Detect it by comparing the
+    "N/M targets instrumented" count against the previous run — if that count
+    drops, a file was silently excluded.
+-   **`gd-tools lint` and `gd-tools format --check` do not prove a file
+    parses.** They accept invalid GDScript; e.g. `[DietPoints.FoodType.MEAT] * 3`
+    (array repeat is not allowed for enum values) passes both, and
+    `gd-tools test` then reports only a bare `Unable to load suite script` with
+    no line number. Locate the error with
+    `godot --headless --check-only --script res://<path>.gd`.
 -   Test suites extend `GdToolsTest`, live in `godot/tests/test_*.gd`, and use
     `fail()` / `assert_*` — a `push_error` inside code under test fails the suite
     with "Godot engine errors were reported", so error reporting in library code
