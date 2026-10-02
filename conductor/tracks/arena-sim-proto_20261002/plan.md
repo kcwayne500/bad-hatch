@@ -25,8 +25,9 @@ Red → Green → Refactor per workflow.md.
         seed)
 - [ ] Task: Implement deterministic RNG, config models, tick loop skeleton
       (Green)
-  - [ ] `BattleConfig`, `PetConfig` (stats, archetype, temperament params),
-        immutable world state
+  - [ ] `BattleConfig`, `PetConfig` (stats incl. armor/dodge, archetype,
+        stance field, temperament preset, behavior parameters), immutable
+        world state
   - [ ] `Simulator.Step()` advances one tick; run-to-completion helper;
         tick-limit draw
 - [ ] Task: Write failing tests for event stream (Red) → implement
@@ -42,20 +43,27 @@ Red → Green → Refactor per workflow.md.
   - [ ] Pets clamp to arena bounds
 - [ ] Task: Implement steering/movement (Green)
 - [ ] Task: Write failing tests for target selection (Red)
-  - [ ] Nearest-enemy default; re-target on target KO; aggression bias
-        deterministic
+  - [ ] Nearest-enemy default; re-target on target KO; clever temperament
+        targets weakest (lowest HP) enemy — all deterministic
 - [ ] Task: Implement target selection (Green)
+- [ ] Task: Write failing tests for temperament retreat behavior (Red)
+  - [ ] Timid pets retreat below HP threshold; bold pets never retreat
+        first; aggressive pets chase fleeing enemies past safe distance
+- [ ] Task: Implement retreat/hold-ground behavior (Green)
 - [ ] Task: Refactor + coverage check
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4 — Attacks, Damage & Battle Resolution
 
 - [ ] Task: Write failing tests for melee attacks (Red) — cooldown timing,
-      contact-range hit, damage
+      contact-range hit, damage mitigated by armor
 - [ ] Task: Implement melee attack resolution (Green)
 - [ ] Task: Write failing tests for ranged attacks (Red) — projectile spawn,
       deterministic travel time, hit
 - [ ] Task: Implement projectile resolution (Green)
+- [ ] Task: Write failing tests for dodge resolution (Red) — dodge stat
+      deterministically avoids hits from the seeded RNG stream
+- [ ] Task: Implement dodge resolution (Green)
 - [ ] Task: Write failing tests for KO & battle end (Red) — HP→0 removes pet
       + emits KO event; team wipe ends battle; tick cap → draw
 - [ ] Task: Implement KO/battle-end resolution (Green)

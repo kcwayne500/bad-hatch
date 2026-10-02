@@ -1,7 +1,7 @@
 # Spec: Deterministic Arena Battle Simulation Prototype
 
 **Track Type:** MVP / Bootstrap
-**Status:** Approved (v1)
+**Status:** Approved (v2 — aligned with product.md Battle & Arena v1)
 
 ## Overview
 
@@ -24,21 +24,29 @@ readable KO — is actually interesting.
 
 ### FR2 — Battle Entities & Configuration
 - Pets are configured declaratively: stats (HP, attack damage, attack
-  speed/cooldown, move speed, range), an archetype (`melee` or `ranged`), and
-  temperament parameters (e.g., `aggression`, `courage`) — hardcoded defaults
-  for now, but part of the input config (the raising-system hook point).
+  speed/cooldown, move speed, range, **armor, dodge** — the full product stat
+  model), an archetype (`melee` or `ranged`), a **stance** (`aggressive`,
+  `neutral`, `defensive` — the pre-battle agency hook; hardcoded `neutral`
+  for now), and a **temperament** from the five product-defined presets
+  (`timid`, `bold`, `aggressive`, `calm`, `clever`). Each preset maps to
+  documented behavior parameters (retreat threshold, chase distance, target
+  preference) — this mapping is the raising-system hook point.
 - A battle config defines: two opposing teams (up to N pets each, prototype
   target: 1v1 and 2v2), the arena bounds, and the seed.
 
 ### FR3 — Core Combat Loop
 - **Movement:** pets steer toward their target within arena bounds; melee pets
   approach into attack range, ranged pets attempt to maintain distance
-  (kiting threshold).
-- **Target selection:** nearest-enemy by default; aggression parameter biases
-  target choice (e.g., low aggression may target the "safest" enemy);
-  re-evaluated on target death.
+  (kiting threshold). Temperament drives retreat behavior: timid pets retreat
+  when HP falls below their threshold; bold pets never retreat first;
+  aggressive pets chase fleeing enemies past their safe distance (per the
+  product temperament rule table; stance layers on top as a modifier hook).
+- **Target selection:** nearest-enemy by default; clever-temperament pets
+  target the weakest (lowest current HP) enemy instead; re-evaluated on
+  target death. All rules deterministic.
 - **Attacks:** cooldown-driven; melee hits on contact range, ranged spawns a
-  travel-time projectile; damage resolves deterministically.
+  travel-time projectile; damage mitigated by armor, hits may be avoided via
+  dodge (both resolved deterministically from the seed).
 - **Resolution:** HP reaches 0 → pet is KO'd (removed from sim, event
   emitted); battle ends when one team has no living pets; hard cap tick limit
   → draw.
@@ -73,6 +81,10 @@ readable KO — is actually interesting.
 3. Batch runner output shows *variation* across seeds (not one side always
    winning; battle lengths distributed, not degenerate).
 4. All tests pass headlessly via CLI (`dotnet test`).
+5. Two battles with identical configs except temperament (e.g., a timid
+   frontline vs a bold frontline) produce measurably different event streams
+   (retreat behavior, target choices) — proving temperament visibly drives
+   fights, the game's core design bet.
 
 ## Out of Scope (deferred to later tracks)
 
