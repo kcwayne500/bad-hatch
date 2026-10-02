@@ -35,23 +35,23 @@
 - [x] Task: Update `effective_stats()` until green [3cff3d0]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 4 — Slice Flow & Rewards (TDD, headless)
+## Phase 4 — Slice Flow & Rewards (TDD, headless) [checkpoint: 0d7edfd]
 
 - [x] Task: Write failing tests: `SliceFlow` grants food rewards after round wins
       (draft-pick reward includes food stock, player picks 1 of 3)
-- [x] Task: Implement food reward in `SliceFlow` until green
+- [x] Task: Implement food reward in `SliceFlow` until green [0d7edfd]
 - [x] Task: Write failing tests: diet points persist across battles in a run
       (feeding between rounds accumulates, evolution happens once)
-- [x] Task: Implement diet persistence in `SliceFlow` until green
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Implement diet persistence in `SliceFlow` until green [0d7edfd]
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) [0d7edfd]
 
 ## Phase 5 — UI Integration
 
-- [ ] Task: Food inventory display (3 food types with stock counts)
-- [ ] Task: Three feed buttons (meat/fish/grain), disabled when out of stock
-- [ ] Task: Lean indicator (subtle text when one diet group >50% of total)
-- [ ] Task: Evolution reveal moment (branch name + stat changes at juvenile→prime)
-- [ ] Task: Battle screen shows evolved form name and stats
+- [x] Task: Food inventory display (3 food types with stock counts) [012c9b7]
+- [x] Task: Three feed buttons (meat/fish/grain), disabled when out of stock [012c9b7]
+- [x] Task: Lean indicator (subtle text when one diet group >50% of total) [012c9b7]
+- [x] Task: Evolution reveal moment (branch name + stat changes at juvenile→prime) [012c9b7]
+- [x] Task: Battle screen shows evolved form name and stats [651a5cb]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 6 — Acceptance & Track Close
