@@ -1,0 +1,17 @@
+{
+  "_comment": "Anatomy regions (pixel coords on the 1024x1024 right-facing master) used to cut rig part layers. 'polygon' = single closed path; 'rects' = list of [x0,y0,x1,y1] unions. Regions deliberately overlap so layers compose back with deformation-safe margins. Head cut runs from back-of-head diagonally to the chest; body bottom overlaps the feet line; body left edge overlaps the tail.",
+  "parts": {
+    "head": {
+      "polygon": [[330, 320], [390, 175], [540, 155], [660, 165], [775, 290], [850, 340], [800, 420], [760, 490], [700, 545], [500, 575], [370, 500], [320, 400]]
+    },
+    "body": {
+      "polygon": [[370, 500], [500, 575], [700, 545], [770, 540], [775, 620], [740, 720], [720, 860], [690, 910], [430, 920], [330, 895], [240, 830], [210, 700], [230, 560], [300, 440]]
+    },
+    "legs": {
+      "rects": [[310, 810, 460, 925], [570, 790, 720, 900]]
+    },
+    "tail": {
+      "rects": [[200, 740, 330, 870]]
+    }
+  }
+}
