@@ -27,12 +27,12 @@
 - [x] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
       (feed with food type consumes stock, adds diet points, advances day) [9159cb5]
 - [x] Task: Extend `RaiseState` with diet system until green [9159cb5]
-- [~] Task: Write failing tests: evolution trigger at juvenile→prime
-      (after 3rd interval, pet evolves based on diet points, stats modified)
-- [ ] Task: Implement evolution trigger in `RaiseState` until green
-- [ ] Task: Write failing tests: `effective_stats()` includes branch modifiers
-      (training bonus + branch modifier stack correctly)
-- [ ] Task: Update `effective_stats()` until green
+- [x] Task: Write failing tests: evolution trigger at juvenile→prime
+      (after 3rd interval, pet evolves based on diet points, stats modified) [3cff3d0]
+- [x] Task: Implement evolution trigger in `RaiseState` until green [3cff3d0]
+- [x] Task: Write failing tests: `effective_stats()` includes branch modifiers
+      (training bonus + branch modifier stack correctly) [3cff3d0]
+- [x] Task: Update `effective_stats()` until green [3cff3d0]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4 — Slice Flow & Rewards (TDD, headless)
