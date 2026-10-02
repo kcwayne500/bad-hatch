@@ -27,7 +27,7 @@ porting reference until Phase 7.
   `[d4db9ce]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 3: Battle Simulation Core (TDD)
+## Phase 3: Battle Simulation Core (TDD) `[checkpoint: 35d4273]`
 
 - [x] Task: Port `MeleeAttackTests`, `MovementTests`, `DodgeTests` → failing
   tests → implement simulator movement/attack `[e570cc3]`
