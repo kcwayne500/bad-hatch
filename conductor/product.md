@@ -152,10 +152,62 @@ Breed a dynasty heir → Adopt again, one decision smarter.*
 - **Art direction:** 2D skeletal animation (Spine/Unity Skeleton2D), 2–3 rig
   families (critter, bird, blob/snake), shared animation libraries retargeted
   across species.
-- **AI art pipeline:** locally generated creature art (Flux/SDXL) with a style
-  LoRA, AI segmentation to layers, hand-tuned rigs on shared bone templates.
-  Steam AI-content disclosure at launch; commercial-safe generation only.
+- **AI art pipeline:** locally generated creature art (local ComfyUI Desktop,
+  RTX 3070 Ti 8 GB — turbo-quant models, no cloud generation) with style
+  enforced by prompt discipline + DINOv3 reference conditioning (style-LoRA
+  training stack only if that fails), BiRefNet cutouts to layers, hand-tuned
+  rigs on shared bone templates. Steam AI-content disclosure at launch;
+  commercial-safe generation only.
   Milestone zero: art pipeline proven end-to-end on ONE pet before any systems work.
+
+## Art Pipeline (milestone zero design)
+
+- **View scope:** profile-only side view, all pets face RIGHT (mirror flip
+  covers the other team). No turnaround generation for the demo.
+- **Style anchor:** 4-model local bake-off — Qwen-Image 2.1 int8, Z-Image
+  Turbo, FLUX.2-Krea 2 turbo int8, SDXL Turbo — same critter prompt × N seeds,
+  pick one anchor; consistency via prompt discipline + DINOv3 reference.
+- **Part strategy (hybrid):** generate the whole critter as design authority,
+  then regenerate each part (body, head, legs, tail) using the whole as
+  style/structure reference — deformation-safe overlap AND coherent silhouette.
+  Evolution branches become part recombinations, not full regenerations.
+- **Cutout:** BiRefNet background removal to layered parts.
+- **Rigging:** Unity Skeleton2D, shared ~25-bone critter rig template
+  (~90% manual; paid once per family, retargeted across species). Rig designed
+  for the full 12-anim list (idle, idle-breathe, walk, run, melee-attack,
+  ranged/special-attack, hurt, KO/faint, victory, eat, sleep, train);
+  milestone zero keys only idle/walk/attack/hurt/KO as the retarget proof.
+- **Conventions:** 1024px generation canvas height, cut/layer at native res,
+  never upscale AI output; per-species world-scale normalization in Unity
+  (hamster ≈ 0.5u, badger ≈ 0.7u, owl ≈ 0.6u); ComfyUI workflow JSONs +
+  prompt templates + seeds versioned in-repo (regeneration must be
+  reproducible); `bakeoff/` git-ignored, approved masters committed.
+- **Repo layout:** `art/workflows/` (versioned workflows + prompts),
+  `art/bakeoff/` (throwaway), `art/species/<name>/` (masters + part layers,
+  `hamster_base_<part>.png` naming), `art/ui/` (portraits, icons).
+- **Arenas:** Backyard Meadow + Tournament Hall — AI-painted parallax
+  backdrops (sky/far/mid/ground layers, BiRefNet split), clean horizontal
+  battle-line floor. UI: portraits are crops from approved masters; icons
+  are minimal flat vector, hand-finished.
+
+## Species Roster (v0)
+
+Real animals only — charm comes from personality and raising, not fantasy
+anatomy. Rig families: 4 critter / 2 bird / 2 blob (critter-heavy: the first,
+hardest rig gets the most reuse). Every species carries all three diet themes
+so the diet-points system works universally; branch visuals are
+species-specific part recombinations. Temperament lean = starting bias only.
+
+| # | Species | Rig family | Archetype | Temperament lean | Branch flavor (power/speed/tank) |
+|---|---------|-----------|-----------|------------------|----------------------------------|
+| 1 | Hamster (starter) | critter | melee | calm | brawler · zoomer · armored-ball |
+| 2 | Fox | critter | melee | bold/aggressive | feral · swiftpaw · bristlecoat |
+| 3 | Badger | critter | melee | aggressive | crusher · digger · slabhide |
+| 4 | Cat | critter | melee | clever | hunter · shadow · puffball |
+| 5 | Owl | bird | ranged | calm/clever | talon · gale · great-horn |
+| 6 | Songbird | bird | ranged | timid | warbler · dart · fluffball |
+| 7 | Frog | blob | ranged | calm | bullfrog · springleg · toadstall |
+| 8 | Axolotl | blob | ranged | timid/clever | regrower · newt-wave · muddweller |
 
 ## Scope
 
