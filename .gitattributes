@@ -1,0 +1,9 @@
+# Normalize text files in the repository to LF.
+#
+# The working tree was mixed: 398 tracked files contained CRLF and 494 were
+# LF-only, with core.autocrlf=false so git never converted anything. That made
+# `git diff` render whole files as rewritten, hiding real changes.
+#
+# `text=auto` lets git detect binaries (sprites, GIFs, audio under art/) and
+# leave them untouched, so a blanket rule is safe here.
+* text=auto eol=lf
