@@ -30,10 +30,10 @@
 
 ## Phase 4 — Battle Presentation
 
-- [ ] Task: Write failing tests: sim battle → event stream mapping
+- [x] Task: Write failing tests: sim battle → event stream mapping
       (attack→attack anim, hp drop→hurt, ko→ko) in sim tests
-- [ ] Task: Implement event stream mapping until green
-- [ ] Task: Battle scene: health bars both sides, battle log line, blob
+- [x] Task: Implement event stream mapping until green
+- [x] Task: Battle scene: health bars both sides, battle log line, blob
       shadows, event-driven animation playback
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
