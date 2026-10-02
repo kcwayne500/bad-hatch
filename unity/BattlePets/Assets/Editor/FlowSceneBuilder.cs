@@ -92,6 +92,13 @@ namespace BattlePets.Editor
             battle.LogText = controller.BattleLogText;
             controller.Battle = battle;
 
+            // UI input: without an EventSystem, buttons and the name InputField
+            // render but never receive clicks.
+            if (Object.FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
+                new GameObject("EventSystem",
+                    typeof(UnityEngine.EventSystems.EventSystem),
+                    typeof(UnityEngine.EventSystems.StandaloneInputModule));
+
             // Initial screen state: panels are children of the Canvas, so they
             // never appear as root objects — deactivate them explicitly.
             controller.RaisePanel.SetActive(false);
