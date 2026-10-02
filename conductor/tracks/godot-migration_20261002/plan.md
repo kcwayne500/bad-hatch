@@ -36,8 +36,8 @@ porting reference until Phase 7.
   projectiles `[dab7161]`
 - [x] Task: Port `BattleResolutionTests`, `EventStreamTests` → failing tests →
   implement battle resolution + event stream `[ff75025]`
-- [ ] Task: Port `BattleReportTests` → failing tests → implement
-  `scripts/sim/battle_report.gd`
+- [x] Task: Port `BattleReportTests` → failing tests → implement
+  `scripts/sim/battle_report.gd` `[35d4273]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4: Raise Sim, Director, Full Determinism (TDD)
