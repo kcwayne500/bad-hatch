@@ -16,12 +16,14 @@ public sealed class Simulator
     public IReadOnlyList<SimPet> Pets { get; }
 
     private readonly BattleConfig _config;
+    private readonly SeededRng _rng;
     private readonly List<BattleEvent> _events = [];
     private readonly List<SimPet> _pets;
 
     public Simulator(BattleConfig config)
     {
         _config = config;
+        _rng = new SeededRng(config.Seed);
         Events = _events.AsReadOnly();
         _pets = World.Create(config).Pets.Select(sp => new SimPet(sp)).ToList();
         Pets = _pets.AsReadOnly();
@@ -29,6 +31,8 @@ public sealed class Simulator
 
     public void Step()
     {
+        Tick++;
+
         foreach (var pet in _pets.Where(p => p.IsAlive))
         {
             if (pet.Target is null || !pet.Target.IsAlive)
@@ -37,9 +41,41 @@ public sealed class Simulator
             }
 
             MovePet(pet);
+            TryAttack(pet);
+            pet.TicksSinceLastAttack++;
+        }
+    }
+
+    /// <summary>
+    /// Attack resolution (spec FR3): when in range and off cooldown, the pet
+    /// attacks. Each attack consumes one roll from the seeded RNG stream for
+    /// the target's dodge check — damage = max(0, attack − armor).
+    /// </summary>
+    private void TryAttack(SimPet pet)
+    {
+        var target = pet.Target;
+        if (target is null || !target.IsAlive)
+        {
+            return;
         }
 
-        Tick++;
+        if (pet.TicksSinceLastAttack < pet.Config.Stats.AttackCooldownTicks
+            || Vec2.Distance(pet.Position, target.Position) > pet.Config.Stats.Range)
+        {
+            return;
+        }
+
+        pet.TicksSinceLastAttack = 0;
+
+        if (_rng.NextDouble() < target.Config.Stats.DodgeChance)
+        {
+            _events.Add(new DodgedEvent(Tick, pet, target));
+            return;
+        }
+
+        var damage = MathF.Max(0f, pet.Config.Stats.AttackDamage - target.Config.Stats.Armor);
+        target.CurrentHp -= damage;
+        _events.Add(new AttackedEvent(Tick, pet, target, damage));
     }
 
     /// <summary>

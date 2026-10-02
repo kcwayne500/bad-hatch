@@ -63,7 +63,7 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 4 — Attacks, Damage & Battle Resolution
 
-- [ ] Task: Write failing tests for melee attacks (Red) — cooldown timing,
+- [~] Task: Write failing tests for melee attacks (Red) — cooldown timing,
       contact-range hit, damage mitigated by armor
 - [ ] Task: Implement melee attack resolution (Green)
 - [ ] Task: Write failing tests for ranged attacks (Red) — projectile spawn,

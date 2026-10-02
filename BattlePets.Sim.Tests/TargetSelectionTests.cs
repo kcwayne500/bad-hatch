@@ -37,7 +37,7 @@ public class TargetSelectionTests
         Assert.Equal(Team.B, solo.Target?.Team);
         // Both B pets spawn equidistant; the tie must break deterministically
         // by id, so the first B pet is chosen.
-        Assert.Equal(sim.Pets.Where(p => p.Team == Team.B).Min(p => p.Id.Value), solo.Target.Id.Value);
+        Assert.Equal(sim.Pets.Where(p => p.Team == Team.B).Min(p => p.Id.Value), solo.Target!.Id.Value);
     }
 
     [Fact]

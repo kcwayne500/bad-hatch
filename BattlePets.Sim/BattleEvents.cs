@@ -12,4 +12,8 @@ public sealed record SpawnedEvent(int Tick, WorldPet Pet) : BattleEvent(Tick);
 
 public sealed record MovedEvent(int Tick, PetId Pet, Vec2 From, Vec2 To) : BattleEvent(Tick);
 
+public sealed record AttackedEvent(int Tick, SimPet Attacker, SimPet Target, float Damage) : BattleEvent(Tick);
+
+public sealed record DodgedEvent(int Tick, SimPet Attacker, SimPet Target) : BattleEvent(Tick);
+
 public sealed record BattleEndedEvent(int Tick, Team? Winner) : BattleEvent(Tick);
