@@ -274,7 +274,7 @@ comfy --json workflow validate --workflow <wf.json>     # preflight
 comfy --json run --workflow <wf.json>                   # submit (watch: jobs watch <prompt_id>)
 
 # Slice art: Godot-ready frame export + hue-shift opponent variants
-py art/scripts/build_unity_strips.py            # loop5_/hamster4_ assets -> godot/art/<Species>/<state>/frame-###.png
+py art/scripts/build_state_frames.py           # loop5_/hamster4_ assets -> godot/art/<Species>/<state>/frame-###.png
 py art/scripts/recolor_variant.py --src godot/art/Fox --dst godot/art/FoxFrost --hue 150
 py art/scripts/recolor_variant.py --src godot/art/Fox --dst godot/art/FoxChampion --hue -70 --sat 1.25
 

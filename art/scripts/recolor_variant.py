@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""Create a hue-shifted recolor variant of a species' Unity frame set.
+"""Create a hue-shifted recolor variant of a species' Godot frame set.
 
 Free opponent variants for the playable slice: every frame PNG under
-<unity Art>/<src>/ is hue-rotated (alpha untouched) into <dst>.
+godot/art/<src>/ is hue-rotated (alpha untouched) into <dst>.
 
 Example:
   py art/scripts/recolor_variant.py --src Fox --dst FoxFrost --hue 150
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-UNITY_ART = ROOT / "unity" / "BattlePets" / "Assets" / "Art"
+GODOT_ART = ROOT / "godot" / "art"
 
 
 def recolor(img: Image.Image, hue_deg: float, sat_mult: float) -> Image.Image:
@@ -46,8 +46,8 @@ if __name__ == "__main__":
     ap.add_argument("--sat", type=float, default=1.0, help="saturation multiplier")
     args = ap.parse_args()
 
-    src_root = UNITY_ART / args.src
-    dst_root = UNITY_ART / args.dst
+    src_root = GODOT_ART / args.src
+    dst_root = GODOT_ART / args.dst
     count = 0
     for src_png in sorted(src_root.rglob("frame-*.png")):
         rel = src_png.relative_to(src_root)

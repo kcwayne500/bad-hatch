@@ -1,16 +1,16 @@
 #!/usr/bin/env python
-"""Export species state animations as Unity-ready per-frame PNGs.
+"""Export species state animations as per-frame PNGs for the Godot project.
 
 Sources (approved loops from the M0 art pipeline):
   fox     -> art/bakeoff/_scratch/loop5_{walk,attack,hurt,ko}/cycle/frame-*.png (24 fps)
   hamster -> art/bakeoff/_scratch/hamster4_{walk,attack,hurt,ko}.gif (frame delays from GIF)
 
 Output per species:
-  unity/BattlePets/Assets/Art/<Species>/<state>/frame-###.png
-  unity/BattlePets/Assets/Art/<Species>/manifest.json  (SliceAnimBuilder.cs input)
+  godot/art/<Species>/<state>/frame-###.png
+  godot/art/<Species>/manifest.json  (SpriteFramesBuilder.gd input)
 
 All states of one species are pasted bottom-center onto a shared canvas so a
-single SpriteRenderer can swap states without the pet jumping.
+single AnimatedSprite2D can swap states without the pet jumping.
 Idle is the first walk frame (motion is code-driven squash & stretch).
 """
 import json
@@ -21,7 +21,7 @@ from PIL import Image, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRATCH = ROOT / "art" / "bakeoff" / "_scratch"
-UNITY_ART = ROOT / "unity" / "BattlePets" / "Assets" / "Art"
+GODOT_ART = ROOT / "godot" / "art"
 
 STATES = ("walk", "attack", "hurt", "ko")
 LOOPING = {"walk", "attack"}  # hurt/ko play once
@@ -79,20 +79,20 @@ def export_species(name: str, loader) -> None:
 
     manifest: dict[str, dict] = {}
     for state, (frames, fps) in loaded.items():
-        out_dir = UNITY_ART / name / state
+        out_dir = GODOT_ART / name / state
         out_dir.mkdir(parents=True, exist_ok=True)
         for i, canvas in enumerate(paste_bottom_center([scrub_shadow(f) for f in frames], canvas_w, canvas_h)):
             canvas.save(out_dir / f"frame-{i:03d}.png")
         manifest[state] = {"fps": fps, "frames": len(frames), "loop": state in LOOPING,
                            "width": canvas_w, "height": canvas_h}
 
-    # idle = first walk frame, static (squash & stretch is code-driven in Unity)
-    idle_dir = UNITY_ART / name / "idle"
+    # idle = first walk frame, static (squash & stretch is code-driven in Godot)
+    idle_dir = GODOT_ART / name / "idle"
     idle_dir.mkdir(parents=True, exist_ok=True)
     paste_bottom_center([scrub_shadow(f) for f in loaded["walk"][0][:1]], canvas_w, canvas_h)[0].save(idle_dir / "frame-000.png")
     manifest["idle"] = {"fps": 0, "frames": 1, "loop": True, "width": canvas_w, "height": canvas_h}
 
-    (UNITY_ART / name / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    (GODOT_ART / name / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"{name}: canvas {canvas_w}x{canvas_h}, " +
           ", ".join(f"{s}={m['frames']}f@{m['fps']}fps" for s, m in manifest.items()))
 

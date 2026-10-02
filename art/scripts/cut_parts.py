@@ -5,7 +5,7 @@ Two modes:
 
 1. ``--biref-mask`` (preferred): layer alpha = BiRefNet foreground mask
    intersected with the feathered part region - transparent layered PNGs
-   ready for Unity Skeleton2D rigging. Generate the mask first with
+   ready for Skeleton2D rigging. Generate the mask first with
    ``art/workflows/cutout_birefnet.json`` (expects the master as
    ``hamster_base.png`` in the ComfyUI input dir), then pass the mask PNG.
 
