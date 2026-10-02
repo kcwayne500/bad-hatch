@@ -486,4 +486,9 @@ $RECYCLE.BIN/
 # ComfyUI bake-off outputs (conventions: git-ignored)
 art/bakeoff/
 
+# Godot 4+ specific ignores
+godot/.godot/
+godot/.gd-tools/
+godot/android/
+
 .netbuild/
