@@ -60,3 +60,7 @@
 5. Win -> slice-complete, loss -> retry: PASS (SliceFlowTests + EndPanel/Retry wired)
 
 Sim tests: 78/78 green. Commits: 711e5fd, 961eddb, b7026b3, 136d244, cfd3c63, 7e494f8, 7024d2e, bc07853, fb124f6.
+
+## Review Fixes (post-close review)
+- [x] High: SliceFlowController.Update double-advance — ladder skipped a battle in play mode (guard: finished battle only consumed while BattlePanel active).
+- [x] Medium: BattleController one-shot anim dedup — attack/hurt/ko now always retrigger (auto-return to idle was never reflected in LastAnim).

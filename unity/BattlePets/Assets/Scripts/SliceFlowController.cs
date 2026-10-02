@@ -86,7 +86,8 @@ public class SliceFlowController : MonoBehaviour
 
     private void Update()
     {
-        if (_flow == null || Battle == null || !Battle.Finished || EndPanel.activeSelf) return;
+        if (_flow == null || Battle == null || !Battle.Finished
+            || !BattlePanel.activeSelf || EndPanel.activeSelf) return;
         bool won = _flow.ReportResult(Battle.Winner);
         if (_flow.SliceComplete)
         {

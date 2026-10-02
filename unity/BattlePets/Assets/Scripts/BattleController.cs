@@ -86,7 +86,10 @@ namespace BattlePets.Client
             {
                 case PlayAnimCommand a:
                     var side = _sides.Find(s => s.Id.Equals(a.Pet));
-                    if (side != null && a.Anim != side.LastAnim)
+                    // One-shot anims (attack/hurt/ko) auto-return to idle, so
+                    // repeats must always retrigger; loopers dedup instead.
+                    bool oneShot = a.Anim is "attack" or "hurt" or "ko";
+                    if (side != null && (oneShot || a.Anim != side.LastAnim))
                     {
                         side.LastAnim = a.Anim;
                         side.Anim.SetTrigger(a.Anim);
