@@ -27,7 +27,7 @@
 - [x] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
       (feed with food type consumes stock, adds diet points, advances day) [9159cb5]
 - [x] Task: Extend `RaiseState` with diet system until green [9159cb5]
-- [ ] Task: Write failing tests: evolution trigger at juvenile→prime
+- [~] Task: Write failing tests: evolution trigger at juvenile→prime
       (after 3rd interval, pet evolves based on diet points, stats modified)
 - [ ] Task: Implement evolution trigger in `RaiseState` until green
 - [ ] Task: Write failing tests: `effective_stats()` includes branch modifiers

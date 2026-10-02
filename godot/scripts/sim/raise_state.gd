@@ -22,6 +22,10 @@ const HUNGER_DECAY_PER_DAY := 20.0
 const HUNGER_MAX := 100.0
 const ENERGY_MAX := 100.0
 
+## Number of raising intervals after which the pet evolves from juvenile to
+## prime. Evolution happens exactly once, at this interval boundary.
+const EVOLUTION_INTERVAL := 3
+
 var name: String
 var day: int = 1
 var hunger: float = 70.0
@@ -29,12 +33,26 @@ var energy: float = ENERGY_MAX
 var bonus_power: int = 0
 var diet_points: DietPoints
 var food_inventory: FoodInventory
+var species: PetConfig.Species = PetConfig.Species.FOX
+
+## Interval at which the pet evolved, or 0 while still juvenile.
+var evolution_interval: int = 0
+## Branch chosen at evolution; only meaningful once has_evolved() is true.
+var evolution_branch: EvolutionBranch.Branch = EvolutionBranch.Branch.POWER
+## Evolved form's name; empty while the pet is still juvenile.
+var evolution_name: String = ""
+
 var _base_stats: PetStats
 
 
-func _init(base_stats: PetStats, pet_name: String = "Rusty") -> void:
+func _init(
+	base_stats: PetStats,
+	pet_name: String = "Rusty",
+	species_value: PetConfig.Species = PetConfig.Species.FOX
+) -> void:
 	_base_stats = base_stats
 	name = pet_name
+	species = species_value
 	diet_points = DietPoints.new()
 	food_inventory = FoodInventory.new()
 
@@ -76,10 +94,26 @@ func _advance_day() -> void:
 	hunger = maxf(0.0, hunger - HUNGER_DECAY_PER_DAY)
 
 
-## Base stats with the trained power bonus folded into AttackDamage;
-## everything else untouched.
+## Close out a raising interval. On the juvenile->prime boundary the pet
+## evolves: its branch is locked in from the accumulated diet points and its
+## evolved name is recorded. Later intervals never re-evolve.
+func advance_interval() -> void:
+	var was_evolved: bool = has_evolved()
+	evolution_interval += 1
+	if evolution_interval >= EVOLUTION_INTERVAL and not was_evolved:
+		evolution_branch = EvolutionBranch.determine_branch(diet_points, species)
+		evolution_name = EvolutionBranch.get_branch_name(evolution_branch, species)
+
+
+## True once the pet has crossed the juvenile->prime boundary.
+func has_evolved() -> bool:
+	return evolution_interval >= EVOLUTION_INTERVAL
+
+
+## Base stats with the trained power bonus folded into AttackDamage and, once
+## the pet has evolved, the evolution branch's stat identity applied on top.
 func effective_stats() -> PetStats:
-	return PetStats.new(
+	var trained := PetStats.new(
 		_base_stats.max_hp,
 		_base_stats.attack_damage + bonus_power,
 		_base_stats.attack_cooldown_ticks,
@@ -88,3 +122,6 @@ func effective_stats() -> PetStats:
 		_base_stats.armor,
 		_base_stats.dodge_chance
 	)
+	if not has_evolved():
+		return trained
+	return EvolutionBranch.apply_modifiers(evolution_branch, trained)
