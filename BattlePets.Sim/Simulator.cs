@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace BattlePets.Sim;
 
 public sealed record BattleResult(Team? Winner, int TicksElapsed);
