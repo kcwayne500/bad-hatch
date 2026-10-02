@@ -17,7 +17,7 @@ porting reference until Phase 7.
   update `.gitignore` `[ce209ba]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 2: Deterministic Primitives (TDD)
+## Phase 2: Deterministic Primitives (TDD) `[checkpoint: d4db9ce]`
 
 - [x] Task: Port `DeterministicRngTests` → write failing
   `tests/test_seeded_rng.gd` → implement `scripts/sim/seeded_rng.gd`
