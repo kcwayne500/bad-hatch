@@ -1,0 +1,85 @@
+# Plan: Arena Sim Prototype
+
+**Track:** arena-sim-proto_20261002
+**Architecture:** .NET solution with three projects — `BattlePets.Sim` (pure
+C# sim library, zero Unity deps), `BattlePets.Sim.Tests` (xUnit),
+`BattlePets.Cli` (batch runner). Every functional task follows
+Red → Green → Refactor per workflow.md.
+
+## Phase 1 — Solution Scaffold
+
+- [ ] Task: Scaffold .NET solution and projects
+  - [ ] Create `BattlePets.sln` with `BattlePets.Sim` (class library),
+        `BattlePets.Sim.Tests` (xUnit), `BattlePets.Cli` (console) —
+        targeting current .NET LTS
+  - [ ] Verify `dotnet test` runs a trivial smoke test headlessly; wire
+        coverage collector (`dotnet-coverage` / `coverlet`)
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 2 — Determinism Foundation & Tick Loop
+
+- [ ] Task: Write failing tests for deterministic RNG and world state (Red)
+  - [ ] Seeded RNG produces identical sequences for identical seeds across
+        runs
+  - [ ] World initializes from battle config (pets, teams, arena bounds,
+        seed)
+- [ ] Task: Implement deterministic RNG, config models, tick loop skeleton
+      (Green)
+  - [ ] `BattleConfig`, `PetConfig` (stats, archetype, temperament params),
+        immutable world state
+  - [ ] `Simulator.Step()` advances one tick; run-to-completion helper;
+        tick-limit draw
+- [ ] Task: Write failing tests for event stream (Red) → implement
+      tick-ordered event log (Green)
+- [ ] Task: Refactor + verify >80% coverage on new code
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 3 — Movement & Targeting
+
+- [ ] Task: Write failing tests for movement behaviors (Red)
+  - [ ] Melee approaches target into attack range; ranged holds kiting
+        threshold
+  - [ ] Pets clamp to arena bounds
+- [ ] Task: Implement steering/movement (Green)
+- [ ] Task: Write failing tests for target selection (Red)
+  - [ ] Nearest-enemy default; re-target on target KO; aggression bias
+        deterministic
+- [ ] Task: Implement target selection (Green)
+- [ ] Task: Refactor + coverage check
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 4 — Attacks, Damage & Battle Resolution
+
+- [ ] Task: Write failing tests for melee attacks (Red) — cooldown timing,
+      contact-range hit, damage
+- [ ] Task: Implement melee attack resolution (Green)
+- [ ] Task: Write failing tests for ranged attacks (Red) — projectile spawn,
+      deterministic travel time, hit
+- [ ] Task: Implement projectile resolution (Green)
+- [ ] Task: Write failing tests for KO & battle end (Red) — HP→0 removes pet
+      + emits KO event; team wipe ends battle; tick cap → draw
+- [ ] Task: Implement KO/battle-end resolution (Green)
+- [ ] Task: Refactor + coverage check
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 5 — CLI Batch Runner & Balance Insight
+
+- [ ] Task: Write failing CLI tests (Red) — `battle run --config --seed`
+      produces readable report from event stream
+- [ ] Task: Implement single-battle report (Green)
+- [ ] Task: Write failing batch tests (Red) —
+      `battle batch --matchups --count N` aggregates win rates, avg battle
+      length, KO distribution
+- [ ] Task: Implement batch aggregation (Green)
+- [ ] Task: Perf smoke: 1,000 battles complete in seconds; investigate any
+      pathology
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 6 — Acceptance Verification & Track Close
+
+- [ ] Task: Run all 4 spec acceptance criteria checks; record results in
+      plan notes
+- [ ] Task: Update `workflow.md` Development Commands with real dotnet
+      commands (setup/daily/pre-commit) — amends placeholder section
+- [ ] Task: Final coverage report (>80%) + full test suite green
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
