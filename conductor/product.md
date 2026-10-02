@@ -33,9 +33,10 @@ critters, then watch them actually fight.
 ## Core Gameplay
 
 ### Session Loop (20–30 min runs)
-- **Raising phase:** acquire pets, feed them (diet drives evolution branch),
-  train and manage their condition — with enough depth between fights to get
-  attached.
+- **Run rhythm:** Adopt → [Raise → Battle] × 7 intervals → Shed/Legacy. One
+  raising interval precedes each tournament round; the bracket is the run.
+- **Raising intervals (~2–3 min each):** the connective tissue between fights
+  and where most playtime is spent.
 - **Tournament phase:** fight through an escalating bracket (6–8 rounds) toward
   the championship cup; raising beats and rounds grow together so pacing stays
   even.
@@ -43,15 +44,30 @@ critters, then watch them actually fight.
   pet shed between runs.
 
 ### The Raising Sim (strategic depth — three interlocked systems)
-1. **Diet-based evolution:** what pets eat determines their evolution branch
-   (e.g., meat → brawler, fish → speedster).
-2. **Personality traits:** evolution shapes temperament; temperament drives
-   arena behavior (aggressive, protective, cowardly…).
-3. **Lifespan/aging:** a peak-performance window forces roster decisions;
-   aging paces the run.
+1. **Diet-based evolution (accumulating points):** each food group adds hidden
+   diet points to a track (meat → power, fish → speed, grain → tank…). At
+   life-stage transitions the pet evolves along the branch its accumulated
+   diet dictates — organic discovery ("I raised him on fish; of course he's an
+   eel-knight"), rewarding commitment to a raising idea.
+2. **Personality shaped by choices:** training/play choices directly shift
+   temperament stats (hard training → bold/aggressive, cuddles → calm,
+   puzzles → clever). Transparent cause-and-effect: players engineer a
+   temperament to fit their battle plan. Temperament stats are the parameter
+   hooks the battle sim consumes.
+3. **Lifespan/aging (ages per round):** the pet ages exactly once per raising
+   interval through scheduled life stages (juvenile → prime → senior →
+   retirement). Prime windows are stat peaks; the readable countdown ("4
+   intervals left in his prime") forces roster/stakes decisions. Battle
+   consequences land here: injury tokens block or degrade training actions;
+   Rest clears them.
 
-The interlock — diet → evolution → personality → arena behavior, bounded by
-lifespan — is the core design bet of the game.
+**Interval action economy:** 3 action slots per interval, chosen from
+🍲 Feed / 🏋️ Train / 🎲 Play / 😴 Rest / 🔭 Scout. Slots compete — builds
+emerge from what you can't do.
+
+The interlock — *what you feed decides what it becomes, how you train decides
+how it fights, and the aging clock decides how long you have to do both* — is
+the core design bet of the game.
 
 ### The Battle (spectacle + readability)
 - **Real-time arena sim:** pets move, chase, dodge, and attack like living
