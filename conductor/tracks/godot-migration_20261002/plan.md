@@ -42,10 +42,10 @@ porting reference until Phase 7.
 
 ## Phase 4: Raise Sim, Director, Full Determinism (TDD)
 
-- [ ] Task: Port `RaiseStateTests`, `SliceFlowTests` → failing tests →
-  implement `scripts/sim/raise_state.gd`, `slice_flow.gd`
-- [ ] Task: Port `BattleDirectorTests` → failing tests → implement
-  `scripts/sim/battle_director.gd` (event → ViewCommand mapping)
+- [x] Task: Port `RaiseStateTests`, `SliceFlowTests` → failing tests →
+  implement `scripts/sim/raise_state.gd`, `slice_flow.gd` `[cc9a841]`
+- [x] Task: Port `BattleDirectorTests` → failing tests → implement
+  `scripts/sim/battle_director.gd` (event → ViewCommand mapping) `[5e21c9e]`
 - [ ] Task: Port `AcceptanceTests`, `DeterministicReplayTests`, `SmokeTests` →
   full-sim acceptance + same-seed replay green
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
