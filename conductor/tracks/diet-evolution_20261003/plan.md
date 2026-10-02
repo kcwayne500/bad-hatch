@@ -4,9 +4,9 @@
 
 ## Phase 1 — Diet System Core (TDD, headless)
 
-- [ ] Task: Write failing tests: `DietPoints` accumulation in `BattlePets.Sim`
-      (food type enum, +10 points per feed, deterministic, no decay)
-- [ ] Task: Implement `DietPoints` until green
+- [x] Task: Write failing tests: `DietPoints` accumulation in `BattlePets.Sim`
+      (food type enum, +10 points per feed, deterministic, no decay) [869a143]
+- [x] Task: Implement `DietPoints` until green [869a143]
 - [ ] Task: Write failing tests: `FoodInventory` stock tracking
       (start with 3 of each, consume on feed, no negative stock)
 - [ ] Task: Implement `FoodInventory` until green
