@@ -42,6 +42,9 @@ namespace BattlePets.Editor
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            // Without a raycaster the EventSystem never hits any UI element
+            // (everything renders but nothing is clickable).
+            canvasGo.AddComponent<UnityEngine.UI.GraphicRaycaster>();
             scaler.referenceResolution = new Vector2(1920f, 1080f);
 
             var controller = canvasGo.AddComponent<SliceFlowController>();
