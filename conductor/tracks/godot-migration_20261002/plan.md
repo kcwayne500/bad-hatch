@@ -76,4 +76,5 @@ porting reference until Phase 7.
   project `[67d2cd3]`
 - [x] Task: Delete `unity/`, `BattlePets.sln`, `BattlePets.Sim`,
   `BattlePets.Sim.Tests`, `BattlePets.Cli`; clean `.gitignore` `[32e11d7]`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  `[32e11d7]`
