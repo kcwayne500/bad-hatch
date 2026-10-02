@@ -52,7 +52,8 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
       set
 - [x] Task: BiRefNet cutout → layered PNGs (`hamster_base_<part>.png`);
       commit approved masters to `art/species/hamster/` (pending)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 57ec2a7 - approved by user]
 
 ## Phase 4 — Rig & Proof Animations
 
