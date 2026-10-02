@@ -90,6 +90,27 @@ The interlock — *what you feed decides what it becomes, how you train decides
 how it fights, and the aging clock decides how long you have to do both* — is
 the core design bet of the game.
 
+### The Shed & Legacy Meta (between-runs layer)
+- **The shed:** every run ends with a retired pet deposited here, career
+  record attached (tournaments fought, stocks lost, KO scars, diet history) —
+  a growing archive of champions and their stories.
+- **Breeding — two parents, same family:** pick 2 retired pets as parents →
+  1 offspring; families must match (critter × critter, bird × bird,
+  blob/snake × blob/snake — mirroring the rig families). Enables dynasties
+  across runs.
+- **Inheritance — pick 1 + small head start:** the player chooses exactly 1
+  inheritable (a diet-point bias, a temperament tilt, or a cosmetic trait),
+  plus a small stat head start scaled to the parents' career records. Enough
+  control to plan dynasties, capped enough to preserve run tension.
+- **Legacy bonus — starter kit + unlocks:** offspring begins the run with
+  items/food stock for early intervals; long-term legacy unlocks starter
+  variety (new starting pets, food types). Balance-pure: power comes from
+  smarter raising, not stronger pets — the fixed heartbeat and ghost-budget
+  race stay untouched.
+
+The complete loop: *Adopt → Raise → Fight the season → Retire to shed →
+Breed a dynasty heir → Adopt again, one decision smarter.*
+
 ### The Battle (spectacle + readability)
 - **Real-time arena sim:** pets move, chase, dodge, and attack like living
   creatures. No mid-battle player input.
