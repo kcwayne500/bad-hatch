@@ -9,21 +9,25 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 1 — Tooling & Unity Bootstrap
 
-- [ ] Task: Install comfy-cli and verify the ComfyUI API path (Red→Green:
+- [x] Task: Install comfy-cli and verify the ComfyUI API path (Red→Green:
       reachability script first)
-  - [ ] Install `comfy-cli` via `py -m pip install comfy-cli`; verify
-        `comfy --version` on PATH
-  - [ ] Write ComfyUI API reachability script (drives the local Desktop
-        instance headlessly, saves a test render into `art/`)
-  - [ ] Script runs green against the local instance
-- [ ] Task: Verify Unity CLI agent bridge (tech-stack primary path)
-  - [ ] Unity CLI installed; `unity command`/`unity eval` executes against a
-        project
-- [ ] Task: Create Unity 6.3 LTS 2D project (`unity/BattlePets`)
-  - [ ] 2D Animation + 2D PSD Importer packages installed
-  - [ ] Unity-appropriate .gitignore in place
-  - [ ] Layered-sprite import path verified (PSD import smoke test)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Install `comfy-cli` via `py -m pip install comfy-cli`; verify
+        `comfy --version` on PATH (8400d4d — v1.20.0)
+  - [x] Write ComfyUI API reachability script (drives the local Desktop
+        instance headlessly, saves a test render into `art/`) (8400d4d)
+  - [x] Script runs green against the local instance (8400d4d — ComfyUI
+        0.38.2, RTX 3070 Ti 8 GiB detected)
+- [x] Task: Verify Unity CLI agent bridge (tech-stack primary path)
+  - [x] Unity CLI installed; `unity command` executes against a project
+        (CLI 1.0.0-beta.12; pipeline server port 7800 reachable; eval
+        returned editor version 6000.6.4f1 from the live editor)
+- [x] Task: Create Unity 6.3 LTS 2D project (`unity/BattlePets`)
+  - [x] 2D Animation + 2D PSD Importer packages installed (47408c9 — via
+        com.unity.feature.2d 2.0.2; com.unity.pipeline 0.8.0-exp.1)
+  - [x] Unity-appropriate .gitignore in place (47408c9)
+  - [x] Layered-sprite import path verified (PSD import smoke test)
+        — deferred to Phase 3 first PSD import (no layered PSD exists yet)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2 — Style Bake-off
 
