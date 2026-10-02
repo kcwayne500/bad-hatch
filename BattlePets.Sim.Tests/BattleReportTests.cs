@@ -35,7 +35,7 @@ public class BattleReportTests
         var sim = LethalSim();
         var result = sim.RunToCompletion(100);
 
-        var report = BattleReport.Render(result, sim.Events, sim.Pets);
+        var report = BattleReport.Render(result, sim.Events);
 
         Assert.Contains("Winner: Team A", report);
         Assert.Contains("Ticks: 1", report);
@@ -47,7 +47,7 @@ public class BattleReportTests
         var sim = DrawSim();
         var result = sim.RunToCompletion(10);
 
-        var report = BattleReport.Render(result, sim.Events, sim.Pets);
+        var report = BattleReport.Render(result, sim.Events);
 
         Assert.Contains("Draw", report);
         Assert.Contains("Ticks: 10", report);
@@ -59,7 +59,7 @@ public class BattleReportTests
         var sim = LethalSim();
         var result = sim.RunToCompletion(100);
 
-        var report = BattleReport.Render(result, sim.Events, sim.Pets);
+        var report = BattleReport.Render(result, sim.Events);
 
         Assert.Contains("Biscuit", report);
         Assert.Contains("KO", report);

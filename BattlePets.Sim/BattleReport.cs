@@ -3,11 +3,6 @@ using System.Text;
 namespace BattlePets.Sim;
 
 /// <summary>
-/// Final outcome summary of one simulated battle (spec FR4).
-/// </summary>
-public record BattleSummary(Team? Winner, int Ticks, IReadOnlyList<string> KoedPetNames);
-
-/// <summary>
 /// Aggregated statistics over N seeded battles run from one config template
 /// (spec FR4): battle i uses seed template.Seed + i.
 /// </summary>
@@ -25,7 +20,7 @@ public record BatchSummary(
 /// </summary>
 public static class BattleReport
 {
-    public static string Render(BattleResult result, IReadOnlyList<BattleEvent> events, IReadOnlyList<SimPet> pets)
+    public static string Render(BattleResult result, IReadOnlyList<BattleEvent> events)
     {
         var sb = new StringBuilder();
         sb.AppendLine(result.Winner is null ? "Draw" : $"Winner: Team {result.Winner}");

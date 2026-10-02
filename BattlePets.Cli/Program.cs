@@ -50,7 +50,7 @@ static int RunBattle(string[] args, JsonSerializerOptions jsonOptions)
 
     var sim = new Simulator(config);
     var result = sim.RunToCompletion(tickLimit);
-    Console.WriteLine(BattleReport.Render(result, sim.Events, sim.Pets));
+    Console.WriteLine(BattleReport.Render(result, sim.Events));
     return 0;
 }
 

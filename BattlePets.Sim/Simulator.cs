@@ -3,9 +3,10 @@ namespace BattlePets.Sim;
 public sealed record BattleResult(Team? Winner, int TicksElapsed);
 
 /// <summary>
-/// Fixed-tick battle simulator (spec FR1). Phase 2 skeleton: advances the
-/// tick counter and records the tick-ordered event stream; combat behaviors
-/// arrive in Phases 3–4.
+/// Fixed-tick battle simulator (spec FR1): deterministic combat resolution
+/// per tick — targeting, steering, attacks (melee + homing projectiles),
+/// temperament behavior, KO and battle-end resolution — emitting a
+/// tick-ordered event stream for rendering, replays, and ghost battles.
 /// </summary>
 public sealed class Simulator
 {
@@ -19,6 +20,7 @@ public sealed class Simulator
     private readonly SeededRng _rng;
     private readonly List<BattleEvent> _events = [];
     private readonly List<SimPet> _pets;
+    private readonly IReadOnlyList<WorldPet> _spawns;
     private readonly List<Projectile> _projectiles = [];
     private readonly HashSet<PetId> _koAnnounced = [];
     private bool _battleOver;
@@ -29,7 +31,8 @@ public sealed class Simulator
         _config = config;
         _rng = new SeededRng(config.Seed);
         Events = _events.AsReadOnly();
-        _pets = World.Create(config).Pets.Select(sp => new SimPet(sp)).ToList();
+        _spawns = World.Create(config).Pets;
+        _pets = _spawns.Select(sp => new SimPet(sp)).ToList();
         Pets = _pets.AsReadOnly();
     }
 
@@ -246,11 +249,15 @@ public sealed class Simulator
     /// </summary>
     public BattleResult RunToCompletion(int tickLimit)
     {
-        var world = World.Create(_config);
-
-        foreach (var pet in world.Pets)
+        // Spawn events are emitted once, from the constructor's world; a
+        // second RunToCompletion call on a finished battle must not
+        // duplicate them.
+        if (_events.Count == 0)
         {
-            _events.Add(new SpawnedEvent(Tick, pet));
+            foreach (var pet in _spawns)
+            {
+                _events.Add(new SpawnedEvent(Tick, pet));
+            }
         }
 
         while (!_battleOver && Tick < tickLimit)

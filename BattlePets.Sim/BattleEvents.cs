@@ -2,9 +2,8 @@ namespace BattlePets.Sim;
 
 /// <summary>
 /// Base record for all battle events (spec FR4). Every event is stamped with
-/// the simulation tick it occurred on; the stream is the future input for
-/// rendering, replays, and ghost battles. Later phases add Moved, Attacked,
-/// ProjectileHit and Koed events.
+/// the simulation tick it occurred on; the tick-ordered stream is the input
+/// for rendering, replays, and ghost battles.
 /// </summary>
 public abstract record BattleEvent(int Tick);
 
