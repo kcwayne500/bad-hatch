@@ -1,3 +1,5 @@
+using System;
+
 namespace BattlePets.Sim;
 
 /// <summary>
