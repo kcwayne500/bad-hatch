@@ -24,3 +24,6 @@ crash-*-*.json
 *.aab
 *.unitypackage
 *.app
+
+# Runtime render scratch
+Assets/Temp/
