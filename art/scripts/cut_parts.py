@@ -1,17 +1,27 @@
 """Cut rig part layers from a style-locked master image.
 
-For each part region in the species' part_regions.json produce a full-canvas
-PNG where everything outside the region is painted with the master's
-background color. The layer still carries the flat background — BiRefNet cuts
-it to transparency in the next pipeline step.
+For each part region in the species' part_regions.json produce a part layer.
+Two modes:
+
+1. ``--biref-mask`` (preferred): layer alpha = BiRefNet foreground mask
+   intersected with the feathered part region - transparent layered PNGs
+   ready for Unity Skeleton2D rigging. Generate the mask first with
+   ``art/workflows/cutout_birefnet.json`` (expects the master as
+   ``hamster_base.png`` in the ComfyUI input dir), then pass the mask PNG.
+
+2. Legacy bg-fill mode (no ``--biref-mask``): everything outside the region
+   is painted with the master's background color; the layer still carries
+   the flat background for later segmentation.
 
 Region formats:
     "polygon": [[x, y], ...]              single closed path
     "rects":   [[x0, y0, x1, y1], ...]    union of rectangles
 
 Usage:
-    py art/scripts/cut_parts.py --master art/bakeoff/master_hamster_right.png \
-        --regions art/species/hamster/part_regions.json --out art/bakeoff/parts
+    py art/scripts/cut_parts.py --master art/species/hamster/hamster_base.png \
+        --regions art/species/hamster/part_regions.json \
+        --biref-mask art/bakeoff/_scratch/cutout_mask.png \
+        --out art/species/hamster
 """
 
 import argparse
@@ -19,7 +29,7 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -42,6 +52,8 @@ def main() -> int:
     parser.add_argument("--master", required=True)
     parser.add_argument("--regions", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--biref-mask", dest="biref_mask", default=None,
+                        help="BiRefNet foreground mask PNG; enables transparent layer mode")
     args = parser.parse_args()
 
     master_path = ROOT / args.master
@@ -51,19 +63,28 @@ def main() -> int:
     master = Image.open(master_path).convert("RGB")
     regions = json.loads((ROOT / args.regions).read_text(encoding="utf-8"))["parts"]
 
-    # Background color sampled from the top-left corner of the master.
-    bg = master.getpixel((5, 5))
-    bg_layer = Image.new("RGB", master.size, bg)
+    biref = None
+    if args.biref_mask:
+        biref = Image.open(ROOT / args.biref_mask).convert("L")
 
     failures = []
     for name, spec in regions.items():
         try:
-            mask = build_mask(master.size, spec)
+            region = build_mask(master.size, spec)
         except (ValueError, TypeError) as exc:
             failures.append(f"{name}: {exc}")
             continue
-        layer = Image.composite(master, bg_layer, mask)
-        dest = out_dir / f"part_{name}.png"
+        dest = out_dir / f"hamster_base_{name}.png"
+        if biref is not None:
+            feathered = region.filter(ImageFilter.GaussianBlur(4))
+            alpha = Image.new("L", master.size, 0)
+            alpha.paste(biref, (0, 0), feathered)
+            layer = master.convert("RGBA")
+            layer.putalpha(alpha)
+        else:
+            bg = master.getpixel((5, 5))
+            bg_layer = Image.new("RGB", master.size, bg)
+            layer = Image.composite(master, bg_layer, region)
         layer.save(dest)
         print(f"OK {name} -> {dest}")
 
