@@ -7,9 +7,9 @@
 - [x] Task: Write failing tests: `DietPoints` accumulation in `BattlePets.Sim`
       (food type enum, +10 points per feed, deterministic, no decay) [869a143]
 - [x] Task: Implement `DietPoints` until green [869a143]
-- [ ] Task: Write failing tests: `FoodInventory` stock tracking
-      (start with 3 of each, consume on feed, no negative stock)
-- [ ] Task: Implement `FoodInventory` until green
+- [x] Task: Write failing tests: `FoodInventory` stock tracking
+      (start with 3 of each, consume on feed, no negative stock) [e65bdb2]
+- [x] Task: Implement `FoodInventory` until green [e65bdb2]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2 — Evolution Branch Determination (TDD, headless)
