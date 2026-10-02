@@ -11,6 +11,7 @@ Usage:
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "art" / "workflows" / "bakeoff" / "bakeoff_config.json"
-COMFY = shutil.which("comfy") or str(
+COMFY = os.environ.get("COMFY_EXE") or shutil.which("comfy") or str(
     Path(r"C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts\comfy.exe")
 )
 

@@ -36,7 +36,7 @@ def build(state: str, loop_dir: Path, frames_dir: Path, out_dir: Path,
     start, length, periodic = 0, n, False
     if meta_path:
         cycle = json.loads(meta_path.read_text())["cycle"]
-        start, length = cycle["start"], cycle["length"]
+        start, length = cycle["start"] - 1, cycle["length"]
         periodic = cycle.get("kind") == "periodic"
 
     idxs = [((start + i) % n) for i in range(length)] if periodic \

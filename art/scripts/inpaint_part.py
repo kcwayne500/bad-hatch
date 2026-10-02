@@ -23,15 +23,19 @@ Usage:
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-COMFY_BIN = Path(r"C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts")
-COMFY_INPUT_DIR = Path(r"C:\Users\Ansyar\AppData\Local\Comfy-Desktop\ComfyUI-Shared\input")
-COMFY_OUTPUT_DIR = Path(r"C:\Users\Ansyar\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output")
+COMFY_BIN = Path(os.environ.get(
+    "COMFY_BIN", r"C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts"))
+COMFY_INPUT_DIR = Path(os.environ.get(
+    "COMFY_INPUT_DIR", r"C:\Users\Ansyar\AppData\Local\Comfy-Desktop\ComfyUI-Shared\input"))
+COMFY_OUTPUT_DIR = Path(os.environ.get(
+    "COMFY_OUTPUT_DIR", r"C:\Users\Ansyar\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output"))
 WORKFLOW = ROOT / "art" / "workflows" / "inpaint_zimage.json"
 REGIONS = ROOT / "art" / "species" / "hamster" / "part_regions.json"
 SCRATCH = ROOT / "art" / "bakeoff" / "_scratch"
