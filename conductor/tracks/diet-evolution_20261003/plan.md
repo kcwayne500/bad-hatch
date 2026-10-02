@@ -67,16 +67,18 @@
 Raised by `conductor-review` after the track was closed. Findings and
 suggested diffs are in the git note on the review commit.
 
-- [~] Task: Critical — close the raising interval from the action count so a
+- [x] Task: Critical — close the raising interval from the action count so a
       player can actually reach prime (`advance_interval` was test-only)
-- [ ] Task: High — thread species from the panel so the hamster the player sees
-      is not named a Feral Fox
-- [ ] Task: Medium — give the starter non-zero armor so TANK's +30% is real
-- [ ] Task: Medium — add `Branch.NONE` so `evolution_branch` has no lying default
-- [ ] Task: Medium — normalize LF endings and add `.gitattributes`
-- [ ] Task: Low — drop the unreachable early return in `determine_branch`
-- [ ] Task: Low — remove the never-read `PetConfig.species` field
-- [ ] Task: Low — correct the `restock_food` docstring
-- [ ] Task: Low — document that `advance_interval` is a boundary marker, not a
-      time step (deliberately does NOT advance the day)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: High — thread species from the panel so the hamster the player sees
+      is not named a Feral Fox [3752bd5]
+- [x] Task: Medium — give the starter non-zero armor so TANK's +30% is real [3752bd5]
+- [x] Task: Medium — add `Branch.NONE` so `evolution_branch` has no lying default [b6be11e]
+- [ ] Task: Medium — normalize LF endings and add `.gitattributes` (**deferred**:
+      398 tracked files contain CRLF and 494 are LF-only, so this is a
+      repo-wide diff unrelated to this track and needs its own decision)
+- [x] Task: Low — drop the unreachable early return in `determine_branch` [b6be11e]
+- [x] Task: Low — remove the never-read `PetConfig.species` field [b6be11e]
+- [x] Task: Low — correct the `restock_food` docstring [b6be11e]
+- [x] Task: Low — document that `advance_interval` is a boundary marker, not a
+      time step (deliberately does NOT advance the day) [3752bd5]
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
