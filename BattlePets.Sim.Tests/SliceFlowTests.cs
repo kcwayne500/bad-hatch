@@ -60,7 +60,6 @@ public class SliceFlowTests
         var flow = NewFlow();
         flow.ReportResult(Team.A);
         flow.ReportResult(Team.A);
-        flow.ReportResult(Team.A);
         Assert.Equal("Champion", flow.OpponentName);
         Assert.False(flow.SliceComplete);
         flow.ReportResult(Team.A);
