@@ -22,7 +22,7 @@
 - [x] Task: Implement `apply_branch_modifiers()` until green [a03a91e]
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 3 — RaiseState Integration (TDD, headless)
+## Phase 3 — RaiseState Integration (TDD, headless) [checkpoint: 3cff3d0]
 
 - [x] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
       (feed with food type consumes stock, adds diet points, advances day) [9159cb5]
