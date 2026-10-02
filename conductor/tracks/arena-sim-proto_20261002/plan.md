@@ -85,15 +85,17 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 5 — CLI Batch Runner & Balance Insight
 
-- [~] Task: Write failing CLI tests (Red) — `battle run --config --seed`
-      produces readable report from event stream
-- [ ] Task: Implement single-battle report (Green)
-- [ ] Task: Write failing batch tests (Red) —
+- [x] Task: Write failing CLI tests (Red) — `battle run --config --seed`
+      produces readable report from event stream (6ba2006)
+- [x] Task: Implement single-battle report (Green) (6ba2006; CLI wiring
+      03c1fbb)
+- [x] Task: Write failing batch tests (Red) —
       `battle batch --matchups --count N` aggregates win rates, avg battle
-      length, KO distribution
-- [ ] Task: Implement batch aggregation (Green)
-- [ ] Task: Perf smoke: 1,000 battles complete in seconds; investigate any
-      pathology
+      length, KO distribution (6ba2006)
+- [x] Task: Implement batch aggregation (Green) (6ba2006; CLI wiring 03c1fbb)
+- [x] Task: Perf smoke: 1,000 battles complete in seconds; investigate any
+      pathology (03c1fbb — 1.8s incl. build; armor-tank melee 100% counters
+      equal-speed kiting ranged, cornering quirk noted)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 6 — Acceptance Verification & Track Close
