@@ -56,7 +56,7 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 4 — Rig & Proof Animations
 
-- [ ] Task: Import layered hamster into Unity; build the shared ~25-bone
+- [~] Task: Import layered hamster into Unity; build the shared ~25-bone
       critter Skeleton2D rig template + mesh deform weights (bone set
       designed for the full 12-anim list)
 - [ ] Task: Hand-key the 5 proof animations (idle, walk, melee-attack, hurt,
