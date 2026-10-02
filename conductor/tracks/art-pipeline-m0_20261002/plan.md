@@ -32,13 +32,13 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 2 — Style Bake-off
 
-- [ ] Task: Write the hamster critter prompt brief (cozy real-animal,
+- [x] Task: Write the hamster critter prompt brief (cozy real-animal,
       right-facing profile, 1024px canvas)
-- [ ] Task: Write bake-off grid script — same prompt × 4 local models
+- [x] Task: Write bake-off grid script — same prompt × 4 local models
       (Qwen-Image 2.1 int8, Z-Image Turbo, Krea2 turbo int8, SDXL Turbo) ×
       4 seeds; outputs into `art/bakeoff/` with model/seed metadata
-- [ ] Task: Generate gallery; present side-by-side to user for anchor pick
-- [ ] Task: Lock anchor model + style prompt into
+- [x] Task: Generate gallery; present side-by-side to user for anchor pick
+- [x] Task: Lock anchor model + style prompt into
       `art/workflows/style-anchor.json`; commit
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
