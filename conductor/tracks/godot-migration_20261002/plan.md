@@ -57,7 +57,7 @@ porting reference until Phase 7.
   verify outputs against the C# Cli before it is removed `[44f2f65]`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
-## Phase 6: Slice Presentation Parity
+## Phase 6: Slice Presentation Parity `[checkpoint: 2cc0b1f]`
 
 - [x] Task: Build SpriteFrames resources from `art/` frame sequences +
   `manifest.json` (Hamster, Fox, FoxFrost, FoxChampion × idle/walk/attack/
