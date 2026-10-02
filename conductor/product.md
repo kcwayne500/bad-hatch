@@ -43,6 +43,27 @@ critters, then watch them actually fight.
 - **Retirement:** pets age across fights; favorites retire to the persistent
   pet shed between runs.
 
+### The Run & Tournament Loop (strategic spine)
+- **Stocks system:** a run allows up to 2 round losses; a 3rd loss (or losing
+  the championship match) ends the run. Stocks are visible and countable — one
+  bad matchup never kills a season, but pressure compounds.
+- **Injury ladder:** Fine → Hurt (−stats next round) → Badly Hurt (must Rest
+  one interval or risk permanent wear) → KO'd (misses next battle). Injuries
+  heal by Rest, not items — Rest competes with Feed/Train/Scout for slots.
+- **Opponent curve — ghost stat budget:** each round's ghost opponents are
+  drawn from a stat budget that grows per round (mirroring "a real player's
+  week-N pet"). The difficulty curve is inherent, ages naturally with the
+  player's roster, and the AI-filler system is invisible inside it.
+- **Round rewards — draft pick:** each round win offers 3 reward options
+  (items, food stock, shed treats); the player picks 1. Post-battle becomes a
+  build decision.
+- **End of run — always retire:** win or lose the championship, the pet
+  retires to the shed with its career record. The run is the pet's whole
+  story; the shed and breeding pool stay fresh.
+
+The tension model: a fixed heartbeat (aging) + finite stocks (losses) + no
+retry grinding = pressure from the *season*, not repetition.
+
 ### The Raising Sim (strategic depth — three interlocked systems)
 1. **Diet-based evolution (accumulating points):** each food group adds hidden
    diet points to a track (meat → power, fish → speed, grain → tank…). At
