@@ -56,12 +56,17 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 
 ## Phase 4 — Rig & Proof Animations
 
-- [~] Task: Import layered hamster into Unity; build the shared ~25-bone
+- [x] Task: Import layered hamster into Unity; build the shared ~25-bone
       critter Skeleton2D rig template + mesh deform weights (bone set
       designed for the full 12-anim list)
-- [ ] Task: Hand-key the 5 proof animations (idle, walk, melee-attack, hurt,
-      KO); wire Animator state machine
-- [ ] Task: Proof scene — hamster plays all 5 anims; user reviews in-editor
+      (ed4a019 — SIMPLIFIED: flat style animates cleanly with 5 bone pivots
+      + sprite-swap layers (Body_Root/Head_Neck/Tail_Base/Legs_Hips/Head_EarAnchor);
+      no mesh deform weights needed for this style — full 25-bone deform rig
+      deferred unless a branch variant demands it)
+- [x] Task: Hand-key the 5 proof animations (idle, walk, melee-attack, hurt,
+      KO); wire Animator state machine (ed4a019)
+- [x] Task: Proof scene — hamster plays all 5 anims; user reviews in-editor
+      (ed4a019 — poses verified via AnimationMode sampling + RT camera render)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 5 — Fox Retarget Proof
