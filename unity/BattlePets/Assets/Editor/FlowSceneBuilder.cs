@@ -92,8 +92,11 @@ namespace BattlePets.Editor
             battle.LogText = controller.BattleLogText;
             controller.Battle = battle;
 
-            foreach (var root in scene.GetRootGameObjects())
-                if (root.name.EndsWith("Panel")) root.SetActive(false);
+            // Initial screen state: panels are children of the Canvas, so they
+            // never appear as root objects — deactivate them explicitly.
+            controller.RaisePanel.SetActive(false);
+            controller.BattlePanel.SetActive(false);
+            controller.EndPanel.SetActive(false);
             controller.NamePanel.SetActive(true);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -130,7 +133,7 @@ namespace BattlePets.Editor
             var go = new GameObject(name, typeof(Image), typeof(Button));
             var rt = go.GetComponent<RectTransform>();
             rt.SetParent(parent, false);
-            rt.sizeDelta = new Vector2(200, 48);
+            rt.sizeDelta = new Vector2(280, 48);
             rt.anchoredPosition = pos;
             go.GetComponent<Image>().color = new Color(0.25f, 0.45f, 0.3f);
             var button = go.GetComponent<Button>();
