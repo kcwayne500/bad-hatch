@@ -18,6 +18,7 @@ namespace BattlePets.Client
         public const float TicksPerSecond = 30f;
 
         private List<ViewCommand> _commands = [];
+        private List<BattleEvent> _events = [];
         private float _playhead;
         private int _cursor;
         private readonly Dictionary<PetId, string> _currentAnim = [];
@@ -41,6 +42,8 @@ namespace BattlePets.Client
             var result = sim.RunToCompletion(10_000);
 
             _commands = BattleDirector.Map(sim.Events);
+            _events = sim.Events.ToList();
+            _sides.Clear();
             _playhead = 0f;
             _cursor = 0;
             _currentAnim.Clear();
@@ -51,6 +54,17 @@ namespace BattlePets.Client
         public void RegisterSide(PetId id, Animator anim, Image hpFill)
         {
             _sides.Add(new Side { Id = id, Anim = anim, HpFill = hpFill });
+        }
+
+        /// <summary>Registers one side per team from the spawn events, so
+        /// callers don't need to know spawn order (slice Phase 5).</summary>
+        public void RegisterSidesFromSpawns(Animator playerAnim, Image playerHp, Animator enemyAnim, Image enemyHp)
+        {
+            foreach (var spawn in _events.OfType<SpawnedEvent>())
+            {
+                if (spawn.Pet.Team == Team.A) RegisterSide(spawn.Pet.Id, playerAnim, playerHp);
+                else RegisterSide(spawn.Pet.Id, enemyAnim, enemyHp);
+            }
         }
 
         public void Advance(float seconds)
