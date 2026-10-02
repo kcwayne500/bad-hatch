@@ -25,9 +25,9 @@ Red → Green → Refactor per workflow.md.
         runs
   - [ ] World initializes from battle config (pets, teams, arena bounds,
         seed)
-- [ ] Task: Implement deterministic RNG, config models, tick loop skeleton
-      (Green)
-  - [ ] `BattleConfig`, `PetConfig` (stats incl. armor/dodge, archetype,
+- [x] Task: Implement deterministic RNG, config models, tick loop skeleton
+      (Green) (efc985a)
+  - [x] `BattleConfig`, `PetConfig` (stats incl. armor/dodge, archetype,
         stance field, temperament preset, behavior parameters), immutable
         world state
   - [ ] `Simulator.Step()` advances one tick; run-to-completion helper;
