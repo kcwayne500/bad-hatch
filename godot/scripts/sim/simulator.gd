@@ -40,7 +40,7 @@ func step() -> void:
 		if not pet.is_alive:
 			continue
 		if pet.target == null or not pet.target.is_alive:
-			pet.target = _select_target(pet)
+			pet.target = select_target(pet)
 		_move_pet(pet)
 		_try_attack(pet)
 		pet.ticks_since_last_attack += 1
@@ -149,7 +149,9 @@ func _advance_projectiles() -> void:
 ## Target selection (spec FR3): nearest alive enemy by default; Clever
 ## temperament targets the weakest enemy (lowest current HP). Ties break
 ## deterministically by pet id.
-func _select_target(pet: SimPet) -> SimPet:
+## Note: public despite internal use, mirroring the C# `internal`
+## SelectTarget exposed for tests.
+func select_target(pet: SimPet) -> SimPet:
 	var best: SimPet = null
 	var best_score := 0.0
 	var best_id := 0
