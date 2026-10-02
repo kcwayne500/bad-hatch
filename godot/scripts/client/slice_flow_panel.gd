@@ -29,6 +29,7 @@ var day_text: Label
 var food_stock_text: Label
 var lean_text: Label
 var battle_log_text: Label
+var form_text: Label
 var end_text: Label
 
 var reward_panel: Control
@@ -56,6 +57,7 @@ func _ready() -> void:
 	lean_text = get_node("RaisePanel/Lean") as Label
 	reward_panel = get_node("RaisePanel/RewardPanel") as Control
 	battle_log_text = get_node("BattlePanel/BattleLog") as Label
+	form_text = get_node("BattlePanel/FormLabel") as Label
 	end_text = get_node("EndPanel/End") as Label
 	_battle_host = get_node("BattlePanel/BattleHost")
 	for panel_name in ["NamePanel", "RaisePanel", "BattlePanel", "EndPanel"]:
@@ -203,8 +205,22 @@ func begin_battle() -> void:
 	var opponent_dir: String = OPPONENT_ART[flow.battle_index]
 	battle.setup(player_frames, SpriteFramesBuilder.build(opponent_dir), flow.next_battle())
 	battle.log_label = battle_log_text
+	form_text.text = _form_summary()
 	_reported = false
 	_show("BattlePanel")
+
+
+## Name and the three stats a diet branch can move. The fight announces the form
+## the player actually raised, so a heavy-meat run reads differently on screen
+## from a fast-fish one even though the sprite is the same.
+func _form_summary() -> String:
+	var stats: PetStats = flow.raise.effective_stats()
+	var form_name: String = flow.raise.name
+	if flow.raise.has_evolved() and flow.raise.evolution_name != "":
+		form_name = flow.raise.evolution_name
+	var hp: int = roundi(stats.max_hp)
+	var atk: int = roundi(stats.attack_damage)
+	return "%s · HP %d · ATK %d · SPD %.2f" % [form_name, hp, atk, stats.move_speed]
 
 
 func _process(delta: float) -> void:

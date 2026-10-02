@@ -192,6 +192,14 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 560.0
 
+[node name="FormLabel" type="Label" parent="BattlePanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 440.0
+offset_right = 900.0
+offset_bottom = 470.0
+text = ""
+
 [node name="BattleLog" type="Label" parent="BattlePanel"]
 layout_mode = 0
 offset_left = 40.0
