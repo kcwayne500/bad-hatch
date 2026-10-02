@@ -5,4 +5,4 @@
 
 - [x] **Track: Playable Vertical Slice — Raise & Arena (MVP)** *Link: [playable-slice_20261002](./tracks/playable-slice_20261002/index.md)*
 
-- [x] **Track: Godot Migration — Unity → Godot 4.7.2 Parity Port** *Link: [godot-migration_20261002](./tracks/godot-migration_20261002/index.md)*
+- [archived] **Track: Godot Migration — Unity → Godot 4.7.2 Parity Port** *Link: [godot-migration_20261002](./archive/godot-migration_20261002/index.md)*
