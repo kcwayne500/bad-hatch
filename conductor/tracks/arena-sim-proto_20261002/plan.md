@@ -52,7 +52,7 @@ Red → Green → Refactor per workflow.md.
         targets weakest (lowest HP) enemy — all deterministic
 - [x] Task: Implement target selection (Green) (6894f1d — pre-existing,
       verified by characterization tests)
-- [ ] Task: Write failing tests for temperament retreat behavior (Red)
+- [~] Task: Write failing tests for temperament retreat behavior (Red)
   - [ ] Timid pets retreat below HP threshold; bold pets never retreat
         first; aggressive pets chase fleeing enemies past safe distance
 - [ ] Task: Implement retreat/hold-ground behavior (Green)

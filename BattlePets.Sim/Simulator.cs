@@ -57,11 +57,16 @@ public sealed class Simulator
              .Select(x => x.Pet)
              .FirstOrDefault();
 
+    /// <summary>Timid pets flee when below this fraction of max HP.</summary>
+    private const float TimidRetreatHpFraction = 0.3f;
+
     /// <summary>
     /// Archetype movement (spec FR3): melee approaches until within attack
     /// range; ranged holds its kiting range (backs away when the target is
-    /// inside it, approaches when outside). All movement clamps to arena
-    /// bounds. Never overshoots the equilibrium distance in one tick.
+    /// inside it, approaches when outside). Temperament layer: a Timid pet
+    /// below the retreat threshold flees from its target instead. Bold never
+    /// retreats. All movement clamps to arena bounds; movement never
+    /// overshoots the equilibrium distance in one tick.
     /// </summary>
     private void MovePet(SimPet pet)
     {
@@ -82,8 +87,15 @@ public sealed class Simulator
         var range = pet.Config.Stats.Range;
         var speed = pet.Config.Stats.MoveSpeed;
 
+        var fleeing = pet.Config.Temperament == Temperament.Timid
+                      && pet.CurrentHp < TimidRetreatHpFraction * pet.Config.Stats.MaxHp;
+
         Vec2 newPos;
-        if (pet.Config.Archetype == Archetype.Ranged)
+        if (fleeing)
+        {
+            newPos = pet.Position - dir * speed;
+        }
+        else if (pet.Config.Archetype == Archetype.Ranged)
         {
             var step = MathF.Min(speed, MathF.Abs(dist - range));
             newPos = dist < range ? pet.Position - dir * step : pet.Position + dir * step;
