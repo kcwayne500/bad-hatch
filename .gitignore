@@ -485,3 +485,5 @@ $RECYCLE.BIN/
 
 # ComfyUI bake-off outputs (conventions: git-ignored)
 art/bakeoff/
+
+.netbuild/

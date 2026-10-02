@@ -1,0 +1,13 @@
+<Project>
+
+  <!-- This folder is also a Unity local package; Unity imports obj/bin DLLs
+       as broken plugins ("File does not contain a valid CIL image"). Redirect
+       all .NET build outputs outside the package. Set MSBuildProjectExtensionsPath
+       too, or NuGet restore recreates obj/ regardless of BaseIntermediateOutputPath. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>..\..\.netbuild\sim\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>..\..\.netbuild\sim\bin\</BaseOutputPath>
+    <MSBuildProjectExtensionsPath>..\..\.netbuild\sim\obj\</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+
+</Project>
