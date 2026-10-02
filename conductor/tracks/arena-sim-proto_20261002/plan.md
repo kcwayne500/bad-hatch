@@ -113,3 +113,7 @@ Red → Green → Refactor per workflow.md.
       (59/59; 97.0% line / 89.4% branch on BattlePets.Sim)
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   [checkpoint: 2bcee0f — approved by user, track closed]
+
+## Phase: Review Fixes
+
+- [x] Task: Apply review suggestions (4e6001f)
