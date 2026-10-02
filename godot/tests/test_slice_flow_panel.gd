@@ -24,7 +24,7 @@ func test_panel_paints_hunger_energy_day():
 func test_feed_and_train_update_logs_and_state():
 	var raise := _make_raise_panel()
 	raise.start_game("Rusty")
-	raise.feed()
+	raise.feed_food(DietPoints.FoodType.MEAT)
 	assert_true(raise.raise_log_text.text.contains("eats happily"))
 	raise.train()
 	assert_true(raise.raise_log_text.text.contains("Training pays off"))
@@ -44,7 +44,7 @@ func test_buttons_are_wired_to_the_panel():
 	name_input.text = "Pip"
 	(panel.get_node("NamePanel/StartButton") as Button).pressed.emit()
 	assert_eq(panel.flow.raise.name, "Pip")
-	(panel.get_node("RaisePanel/FeedButton") as Button).pressed.emit()
+	(panel.get_node("RaisePanel/FeedMeatButton") as Button).pressed.emit()
 	assert_true(panel.raise_log_text.text.contains("eats happily"))
 	(panel.get_node("RaisePanel/BattleButton") as Button).pressed.emit()
 	assert_eq(panel.current_panel(), "battle")

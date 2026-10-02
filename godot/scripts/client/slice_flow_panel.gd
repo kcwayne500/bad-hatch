@@ -22,8 +22,14 @@ var raise_log_text: Label
 var hunger_text: Label
 var energy_text: Label
 var day_text: Label
+var food_stock_text: Label
+var lean_text: Label
 var battle_log_text: Label
 var end_text: Label
+
+var reward_panel: Control
+var _food_buttons := {}
+var _reward_buttons := {}
 
 var _panels := {}
 var _battle_host: Node = null
@@ -42,17 +48,56 @@ func _ready() -> void:
 	hunger_text = get_node("RaisePanel/Hunger") as Label
 	energy_text = get_node("RaisePanel/Energy") as Label
 	day_text = get_node("RaisePanel/Day") as Label
+	food_stock_text = get_node("RaisePanel/FoodStock") as Label
+	lean_text = get_node("RaisePanel/Lean") as Label
+	reward_panel = get_node("RaisePanel/RewardPanel") as Control
 	battle_log_text = get_node("BattlePanel/BattleLog") as Label
 	end_text = get_node("EndPanel/End") as Label
 	_battle_host = get_node("BattlePanel/BattleHost")
 	for panel_name in ["NamePanel", "RaisePanel", "BattlePanel", "EndPanel"]:
 		_panels[panel_name] = get_node(panel_name) as Control
 	_connect("NamePanel/StartButton", _on_start_pressed)
-	_connect("RaisePanel/FeedButton", feed)
+	_food_buttons[DietPoints.FoodType.MEAT] = get_node("RaisePanel/FeedMeatButton") as Button
+	_food_buttons[DietPoints.FoodType.FISH] = get_node("RaisePanel/FeedFishButton") as Button
+	_food_buttons[DietPoints.FoodType.GRAIN] = get_node("RaisePanel/FeedGrainButton") as Button
+	for food_type in _food_buttons:
+		_connect("RaisePanel/%s" % _feed_button_name(food_type), feed_food.bind(food_type))
+	_reward_buttons[DietPoints.FoodType.MEAT] = (
+		get_node("RaisePanel/RewardPanel/RewardMeatButton") as Button
+	)
+	_reward_buttons[DietPoints.FoodType.FISH] = (
+		get_node("RaisePanel/RewardPanel/RewardFishButton") as Button
+	)
+	_reward_buttons[DietPoints.FoodType.GRAIN] = (
+		get_node("RaisePanel/RewardPanel/RewardGrainButton") as Button
+	)
+	for food_type in _reward_buttons:
+		_connect(
+			"RaisePanel/RewardPanel/%s" % _reward_button_name(food_type),
+			_claim_reward.bind(food_type)
+		)
 	_connect("RaisePanel/TrainButton", train)
 	_connect("RaisePanel/BattleButton", begin_battle)
 	_connect("EndPanel/RetryButton", retry)
 	_show("NamePanel")
+
+
+static func _food_label(food_type: DietPoints.FoodType) -> String:
+	match food_type:
+		DietPoints.FoodType.FISH:
+			return "Fish"
+		DietPoints.FoodType.GRAIN:
+			return "Grain"
+		_:
+			return "Meat"
+
+
+static func _feed_button_name(food_type: DietPoints.FoodType) -> String:
+	return "Feed%sButton" % _food_label(food_type)
+
+
+static func _reward_button_name(food_type: DietPoints.FoodType) -> String:
+	return "Reward%sButton" % _food_label(food_type)
 
 
 func _connect(path: String, handler: Callable) -> void:
@@ -74,11 +119,34 @@ func start_game(pet_name: String = "") -> void:
 	refresh_raise()
 
 
-func feed() -> void:
+## Feed one specific food. The diet is hidden until a single food clearly
+## leads, so the player learns it by watching the lean hint appear rather than
+## by reading a points table.
+func feed_food(food_type: DietPoints.FoodType) -> void:
 	if flow == null:
 		return
-	var ok := flow.raise.feed()
-	raise_log_text.text = "%s eats happily." % flow.raise.name if ok else "Not hungry right now."
+	var label := _food_label(food_type)
+	if not flow.raise.food_inventory.has_stock(food_type):
+		raise_log_text.text = "No %s left." % label
+		refresh_raise()
+		return
+	var ok := flow.raise.feed(food_type)
+	if ok:
+		raise_log_text.text = "%s eats happily (%s)." % [flow.raise.name, label]
+	else:
+		raise_log_text.text = "Not hungry right now."
+	refresh_raise()
+
+
+## Post-win restock. Picking the food is the run's only diet decision between
+## rounds, which is what makes a food build a build rather than a default.
+func _claim_reward(food_type: DietPoints.FoodType) -> void:
+	if flow == null or not flow.can_claim_reward():
+		return
+	flow.claim_reward(food_type)
+	raise_log_text.text = (
+		"Stocked up: +%d %s." % [SliceFlow.REWARD_FOOD_AMOUNT, _food_label(food_type)]
+	)
 	refresh_raise()
 
 
@@ -101,6 +169,37 @@ func refresh_raise() -> void:
 	hunger_text.text = "Hunger %d/%d" % [roundi(flow.raise.hunger), roundi(RaiseState.HUNGER_MAX)]
 	energy_text.text = "Energy %d/%d" % [roundi(flow.raise.energy), roundi(RaiseState.ENERGY_MAX)]
 	day_text.text = "Day %d — next: %s" % [flow.raise.day, flow.opponent_name]
+
+	var stock := flow.raise.food_inventory
+	var parts: Array[String] = []
+	for food_type in [
+		DietPoints.FoodType.MEAT, DietPoints.FoodType.FISH, DietPoints.FoodType.GRAIN
+	]:
+		var amount: int = stock.get_stock(food_type)
+		parts.append("%s %d" % [_food_label(food_type), amount])
+		var button: Button = _food_buttons[food_type]
+		if button != null:
+			# Disabling at zero stock is the whole stock system made legible:
+			# the player can see the cost of a diet without a counter.
+			button.disabled = amount <= 0
+			button.text = "Feed %s (%d)" % [_food_label(food_type), amount]
+	food_stock_text.text = "   ".join(parts)
+
+	# The lean hint is deliberately vague: it tells you a direction is forming
+	# without handing over the exact branch, so the evolution is still a reveal.
+	lean_text.text = (
+		"Something is taking shape..." if flow.raise.diet_points.has_clear_lead() else ""
+	)
+
+	if reward_panel != null:
+		reward_panel.visible = flow.can_claim_reward()
+		for food_type in _reward_buttons:
+			var reward_button: Button = _reward_buttons[food_type]
+			if reward_button != null:
+				reward_button.disabled = not flow.can_claim_reward()
+
+	if flow.raise.has_evolved() and flow.raise.evolution_name != "":
+		lean_text.text = "Now a %s." % flow.raise.evolution_name
 
 
 func begin_battle() -> void:
