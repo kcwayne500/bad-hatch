@@ -62,8 +62,8 @@ porting reference until Phase 7.
 - [x] Task: Build SpriteFrames resources from `art/` frame sequences +
   `manifest.json` (Hamster, Fox, FoxFrost, FoxChampion × idle/walk/attack/
   hurt/ko; one-shot vs loop semantics) `[fe337aa]`
-- [ ] Task: Port Battle scene + `BattleController` replay loop (30
-  ticks/sec), HP bars, log text
+- [x] Task: Port Battle scene + `BattleController` replay loop (30
+  ticks/sec), HP bars, log text `[475521f]`
 - [ ] Task: Port Raise scene + SliceFlow panel; wire the 3-battle ladder
   (hamster → FoxFrost → FoxChampion)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
