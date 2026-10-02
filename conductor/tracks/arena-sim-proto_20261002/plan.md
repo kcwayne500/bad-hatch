@@ -15,10 +15,11 @@ Red → Green → Refactor per workflow.md.
   - [ ] Verify `dotnet test` runs a trivial smoke test headlessly; wire
         coverage collector (`dotnet-coverage` / `coverlet`)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: aba04e4 — approved by user]
 
 ## Phase 2 — Determinism Foundation & Tick Loop
 
-- [ ] Task: Write failing tests for deterministic RNG and world state (Red)
+- [~] Task: Write failing tests for deterministic RNG and world state (Red)
   - [ ] Seeded RNG produces identical sequences for identical seeds across
         runs
   - [ ] World initializes from battle config (pets, teams, arena bounds,
