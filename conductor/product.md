@@ -72,6 +72,25 @@ the core design bet of the game.
 ### The Battle (spectacle + readability)
 - **Real-time arena sim:** pets move, chase, dodge, and attack like living
   creatures. No mid-battle player input.
+- **Pre-battle agency (three levers, decided at the matchup screen):**
+  1. **Lineup & order** — which pets fight, in what order.
+  2. **Consumable items** — snacks, charms, battle aids.
+  3. **Stance per pet** — Aggressive / Neutral / Defensive, layered on top of
+     temperament. Overriding nature (e.g., forcing a timid pet Aggressive)
+     works but visibly strains the pet — a real, readable tradeoff.
+- **Battle sizes escalate across the bracket:** early rounds are solo 1v1
+  duels; late rounds graduate to 2v2/3v3 team fights (synergy + roster depth).
+- **Temperament → explicit behavior rules** (the sim's parameter hooks):
+  - *Timid:* retreats below an HP threshold; kites, hit-and-run.
+  - *Bold:* holds ground, never retreats first, presses attacks.
+  - *Aggressive:* chases fleeing enemies past safe distance (over-extension).
+  - *Calm:* maintains range discipline, disengages cleanly.
+  - *Clever:* targets the weakest enemy instead of the nearest.
+  Every rule is plan-around-able and visible in the arena.
+- **Stat model (lean core + defense):** HP, Attack Damage, Attack
+  Speed/Cooldown, Move Speed, Range, plus Armor and Dodge. Build identity
+  (glass cannon ↔ tank ↔ speedster) emerges from weighting these; diet and
+  raising feed the numbers.
 - **Fully deterministic:** same pets + same seed = same fight. Enables:
   - Speed controls (1x / 2x / skip)
   - Rewatches and replays
