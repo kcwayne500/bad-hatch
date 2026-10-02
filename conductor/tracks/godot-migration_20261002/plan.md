@@ -59,9 +59,9 @@ porting reference until Phase 7.
 
 ## Phase 6: Slice Presentation Parity
 
-- [ ] Task: Build SpriteFrames resources from `art/` frame sequences +
+- [x] Task: Build SpriteFrames resources from `art/` frame sequences +
   `manifest.json` (Hamster, Fox, FoxFrost, FoxChampion × idle/walk/attack/
-  hurt/ko; one-shot vs loop semantics)
+  hurt/ko; one-shot vs loop semantics) `[fe337aa]`
 - [ ] Task: Port Battle scene + `BattleController` replay loop (30
   ticks/sec), HP bars, log text
 - [ ] Task: Port Raise scene + SliceFlow panel; wire the 3-battle ladder
