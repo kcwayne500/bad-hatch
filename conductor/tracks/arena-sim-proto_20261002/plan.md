@@ -96,7 +96,8 @@ Red → Green → Refactor per workflow.md.
 - [x] Task: Perf smoke: 1,000 battles complete in seconds; investigate any
       pathology (03c1fbb — 1.8s incl. build; armor-tank melee 100% counters
       equal-speed kiting ranged, cornering quirk noted)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 9512240 — approved by user]
 
 ## Phase 6 — Acceptance Verification & Track Close
 
