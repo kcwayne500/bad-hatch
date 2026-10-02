@@ -90,15 +90,16 @@ Findings from `conductor-review` (2026-10-03). All Critical/High/Medium items
 plus the cheap Low items; the art pipeline was left untouched.
 
 - [x] Task: Fix the crash when the finished ladder is retried, clamp long
-  playback frames, and stop KO'd pets from returning to idle
+  playback frames, and stop KO'd pets from returning to idle `[de57767]`
 - [x] Task: Port the dropped `SimulatorTests` contract (tick 0 at construction,
   one tick per `step()`, tick-cap draw) and re-wire `test_acceptance` to pass
-  temperament positionally (it was landing in the archetype slot)
+  temperament positionally (it was landing in the archetype slot) `[de57767]`
 - [x] Task: Harden the CLI boundary — validate options, numbers and config
   shape with readable messages instead of crashing, and cover `main()` with
-  tests
+  tests `[de57767]`
 - [x] Task: Delete the dead `RaiseController` duplicate, read loop semantics
   from `SpriteFrames`, guard a missing art directory, fix the misleading
-  raise-panel copy and the exhausted-ladder message
+  raise-panel copy and the exhausted-ladder message `[de57767]`
 - [x] Task: Correct `conductor/workflow.md` CLI commands and add
   `conductor/code_styleguides/gdscript.md` in place of the retired C# guide
+  `[de57767]`
