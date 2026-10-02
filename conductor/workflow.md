@@ -260,6 +260,21 @@ dotnet run --project BattlePets.Cli -- run --config BattlePets.Cli/samples/melee
 
 # Batch 100 seeded battles with balance stats
 dotnet run --project BattlePets.Cli -- batch --config BattlePets.Cli/samples/melee-vs-ranged.json --count 100
+
+# Art pipeline: run the comfy CLI (needs Python Scripts dir on PATH; server on 127.0.0.1:8188)
+$env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts"
+comfy --json workflow validate --workflow <wf.json>     # preflight
+comfy --json run --workflow <wf.json>                   # submit (watch: jobs watch <prompt_id>)
+
+# Art pipeline: Unity CLI bridge (editor must be open; PATH prefix)
+$env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Unity\bin"
+unity command eval "return BattlePets.Editor.HamsterRigBuilder.Build();" --project-path unity/BattlePets
+
+# Sprite frames -> final state GIFs (key -> loop -> de-green/binarize)
+py art/scripts/key_frames.py --raw <raw_dir> --tol 48 --feather 2
+sprite-gen video-loop --frames-dir <keyed_dir> --out-dir <loop_dir> --state <state> --fps 24 --gif-fps 24 --body-height 380
+py art/scripts/build_state_gifs.py --jobs "walk=loop4_walk:r4_walk_keyed;..."   # de-green + GIF
+py art/scripts/build_idle_frames.py   # code-driven squash & stretch idle (no AI)
 ```
 
 ### Before Committing
