@@ -24,7 +24,7 @@
 
 ## Phase 3 — RaiseState Integration (TDD, headless)
 
-- [ ] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
+- [~] Task: Write failing tests: `RaiseState` extended with diet points + food inventory
       (feed with food type consumes stock, adds diet points, advances day)
 - [ ] Task: Extend `RaiseState` with diet system until green
 - [ ] Task: Write failing tests: evolution trigger at juvenile→prime

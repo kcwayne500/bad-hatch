@@ -25,7 +25,8 @@ func test_feed_restores_hunger() -> void:
 	var raise := _new_rusty()
 	var fed: bool = raise.feed()
 	assert_true(fed)
-	assert_eq(raise.hunger, 100.0)  # 70 + 30
+	# 70 + 30 restore = 100, then 20 decay for the day that just advanced
+	assert_eq(raise.hunger, 80.0)
 
 
 func test_feed_advances_day() -> void:
@@ -34,13 +35,47 @@ func test_feed_advances_day() -> void:
 	assert_eq(raise.day, 2)
 
 
+func test_hunger_decays_each_advancing_day() -> void:
+	var raise := _new_rusty()
+	raise.train()  # no feed, so hunger only decays
+	assert_eq(raise.hunger, 50.0)  # 70 - 20
+
+
+func test_hunger_decays_to_zero_but_not_below() -> void:
+	var raise := _new_rusty()
+	for i in 5:
+		raise.train()
+	assert_eq(raise.hunger, 0.0)
+
+
+func test_repeated_feeding_plateau_above_hunger_floor() -> void:
+	var raise := _new_rusty()
+	# Cycle food types so stock (3 each) is not the limiting factor; each feed
+	# restores 30 then decays 20, so hunger settles at 80 rather than locking
+	# feeding out after a single use.
+	var foods: Array[DietPoints.FoodType] = [
+		DietPoints.FoodType.MEAT,
+		DietPoints.FoodType.FISH,
+		DietPoints.FoodType.GRAIN,
+	]
+	# Feed every other day so hunger oscillates around the plateau instead of
+	# decaying monotonically toward zero.
+	for i in 9:
+		if i % 2 == 0:
+			assert_true(raise.feed(foods[i % 3]))
+		else:
+			raise.train()
+	assert_true(raise.hunger > 0.0)
+	assert_eq(raise.diet_points.total_points(), 50)
+
+
 func test_feed_at_full_hunger_is_no_op() -> void:
 	var raise := _new_rusty()
-	raise.feed()  # hunger full now
+	raise.hunger = RaiseState.HUNGER_MAX
 	var fed_again: bool = raise.feed()
 	assert_false(fed_again)
 	assert_eq(raise.hunger, 100.0)
-	assert_eq(raise.day, 2)  # day unchanged by no-op
+	assert_eq(raise.day, 1)  # day unchanged by no-op
 
 
 func test_train_costs_energy_and_boosts_power() -> void:
