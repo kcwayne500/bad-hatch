@@ -4,10 +4,10 @@
 
 ## Phase 1 — Raise Model (TDD, headless)
 
-- [ ] Task: Write failing tests: `RaiseState` in `BattlePets.Sim`
+- [x] Task: Write failing tests: `RaiseState` in `BattlePets.Sim`
       (hunger/energy meters, feed restores, train boosts stat + costs energy,
       day advances on actions, floor/ceiling rules)
-- [ ] Task: Implement `RaiseState` until green
+- [x] Task: Implement `RaiseState` until green
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2 — Art Prep & Unity Import
