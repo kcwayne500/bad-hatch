@@ -111,4 +111,5 @@ Red → Green → Refactor per workflow.md.
       commands (setup/daily/pre-commit) — amends placeholder section
 - [x] Task: Final coverage report (>80%) + full test suite green
       (59/59; 97.0% line / 89.4% branch on BattlePets.Sim)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 2bcee0f — approved by user, track closed]
