@@ -101,9 +101,14 @@ Red → Green → Refactor per workflow.md.
 
 ## Phase 6 — Acceptance Verification & Track Close
 
-- [ ] Task: Run all 4 spec acceptance criteria checks; record results in
-      plan notes
-- [ ] Task: Update `workflow.md` Development Commands with real dotnet
+- [x] Task: Run all spec acceptance criteria checks; record results in
+      plan notes (criterion 1 determinism: DeterministicRngTests +
+      Batch_IsDeterministic + Movement_IsDeterministic; criterion 2 melee
+      closes / ranged kites: MovementTests; criterion 3 seed variation:
+      DifferentSeeds tests + CLI sample run; criterion 4 suite green: 59/59;
+      criterion 5 temperament differentiation: AcceptanceTests)
+- [x] Task: Update `workflow.md` Development Commands with real dotnet
       commands (setup/daily/pre-commit) — amends placeholder section
-- [ ] Task: Final coverage report (>80%) + full test suite green
+- [x] Task: Final coverage report (>80%) + full test suite green
+      (59/59; 97.0% line / 89.4% branch on BattlePets.Sim)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)

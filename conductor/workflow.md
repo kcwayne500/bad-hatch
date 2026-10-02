@@ -240,26 +240,36 @@ language, framework, and build tools.**
 
 ### Setup
 
-```bash
-# Example: Commands to set up the development environment (e.g., install dependencies, configure database)
-# e.g., for a Node.js project: npm install
-# e.g., for a Go project: go mod tidy
+```powershell
+# .NET 8 SDK required (checked: 8.0.425)
+dotnet restore
+dotnet build
 ```
 
 ### Daily Development
 
-```bash
-# Example: Commands for common daily tasks (e.g., start dev server, run tests, lint, format)
-# e.g., for a Node.js project: npm run dev, npm test, npm run lint
-# e.g., for a Go project: go run main.go, go test ./..., go fmt ./...
+```powershell
+# Run the full test suite (headless)
+dotnet test
+
+# Run tests with coverage (gate: >80% on BattlePets.Sim)
+dotnet test --collect:"XPlat Code Coverage"
+
+# Run one battle from a JSON config
+dotnet run --project BattlePets.Cli -- run --config BattlePets.Cli/samples/melee-vs-ranged.json --seed 42
+
+# Batch 100 seeded battles with balance stats
+dotnet run --project BattlePets.Cli -- batch --config BattlePets.Cli/samples/melee-vs-ranged.json --count 100
 ```
 
 ### Before Committing
 
-```bash
-# Example: Commands to run all pre-commit checks (e.g., format, lint, type check, run tests)
-# e.g., for a Node.js project: npm run check
-# e.g., for a Go project: make check (if a Makefile exists)
+```powershell
+# Full suite green + coverage gate before every commit (workflow rule)
+dotnet test --collect:"XPlat Code Coverage"
+
+# Coverage report lands in BattlePets.Sim.Tests/TestResults/<guid>/coverage.cobertura.xml
+# Read line-rate/branch-rate from the <package name="BattlePets.Sim"> element
 ```
 
 ## Testing Requirements
