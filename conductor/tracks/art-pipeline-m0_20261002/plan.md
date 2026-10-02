@@ -48,7 +48,7 @@ Track: `art-pipeline-m0_20261002` · Spec: [spec.md](./spec.md)
 - [x] Task: Generate style-locked whole master — right-facing profile,
       DINOv3 reference conditioning; iterate until user approves
 - [~] Task: Hybrid part generation — regenerate body, head, legs, tail with
-      the whole master as style/structure reference; user approves each part
+      the whole master as style/structure reference; user approves each part (319efb7 - pivoted: prompt-isolated part gen failed vs full-animal prior; parts = mask-cut master regions via cut_parts.py; AI inpaint proof: reskin-only, structural variants defer to ControlNet)
       set
 - [ ] Task: BiRefNet cutout → layered PNGs (`hamster_base_<part>.png`);
       commit approved masters to `art/species/hamster/`
