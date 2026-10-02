@@ -59,7 +59,8 @@ Red → Green → Refactor per workflow.md.
 - [x] Task: Implement retreat/hold-ground behavior (Green) (0ee58a1)
 - [x] Task: Refactor + coverage check (93.6% line / 86.8% branch on
       BattlePets.Sim, no refactor needed)
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: 208aa49 — approved by user]
 
 ## Phase 4 — Attacks, Damage & Battle Resolution
 
@@ -77,8 +78,10 @@ Red → Green → Refactor per workflow.md.
 - [x] Task: Write failing tests for KO & battle end (Red) — HP→0 removes pet
       + emits KO event; team wipe ends battle; tick cap → draw (deb4dc1)
 - [x] Task: Implement KO/battle-end resolution (Green) (deb4dc1)
-- [~] Task: Refactor + coverage check
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Refactor + coverage check (97.7% line / 93.6% branch on
+      BattlePets.Sim, no refactor needed)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  [checkpoint: f568377 — approved by user]
 
 ## Phase 5 — CLI Batch Runner & Balance Insight
 
