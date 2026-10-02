@@ -32,9 +32,10 @@ Red → Green → Refactor per workflow.md.
         world state
   - [ ] `Simulator.Step()` advances one tick; run-to-completion helper;
         tick-limit draw
-- [ ] Task: Write failing tests for event stream (Red) → implement
-      tick-ordered event log (Green)
-- [ ] Task: Refactor + verify >80% coverage on new code
+- [x] Task: Write failing tests for event stream (Red) → implement
+      tick-ordered event log (Green) (c91f150)
+- [x] Task: Refactor + verify >80% coverage on new code (c91f150 — 87.6%
+      line / 90% branch, no refactor needed)
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 3 — Movement & Targeting
