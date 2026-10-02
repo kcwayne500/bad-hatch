@@ -1,0 +1,109 @@
+class_name BattleController
+extends Node
+## Slice battle presentation, ported from BattleController.cs. Runs the sim
+## to completion at begin(), maps the event stream to ViewCommands via
+## BattleDirector.map(), then replays those commands at 30 ticks/sec into the
+## registered views (AnimatedSprite2D per pet, HP bar per pet, one log label).
+## One-shot anims (attack/hurt/ko) retrigger; loopers (idle/walk) dedupe.
+
+const TICKS_PER_SECOND := 30.0
+const ONE_SHOT_ANIMS := ["attack", "hurt", "ko"]
+
+var log_label: Label = null
+var finished := false
+var winner = null
+
+var _events: Array = []
+var _commands: Array = []
+var _playhead := 0.0
+var _cursor := 0
+var _sides := {}
+
+
+## Run the deterministic sim to completion and prepare the replay.
+func begin(config: BattleConfig) -> void:
+	var sim := Simulator.new(config)
+	var result := sim.run_to_completion(10000)
+	_events = sim.events
+	_commands = BattleDirector.map(_events)
+	_playhead = 0.0
+	_cursor = 0
+	_sides = {}
+	finished = false
+	winner = result.winner
+
+
+## Map pet ids from SpawnedEvents (team A first) to view widgets, mirroring
+## the Unity registration of player/enemy sides.
+func register_sides_from_spawns(
+	player_anim: AnimatedSprite2D, player_hp: Range, enemy_anim: AnimatedSprite2D, enemy_hp: Range
+) -> void:
+	var views := [[player_anim, player_hp], [enemy_anim, enemy_hp]]
+	var index := 0
+	for event in _events:
+		if event is BattleEvents.SpawnedEvent:
+			_sides[event.pet.id] = views[index]
+			index += 1
+
+
+## Advance playback by the given wall-clock seconds.
+func advance(seconds: float) -> void:
+	if finished:
+		return
+	_playhead += seconds * TICKS_PER_SECOND
+	while _cursor < _commands.size() and _commands[_cursor].tick <= _playhead:
+		_apply(_commands[_cursor])
+		_cursor += 1
+	if _cursor >= _commands.size():
+		finished = true
+
+
+## Convenience wiring for the battle scene: look up the named view nodes,
+## assign sprite frames and start the replay in one call.
+func setup(player_frames: SpriteFrames, enemy_frames: SpriteFrames, config: BattleConfig) -> void:
+	var player := get_node("Player") as AnimatedSprite2D
+	var enemy := get_node("Enemy") as AnimatedSprite2D
+	if player == null or enemy == null:
+		return
+	player.sprite_frames = player_frames
+	enemy.sprite_frames = enemy_frames
+	log_label = get_node("Log") as Label
+	begin(config)
+	register_sides_from_spawns(
+		player, get_node("PlayerHp") as Range, enemy, get_node("EnemyHp") as Range
+	)
+
+
+func _apply(command) -> void:
+	if command is BattleDirector.PlayAnimCommand:
+		_play_anim(command.pet, command.anim)
+	elif command is BattleDirector.HpCommand:
+		var side: Array = _sides.get(command.pet, [])
+		if side.size() > 0 and command.max_hp > 0.0:
+			side[1].max_value = command.max_hp
+			side[1].value = command.hp
+	elif command is BattleDirector.LogCommand:
+		if log_label != null:
+			log_label.text = command.message
+	elif command is BattleDirector.BattleEndCommand:
+		winner = command.winner
+		finished = true
+
+
+func _play_anim(pet_id: int, anim: String) -> void:
+	var side: Array = _sides.get(pet_id, [])
+	if side.size() == 0:
+		return
+	var sprite: AnimatedSprite2D = side[0]
+	var is_one_shot: bool = anim in ONE_SHOT_ANIMS
+	if not is_one_shot and sprite.animation == anim and sprite.is_playing():
+		return
+	sprite.play(anim)
+	if is_one_shot:
+		if not sprite.animation_finished.is_connected(_on_one_shot_finished):
+			sprite.animation_finished.connect(_on_one_shot_finished.bind(sprite))
+
+
+func _on_one_shot_finished(sprite: AnimatedSprite2D) -> void:
+	if sprite.animation in ONE_SHOT_ANIMS:
+		sprite.play("idle")
