@@ -39,6 +39,62 @@ namespace PixelCreatures.Tests
             r.Run("motion.turning_in_place_reorients_body", ctx => TurnInPlace(ctx, registry, factory));
             r.Run("anatomy.extreme_genes_build_move_and_render", ctx => ExtremeGenes(ctx, registry, factory));
             r.Run("export.knockout_clip_is_distinct_from_rest", ctx => KnockoutClip(ctx, registry, factory));
+            r.Run("export.knockout_clip_generalises_to_every_family", ctx => KnockoutAllFamilies(ctx, registry, factory));
+        }
+
+        /// <summary>
+        /// The collapse is written against generic pose channels (BodyRoll, Crouch, LegTuck,
+        /// Altitude) rather than anything rig-specific, so it should apply to every family without
+        /// per-family tuning. That is a claim worth testing rather than assuming: a quadruped
+        /// rolling onto its side says nothing about a serpent, which has no legs to fold, or a
+        /// blob, which has nothing to tuck.
+        ///
+        /// Asserts, for each family: the clip exports, the knockout is terminal, and the creature
+        /// does not end up in the same pose as one that fell asleep.
+        /// </summary>
+        private static void KnockoutAllFamilies(TestContext ctx, CreatureRegistry registry, CreatureFactory factory)
+        {
+            foreach (var family in registry.Families)
+            {
+                var model = factory.Build(GenomeFactory.Sample(family, 4242));
+
+                var opt = new SpritesheetOptions
+                {
+                    Clips = new List<ClipKind> { ClipKind.Down, ClipKind.Sleep },
+                    Directions = new List<int> { 0 },
+                    Fps = 12,
+                };
+                var result = SpritesheetExporter.Export(model, registry, opt, "ko-all");
+
+                var down = result.Clips.FirstOrDefault(c => c.Kind == ClipKind.Down);
+                if (down == null)
+                {
+                    ctx.True(false, $"{family.Id}: Down clip exports");
+                    continue;
+                }
+                ctx.True(down.Frames.Count > 2, $"{family.Id}: Down has frames (got {down.Frames.Count})");
+                ctx.True(!down.Loop, $"{family.Id}: Down is terminal");
+
+                // Terminal for this rig too, not just for the quadruped.
+                var motor = new CreatureMotor(model, registry, new MotorOptions { ExportMode = true });
+                motor.Teleport(Vec3.Zero, 0);
+                var standing = RenderHash(model, motor.Pose, motor.Yaw);
+                motor.KnockDown();
+                for (int i = 0; i < 300; i++) motor.Step(FixedClock.DefaultStep);
+                ctx.Near(1.0, motor.CollapseProgress, 1e-9, $"{family.Id}: collapse holds at 1");
+                ctx.True(RenderHash(model, motor.Pose, motor.Yaw) != standing,
+                    $"{family.Id}: still down after 5 s");
+
+                var sleep = result.Clips.First(c => c.Kind == ClipKind.Sleep);
+                ctx.True(down.Frames.Last().Frame.ContentHash() != sleep.Frames.Last().Frame.ContentHash(),
+                    $"{family.Id}: knockout ends differently from sleep");
+
+                // A roll can push a creature past the canvas it was built for, and the exporter
+                // crops silently, so a clipped knockout would bake without complaint.
+                ctx.Metric($"{family.Id}.koFrames", down.Frames.Count);
+                ctx.Metric($"{family.Id}.frameW", result.FrameWidth);
+                ctx.Metric($"{family.Id}.frameH", result.FrameHeight);
+            }
         }
 
         // ------------------------------------------------------------------ knockout clip

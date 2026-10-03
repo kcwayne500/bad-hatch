@@ -72,6 +72,22 @@ from a sleep animation.
   - **Deferred:** `Down` is not in the default `SpritesheetOptions.Clips` list, and the
     upstream canvas-safety test does not iterate clip kinds, so `Down` is not covered by
     it. It is covered by the new export test instead. Revisit if a bake needs it by default.
+  - **Known limitation — the collapse does not generalise to every family.** A second test
+    now runs the knockout across all nine families: every one exports, stays down, and ends
+    differently from sleep, with no canvas blowup (largest frame 127x49). But inspecting the
+    rendered frames shows the *mechanics* generalise and the *read* does not. Serpent is
+    good — a slack, heavy body reads as dead weight. Quadruped is good. Amorphous is
+    unusable: a blob has no skeleton to fold, so the pose is indistinguishable from its idle.
+    Aquatic reads as a fish tilted at an arbitrary angle with a shadow still under it. Winged
+    is the worst: the wings stay spread symmetrically, so it looks like broken geometry rather
+    than a fallen creature.
+  - **Consequence for this track:** none of that blocks us. The roster in the spec is fox and
+    hamster, both quadrupeds, and quadrupeds are correct. It does mean "bake any opponent you
+    like" is not yet true — an opponent roster containing birds, fish or blobs would ship a
+    broken KO. The fix is a per-locomotion branch in `CollapsePlayer.Evaluate`, keyed on
+    `ctx.Rig.Locomotion`, which is already the axis the generator discriminates body type on
+    (the `Bite` action branches on it the same way). Deliberately not done here: it is
+    unrequested scope, and no in-scope species needs it.
 
 ## Phase 3 — Bake Tool
 
