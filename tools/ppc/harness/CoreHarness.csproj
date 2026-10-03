@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Engine independent console harness for the vendored Procedural Pixel Creatures Core.
+    It compiles ONLY the Core of the framework (no Godot assemblies are referenced), which
+    proves that generation, animation and rasterization do not depend on the engine.
+
+    Paths differ from upstream: the Core, the plantfolk extension and the core tests were
+    vendored into tools/ppc/ rather than living under addons/ and tests/.
+
+    Upstream: https://github.com/idlerunner00/procedural-pixel-creatures
+    Pinned at: 24d26df10e9f0d369f1caf5b6ba0e8e724ec0888 (see PINNED.md)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>PixelCreatures.Harness</RootNamespace>
+    <AssemblyName>CoreHarness</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <WarningsAsErrors>CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Core/**/*.cs" LinkBase="Core" />
+    <Compile Include="../Plantfolk/**/*.cs" LinkBase="Plantfolk" />
+    <Compile Include="../tests/**/*.cs" LinkBase="Tests" />
+  </ItemGroup>
+</Project>

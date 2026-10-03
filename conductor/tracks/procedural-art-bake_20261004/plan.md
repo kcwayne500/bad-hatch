@@ -11,22 +11,35 @@ is curation and has no test cycle, which is called out in its phase.
 
 ## Phase 1 — Vendored Generator
 
-- [~] Task: Vendor PPC Core at `tools/ppc/` pinned to a known upstream commit
-  - [ ] Copy `addons/procedural_creatures/Core` and `tools/core_harness` into
-        `tools/ppc/`, recording the upstream commit sha and source URL in-tree
-  - [ ] Add `THIRD_PARTY_NOTICES.md` carrying PPC's MIT notice, the fdlibm notice
-        and the PCG notice (vendoring inherits all three)
-  - [ ] Extend `.gitignore` to exclude `tools/ppc/bin` and `tools/ppc/obj`
-- [ ] Task: Prove the vendored copy builds and is self-contained
-  - [ ] `dotnet build -c Release` succeeds offline with no reference to the
-        original checkout
-  - [ ] Core harness reports 17/17 passing from `tools/ppc/`
-- [ ] Task: Add a bake entry point to the vendored harness
-  - [ ] A CLI verb that accepts a genome JSON path, a clip list and an output
-        directory, and reports what it produced
+- [x] Task: Vendor PPC Core at `tools/ppc/` pinned to a known upstream commit `24d26df`
+  - [x] Copy `Core` (60 files), `Plantfolk` (2), `tests` (2) and the harness into
+        `tools/ppc/`, recording the upstream commit sha and source URL in `PINNED.md`
+  - [x] Carry PPC's MIT notice plus the fdlibm and PCG32 notices (vendoring inherits
+        all three)
+  - [x] Extend `.gitignore` to exclude `tools/ppc/harness/{bin,obj,reports}`
+  - [x] `Core/` is kept byte-identical to upstream. All our code lives in `harness/`
+        so "is the vendored Core still pristine?" stays answerable with a diff.
+- [x] Task: Prove the vendored copy builds and is self-contained
+  - [x] `dotnet build -c Release` succeeds offline, 0 warnings / 0 errors
+  - [x] Core harness reports **17/17** passing from `tools/ppc/`, matching upstream
+- [x] Task: Add a bake entry point to the vendored harness
+  - [x] `bake <outDir> <genome.json|family:seed> [key=value ...]` writes atlas PNGs,
+        the upstream `ppc` metadata, and a game-facing manifest
+  - [x] Verified end to end: `quadruped:12345` -> 4 clips, 57 frames, one 2184x168
+        page at 21 KB. Idle 24 / walk 7 / attack 14 / hurt 12 frames.
+  - [ ] **(Phase 2)** Add the `Down` clip mapping once `ClipKind.Down` exists
+  - [ ] **(Phase 3)** Manifest shape and reproducibility verification are finalised there
   - [ ] Fails loudly on a missing or malformed genome rather than emitting
         partial art
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] `dotnet build -c Release` clean; core harness 17/17 from `tools/ppc/`
+  - [x] Bake smoke test produced a real quadruped atlas and a valid manifest
+  - [x] Confirmed the vendored `Core/` is unmodified upstream
+  - **Notes:** `PngEncoder.Upscale` returns a new buffer rather than resizing in
+    place — the encoder's own "Pixel buffer too small" guard caught the mistake.
+    The exporter's per-clip-set auto-crop means native frame size varies by clip set
+    (86×41 idle-only vs 91×42 for four clips), so nothing downstream may assume a
+    fixed frame size.
 
 ## Phase 2 — KO Clip
 
@@ -61,7 +74,19 @@ from a sleep animation.
   - [ ] No time, hash-order or environment input may reach the render path
   - [ ] Confirm green, then re-run the full harness
 - [ ] Task: Confirm atlas pages stay well under Godot's 16,384 texture limit
-  - [ ] Record the chosen native resolution and the resulting page dimensions
+  - [x] Established in Phase 1: the exporter **auto-crops** frame size to the union of all
+        frame content, so native size is an OUTPUT, not a setting. A quadruped came out
+        86×41 and 91×42 on different clip sets.
+  - [x] Corrected requirement: the **in-engine scale must be a whole number**, not the
+        frame size a divisor of 640. 86 = 2·43 does not divide 640, so "scale to exactly
+        640" is unachievable. PPC sets `2d/snap/snap_2d_transforms_to_pixel` and
+        `snap_2d_vertices_to_pixel`, so a fractional scale makes sprites jitter as they
+        move. The bake tool therefore picks `round(640 / frameHeight)` and reports the
+        resulting on-screen size rather than forcing 640.
+  - [x] Established in Phase 1: `upscale` must stay at 1 for real bakes. One idle clip at
+        upscale=6 was already 12384×246; the full 4-clip atlas at upscale=1 was 2184×168.
+        Treat `upscale` as an inspection aid only, and scale in-engine (spec FR7).
+  - [ ] Record the chosen native resolution, scale factor and page dimensions per creature.
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4 — Atlas-Backed SpriteFramesBuilder
@@ -87,6 +112,20 @@ mandatory: the existing ComfyUI art and its tests must keep working untouched.
 
 Manual art direction. There is no test cycle here and pretending otherwise would
 be dishonest; the gate is the checklist plus human sign-off.
+
+Curation happens in the **external PPC checkout** (`D:\Projects\procedural-pixel-creatures`),
+never in battle-pets. Only `Core/` and the harness are vendored; the Workshop is a
+curation tool, not a build dependency, and does not enter this repo.
+
+**Toolchain:** bootstrap PPC's own pinned Godot 4.5.2 **.NET** build into
+`procedural-pixel-creatures/.tools/` using its bundled bootstrap script (SHA-512
+verified, same as CI). Do **not** open the project in the system Godot 4.7.2 — the
+project pins `Godot.NET.Sdk/4.5.2` and `config/features="4.5"`, so 4.7.2 would
+auto-upgrade `project.godot` and the csproj and leave the upstream checkout dirty.
+The two engine installs coexist; nothing in `C:\Godot` needs to change.
+
+*Fallback if the bootstrap is skipped:* curate headlessly through the vendored core
+harness plus a PNG viewer. No Godot needed, but slower to art-direct than the GUI.
 
 - [ ] Task: Run the Workshop and curate 8 genomes
   - [ ] Fox juvenile, then Feral / Swiftpaw / Bristlecoat

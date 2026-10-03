@@ -25,3 +25,8 @@ art/bakeoff/
 godot/.godot/
 godot/.gd-tools/
 godot/android/
+
+# .NET (vendored Procedural Pixel Creatures generator, tools/ppc/)
+tools/ppc/harness/bin/
+tools/ppc/harness/obj/
+tools/ppc/harness/reports/
