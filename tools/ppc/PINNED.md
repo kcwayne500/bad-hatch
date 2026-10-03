@@ -39,6 +39,12 @@ Only `.cs` files were copied. Godot `.uid` sidecars and `bin/`/`obj/` build outp
 were excluded — the `.uid` files are editor metadata and the build output is
 machine-specific.
 
+### Patched files
+
+`Core/` is **not** entirely byte-identical to upstream. Three files are patched, to add
+the knockout animation upstream does not have. They are listed, with the reasoning, in
+[`PATCHES.md`](./PATCHES.md). The other 57 of the 60 Core files are untouched.
+
 ## Why a vendored copy rather than a submodule or a package reference
 
 The generator needs to be **pinned exactly**. Its determinism guarantee is the point:

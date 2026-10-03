@@ -275,6 +275,7 @@ namespace PixelCreatures.Core.Motion
                 p.BodyOffset = offsetBefore + new Vec3(DMath.Clamp(d.X, -limit, limit), d.Y, DMath.Clamp(d.Z, -limit, limit));
         }
 
+
         private void EvaluateStyle(MotorContext ctx, ref PoseParams p, double u, double L, double leg, double agg)
         {
             switch (Style)
@@ -502,6 +503,80 @@ namespace PixelCreatures.Core.Motion
     }
 
     /// <summary>Additive, spring based hit reaction with flash and pain expression.</summary>
+    /// <summary>
+    /// A knockout, as opposed to an action. The legs give way, the body arrives at the ground
+    /// before the creature is ready for it, it bounces once, and then it stays down.
+    ///
+    /// The distinction from <see cref="ActionPlayer"/> is not cosmetic. An action is a transient
+    /// overlay: its Envelope falls back to zero when the duration ends, so a collapse built as an
+    /// action style plays the fall and then pops straight back to standing. Progress here only ever
+    /// increases, so what this produces is a state the creature can be in rather than a thing that
+    /// happens to it, and it never returns to a stance on its own.
+    /// </summary>
+    public sealed class CollapsePlayer
+    {
+        /// <summary>
+        /// Seconds from standing to fully down. Deliberately slower than it looks like it should
+        /// be: this is captured at 12 fps and then sampled for a sprite sheet, so a collapse that
+        /// resolves in a third of a second reads as the creature snapping to a new pose.
+        /// </summary>
+        private const double Duration = 0.85;
+
+        public bool Active { get; private set; }
+
+        /// <summary>0 upright, 1 fully collapsed. Monotonic: never decreases.</summary>
+        public double Progress { get; private set; }
+
+        public void Trigger()
+        {
+            Active = true;
+            Progress = 0;
+        }
+
+        public void Step(double dt)
+        {
+            if (!Active) return;
+            Progress = DMath.Saturate(Progress + dt / Duration);
+        }
+
+        public void Evaluate(MotorContext ctx, ref PoseParams p)
+        {
+            if (!Active) return;
+            double u = Progress;
+
+            // Shaped the way RestPlayer shapes its body and head, so the two poses agree about
+            // how a limb folds. SmoothStep rather than a window: these have to keep their value
+            // at u = 1, because Progress never comes back down.
+            double down = DMath.SmoothStep(0.04, 0.82, u);
+            double head = DMath.SmoothStep(0.3, 0.95, u);
+            // transient: the flinch on impact, and the single bounce as it lands
+            double flinch = Curves.Window(u, 0.0, 0.05, 0.12, 0.24);
+            double bounce = Curves.Window(u, 0.6, 0.68, 0.76, 0.9);
+
+            p.LegTuck = Math.Max(p.LegTuck, down);
+            // Crouch is a 0..1 amount of folding, not a delta. Adding to it, as the action styles
+            // do, drives it well past 1 and inverts the leg IK, which renders as a creature turned
+            // inside out rather than one lying down.
+            p.Crouch = DMath.Lerp(p.Crouch, 1.0, down);
+            // The thing no rest pose in this file ever does: tip over onto its side. Every
+            // RestStyle folds in place, which is exactly why a knockout cannot be faked from one.
+            // Near a quarter turn, because the camera looks down on the creature and a smaller
+            // roll reads as a slump rather than a fall. Not scaled by temperament: how a creature
+            // goes down is a property of the knockout, not of its mood.
+            p.BodyRoll += 1.5 * down - 0.22 * bounce;
+            p.BodyPitch += -0.2 * down;
+            // Altitude, not BodyOffset: lowering the body by translating it drags the feet through
+            // the floor, because the legs are still IK'd to the ground they are standing on.
+            p.Altitude *= 1 - 0.32 * down;
+            p.NeckPitch += -0.3 * head;
+            p.HeadPitch += -0.28 * head + 0.14 * bounce;
+            p.TailPitch += -0.25 * down;
+            p.EarPitch -= 0.5 * head;
+            p.EyeOpen *= 1 - DMath.SmoothStep(0.45, 0.95, u);
+            if (down > 0.85) p.Mood = EyeMood.Sleep;
+        }
+    }
+
     public sealed class HitReaction
     {
         private Spring1 _push, _pitch, _roll, _head, _squash;

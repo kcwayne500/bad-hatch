@@ -32,6 +32,12 @@ namespace PixelCreatures.Core.Export
         RestEnter,
         Sleep,
         RestExit,
+        /// <summary>
+        /// Knockout. Added by Battle Pets: upstream PPC ships no death animation, and faking one
+        /// from RestExit or Sleep reads on screen as a creature curling up to nap. Appended last so
+        /// the ordinals of the upstream members are unchanged.
+        /// </summary>
+        Down,
     }
 
     public sealed class SpritesheetOptions
@@ -88,6 +94,7 @@ namespace PixelCreatures.Core.Export
             ClipKind.Hit => "hit",
             ClipKind.RestEnter => "rest_enter",
             ClipKind.Sleep => "sleep",
+            ClipKind.Down => "down",
             _ => "rest_exit",
         };
 
@@ -278,6 +285,26 @@ namespace PixelCreatures.Core.Export
                     motor.Resting = false;
                     int frames = 0;
                     while (motor.RestProgress > 0.0 && frames < fps * 6) { Capture(1); frames++; }
+                    Capture(Math.Max(1, fps / 4));
+                    break;
+                }
+                case ClipKind.Down:
+                {
+                    // KnockDown is a state, not an action: the creature goes down and stays down,
+                    // so this clip ends on it lying still. An action would play the fall and then
+                    // snap back to standing.
+                    motor.KnockDown();
+                    int koFrames = 0;
+                    int koLimit = fps * 4;
+                    while (koFrames < koLimit)
+                    {
+                        Capture(1);
+                        koFrames++;
+                        if (motor.CollapseProgress >= 1.0) break;
+                    }
+                    // a short hold so the creature is visibly still rather than mid-fall. Kept
+                    // brief: the pose no longer changes once collapsed, so every held frame is an
+                    // identical still.
                     Capture(Math.Max(1, fps / 4));
                     break;
                 }

@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using PixelCreatures.Core;
 using PixelCreatures.Core.Anatomy;
+using PixelCreatures.Core.Export;
 using PixelCreatures.Core.Genetics;
 using PixelCreatures.Core.Motion;
 using PixelCreatures.Core.Rendering;
@@ -37,6 +38,75 @@ namespace PixelCreatures.Tests
             r.Run("motion.states_and_directions_stay_in_canvas", ctx => CanvasSafety(ctx, registry, factory));
             r.Run("motion.turning_in_place_reorients_body", ctx => TurnInPlace(ctx, registry, factory));
             r.Run("anatomy.extreme_genes_build_move_and_render", ctx => ExtremeGenes(ctx, registry, factory));
+            r.Run("export.knockout_clip_is_distinct_from_rest", ctx => KnockoutClip(ctx, registry, factory));
+        }
+
+        // ------------------------------------------------------------------ knockout clip
+
+        /// <summary>
+        /// A creature knocked out needs a clip of its own. Reusing RestEnter or Sleep is the
+        /// tempting shortcut and it is wrong: both are composed, voluntary poses, and a player
+        /// reads "curled up asleep" as alive. A knockout is an uncontrolled collapse that ends
+        /// still, so this asserts the clip exists, does not loop, and shares no rendered frame
+        /// with either rest clip for the same genome.
+        /// </summary>
+        private static void KnockoutClip(TestContext ctx, CreatureRegistry registry, CreatureFactory factory)
+        {
+            var model = factory.Build(GenomeFactory.Sample(registry.GetFamily("quadruped"), 2024));
+
+            var opt = new SpritesheetOptions
+            {
+                Clips = new List<ClipKind> { ClipKind.Down, ClipKind.RestEnter, ClipKind.Sleep },
+                Directions = new List<int> { 0 },
+                Fps = 12,
+            };
+            var result = SpritesheetExporter.Export(model, registry, opt, "ko");
+
+            var down = result.Clips.FirstOrDefault(c => c.Kind == ClipKind.Down);
+            ctx.True(down != null, "Down clip exports");
+            if (down == null) return;
+
+            ctx.True(down.Frames.Count > 2, $"Down has more than one frame (got {down.Frames.Count})");
+            ctx.True(!down.Loop, "Down is terminal: a knockout must not loop back to the start");
+
+            var downHashes = down.Frames.Select(f => f.Frame.ContentHash()).ToList();
+
+            // Terminality is the property that actually matters, and it is not implied by the
+            // clip looking right. A knockout built as an action plays the fall and then snaps
+            // back to standing, so hold the creature down well past the point the clip ends and
+            // require that it is still down: a settled frame that is identical to standing, or a
+            // progress that has decayed, both mean the creature got back up.
+            var motor = new CreatureMotor(model, registry, new MotorOptions { ExportMode = true });
+            motor.Teleport(Vec3.Zero, 0);
+            var standing = RenderHash(model, motor.Pose, motor.Yaw);
+            motor.KnockDown();
+            ctx.True(motor.Downed, "knockdown is recorded on the motor");
+            for (int i = 0; i < 300; i++) motor.Step(FixedClock.DefaultStep);
+            ctx.Near(1.0, motor.CollapseProgress, 1e-9, "collapse progress stays at 1 five seconds on");
+            var longAfter = RenderHash(model, motor.Pose, motor.Yaw);
+            ctx.True(longAfter != standing, "creature is still down, not back on its feet");
+
+            foreach (var rest in new[] { ClipKind.RestEnter, ClipKind.Sleep })
+            {
+                var other = result.Clips.First(c => c.Kind == rest);
+                var otherHashes = other.Frames.Select(f => f.Frame.ContentHash()).ToList();
+
+                // Not merely a different length of the same animation.
+                ctx.True(!downHashes.SequenceEqual(otherHashes), $"Down is not a re-timing of {rest}");
+
+                // Every clip in this exporter renders its first frame from the settled stance,
+                // before the motion that the clip is about has been stepped. So Down and a rest
+                // clip are expected to share exactly that opening frame, and nothing else.
+                int shared = downHashes.Count(h => otherHashes.Contains(h));
+                ctx.True(shared <= 1, $"Down shares at most the opening stance with {rest} (shared {shared})");
+
+                // The property that actually matters: a creature that has been knocked out and a
+                // creature that has settled down to nap do not end up in the same place.
+                ctx.True(downHashes.Last() != otherHashes.Last(),
+                    $"Down ends in a different pose than {rest}");
+            }
+
+            ctx.Metric("downFrames", down.Frames.Count);
         }
 
         // ------------------------------------------------------------------ math & random

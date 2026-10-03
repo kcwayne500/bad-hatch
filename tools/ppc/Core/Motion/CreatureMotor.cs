@@ -60,6 +60,7 @@ namespace PixelCreatures.Core.Motion
         private readonly ActionPlayer _action = new ActionPlayer();
         private readonly HitReaction _hit = new HitReaction();
         private readonly RestPlayer _rest = new RestPlayer();
+        private readonly CollapsePlayer _collapse = new CollapsePlayer();
         private readonly CreaturePose _pose;
         private PoseParams _params = PoseParams.Neutral;
         private Smooth1 _moveW, _runW;
@@ -92,6 +93,19 @@ namespace PixelCreatures.Core.Motion
         public double Altitude => _ctx.Altitude;
         public double HitFlash => _hit.Flash;
         public double RestProgress => _rest.Progress;
+
+        /// <summary>
+        /// Knock the creature down. Unlike <see cref="Resting"/> this is not something it chooses
+        /// and not something it comes out of: once triggered the creature stays down, which is
+        /// what separates a knockout from a creature lying down to sleep.
+        /// </summary>
+        public void KnockDown() => _collapse.Trigger();
+
+        /// <summary>True once a knockout has been triggered. Never returns to false.</summary>
+        public bool Downed => _collapse.Active;
+
+        /// <summary>0 upright, 1 fully collapsed. Monotonic.</summary>
+        public double CollapseProgress => _collapse.Progress;
         public bool ActionActive => _action.Active;
 
         public CreatureMotor(CreatureModel model, CreatureRegistry registry, MotorOptions? options = null)
@@ -219,6 +233,7 @@ namespace PixelCreatures.Core.Motion
             ctx.RunBlend = _runW.X;
 
             _rest.Step(ctx, dt);
+            _collapse.Step(dt);
             _action.Step(dt);
             _hit.Step(ctx, dt);
             _idle.Step(ctx, dt);
@@ -297,6 +312,7 @@ namespace PixelCreatures.Core.Motion
             p.LookX += DMath.Clamp(turn * 1.5, -1, 1);
 
             _rest.Evaluate(ctx, ref p);
+            _collapse.Evaluate(ctx, ref p);
             _action.Evaluate(ctx, ref p);
             _hit.Evaluate(ctx, ref p);
             p.Altitude += _loco.Altitude(ctx) * (1 - ctx.RestWeight);

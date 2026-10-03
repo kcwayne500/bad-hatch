@@ -47,16 +47,31 @@ The one piece of genuine uncertainty in the track, done before anything depends
 on it. PPC has no death animation; a real one is added rather than faking `ko`
 from a sleep animation.
 
-- [ ] Task: Failing test — a `Down` clip distinct from `RestEnter` and `Sleep`
-  - [ ] Assert `ClipKind.Down` exists and exports frames
-  - [ ] Assert its frame hashes differ from `RestEnter` and `Sleep` for one genome
-  - [ ] Confirm the test fails to compile or fails, for the right reason
-- [ ] Task: Implement `ClipKind.Down` and the collapse behavior
-  - [ ] Add the enum member and a collapse behavior in the motor, reusing the
+- [x] Task: Failing test — a `Down` clip distinct from `RestEnter` and `Sleep`
+  - [x] Assert `ClipKind.Down` exists and exports frames
+  - [x] Assert its frame hashes differ from `RestEnter` and `Sleep` for one genome
+  - [x] Confirm the test fails to compile or fails, for the right reason
+- [x] Task: Implement `ClipKind.Down` and the collapse behavior
+  - [x] Add the enum member and a collapse behavior in the motor, reusing the
         existing one-shot anticipation/strike/hold/recovery envelope
-  - [ ] Collapse is terminal: it does not return to idle on its own
-  - [ ] Re-run the harness — 17/17 plus the new test
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Collapse is terminal: it does not return to idle on its own
+  - [x] Re-run the harness — 17/17 plus the new test
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Harness 18/18
+  - [x] `Core/` diffed against upstream: exactly the 3 patched files differ
+  - [x] Rendered frames inspected, not just asserted
+  - **Notes:** Reusing an action style for the collapse was tried first and does not
+    work. `ActionPlayer` zeroes its `Envelope` when the duration ends, so the fall plays
+    and the creature pops back to standing — the exported clip ended upright. A knockout
+    has to be a state like `Resting`, so it became `CollapsePlayer` with a monotonic
+    `Progress`. Two further traps, both caught by looking at frames: `Crouch` is a 0..1
+    amount set with `Lerp`, so `+=` drives it past 1 and inverts the leg IK; and height
+    must be lowered with `Altitude`, not `BodyOffset`, or the feet go through the floor.
+    Four iterations of art direction were needed before it read as a knockout — the first
+    three were checked by rendering a contact sheet and asking, not by asserting.
+  - **Deferred:** `Down` is not in the default `SpritesheetOptions.Clips` list, and the
+    upstream canvas-safety test does not iterate clip kinds, so `Down` is not covered by
+    it. It is covered by the new export test instead. Revisit if a bake needs it by default.
 
 ## Phase 3 — Bake Tool
 

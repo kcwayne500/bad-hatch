@@ -1,0 +1,74 @@
+# Patches applied to the vendored generator
+
+`Core/` and `Plantfolk/` are upstream Procedural Pixel Creatures at the commit pinned in
+[`PINNED.md`](./PINNED.md), **with three exceptions**. Everything not listed here is
+byte-identical to upstream: 57 of the 60 upstream Core files are untouched.
+
+The exceptions exist because upstream ships no knockout animation and Battle Pets needs
+one — a battle has to end with the loser going down. Reusing an existing clip does not
+work, and the reason is worth recording, because it is the kind of thing that looks like a
+shortcut until you look at the frames: **every rest clip in the generator is a composed,
+voluntary pose.** A creature that lowers itself, settles and breathes reads on screen as
+alive. A knockout is the absence of all of that.
+
+## The change in one paragraph
+
+The obvious implementation is a new `ActionStyle`. That does not work, and the reason is
+structural rather than cosmetic. `ActionPlayer.Step` zeroes its `Envelope` when the
+duration ends, so *any* action is a transient overlay — a collapse built as an action
+plays the fall and then pops straight back to standing. The first attempt did exactly
+that, and the last six frames of the exported clip were an upright creature. A knockout
+has to be a **state**, in the same way `Resting` is: something the creature is in, not
+something that happens to it. Hence `CollapsePlayer`, whose `Progress` is monotonic and
+never returns to zero.
+
+## `Core/Export/SpritesheetExporter.cs`
+
+- **`ClipKind.Down`** — appended as the *last* enum member so the ordinals of the eight
+  upstream members are unchanged and any persisted value still means what it meant.
+  `ClipName` maps it to `down`.
+- **`CaptureClip`, case `ClipKind.Down`** — calls `motor.KnockDown()`, captures until
+  `CollapseProgress` reaches 1, then holds briefly on the settled pose. The hold is short
+  (3 frames at 12 fps) because the pose stops changing once collapsed, so every extra held
+  frame is an identical still.
+
+## `Core/Motion/Behaviors.cs`
+
+- **`CollapsePlayer`** — a new class, sibling to `RestPlayer`, not an action style. Its
+  `Evaluate` is shaped with `SmoothStep` rather than the `Curves.Window` pulses the action
+  styles use, because a window falls back to zero after its last keyframe and this pose has
+  to hold its value forever.
+
+## `Core/Motion/CreatureMotor.cs`
+
+- **`KnockDown()`, `Downed`, `CollapseProgress`**, and the player stepped and evaluated
+  alongside `_rest`.
+
+Two details that are easy to get wrong, and were:
+
+- `Crouch` is a 0..1 *amount of folding*, set with `DMath.Lerp(p.Crouch, 1.0, w)`. The
+  action styles use `+=` on it, which is fine for a transient peak but drives it past 1
+  here and inverts the leg IK — the creature renders turned inside out.
+- Height is lowered with `Altitude`, not `BodyOffset`. Translating the body downward drags
+  the feet through the floor, because the legs are still IK'd to the ground they are
+  standing on.
+
+`BodyRoll` is what makes this a knockout rather than a deep crouch: it is the one thing no
+`RestStyle` ever does, since every rest pose folds in place.
+
+## `Core/Anatomy/MotionRig.cs`
+
+Unchanged. An earlier attempt added an `ActionStyle.Collapse` here and it was removed; the
+enum is back to upstream.
+
+## Verifying that nothing else drifted
+
+Compare against a clean checkout of the pinned commit. Exactly three files should differ:
+
+```
+Export/SpritesheetExporter.cs
+Motion/Behaviors.cs
+Motion/CreatureMotor.cs
+```
+
+A fourth appearing means an upstream update was copied in without re-reading this file.
