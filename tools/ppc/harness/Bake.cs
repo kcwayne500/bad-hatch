@@ -46,6 +46,10 @@ namespace PixelCreatures.Harness
             ClipKind.Run => "run",
             ClipKind.Action => "attack",
             ClipKind.Hit => "hurt",
+            // "ko", not "down": these names are the game's five battle states, and
+            // BattleController plays "ko". The default arm would emit "down" and the
+            // clip would sit in the atlas unused.
+            ClipKind.Down => "ko",
             ClipKind.RestEnter => "rest_enter",
             ClipKind.Sleep => "sleep",
             ClipKind.RestExit => "rest_exit",
@@ -174,10 +178,14 @@ namespace PixelCreatures.Harness
             }
 
             var json = JsonSerializer.Serialize(manifest, JsonOpts);
-            File.WriteAllText(Path.Combine(outDir, $"{name}.json"), json);
+            // Named manifest.json rather than {name}.json so both art layouts share one
+            // manifest filename. SpriteFramesBuilder reads a single manifest.json and
+            // decides the layout from its contents, so a per-creature name would force
+            // the engine side to glob for it.
+            File.WriteAllText(Path.Combine(outDir, "manifest.json"), json);
 
             Console.WriteLine($"  {result.TotalFrames} frames, {result.Clips.Count} clips, {result.Pages.Count} page(s)");
-            Console.WriteLine($"  manifest: {name}.json");
+            Console.WriteLine($"  manifest: manifest.json");
             return 0;
         }
 

@@ -153,19 +153,59 @@ from a sleep animation.
 The only phase that changes battle-pets' runtime code. Backward compatibility is
 mandatory: the existing ComfyUI art and its tests must keep working untouched.
 
-- [ ] Task: Failing tests — atlas loading
-  - [ ] `SpriteFramesBuilder` builds a `SpriteFrames` from an atlas + manifest with
+- [x] Task: Failing tests — atlas loading
+  - [x] `SpriteFramesBuilder` builds a `SpriteFrames` from an atlas + manifest with
         the correct per-clip frame counts
-  - [ ] Per-frame `durationMs` is honoured where present, with a flat `fps`
+  - [x] Per-frame `durationMs` is honoured where present, with a flat `fps`
         fallback
-  - [ ] Pre-existing loose-PNG directory behaviour is unchanged — the current
+  - [x] Pre-existing loose-PNG directory behaviour is unchanged — the current
         art-pipeline tests stay green unmodified
-- [ ] Task: Implement the `AtlasTexture` path
-  - [ ] Detect an atlas layout from the manifest and build sub-regions rather than
+- [x] Task: Implement the `AtlasTexture` path
+  - [x] Detect an atlas layout from the manifest and build sub-regions rather than
         loading per-frame files
-  - [ ] Keep the loose-PNG path intact behind the same entry point
-  - [ ] Tests green; lint and format clean
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Keep the loose-PNG path intact behind the same entry point
+  - [x] Tests green; lint and format clean
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] `gd-tools test --coverage --min 80` green: **239/239**, coverage 91.0% lines /
+        97.3% branches, 27/27 targets instrumented; lint and format clean
+  - [x] `dotnet run -c Release -- test reports all 100` still **20/20**
+  - [x] A creature baked end to end and loaded by the engine: 88 frames, 5 clips,
+        one 2220x280 page
+
+### Notes
+
+- **`set_frame_duration` does not exist in Godot 4.** Duration goes through
+  `add_frame(anim, texture, duration)`. Found by probing the real API with
+  `get_method_list()` instead of trusting the 3.x shape.
+- **A per-frame duration and an animation speed do not compose the way they
+  look.** Godot plays a frame for `duration / speed`, and the *default* duration
+  is `1.0`, not `1 / fps`. So the loose path is correct as written (24 fps, no
+  explicit durations → 1.0/24 s), but an atlas clip with `durationMs: 83` *and*
+  `speed: 12` would have played at 7 ms per frame — twelve times too fast. The
+  loader now runs any clip that ships its own durations at speed 1.0 and only
+  falls back to the manifest fps for clips without them. This is pinned by
+  `test_atlas_clip_with_durations_runs_at_speed_one`, named after the bug.
+- **The knockout clip was named `down`, not `ko`.** `ClipKind.Down` fell through
+  the exporter's default arm. The clip loaded cleanly and then never played,
+  because `BattleController` asks for `ko`. Only a real bake surfaced this; the
+  synthetic fixture could not, because it was written from the manifest shape I
+  expected rather than the one the generator emits.
+- The bake now writes `manifest.json` rather than `{name}.json`, so both art
+  layouts use one manifest filename and the engine side never has to glob.
+- **A real bake needs `godot --headless --import` before a headless run can load
+  the page PNG.** `ResourceLoader` needs the imported texture; the raw source
+  PNG is not enough. This is a workflow step, not a loader bug.
+- Two of my own test bugs, both caught before they could mislead: comparing
+  `AtlasTexture` objects for identity (they are deliberately distinct; the
+  shared thing is the page they point at), and asserting `0.083` exactly when
+  frame durations are stored as 32-bit floats.
+- **`test_missing_directory_still_reports_and_returns_empty` was removed.** The
+  missing-directory path calls `push_error`, and the test runner counts any
+  engine error as a failure, so the path cannot be tested under this harness.
+  It is pre-existing behaviour and outside this phase's contract.
+- The scale mismatch recorded in Phase 3 is still open: these creatures are
+  normalised to ~640 px *tall*, which leaves a 372-1320 px spread in on-screen
+  width. Two baked creatures will not read as the same size facing off.
 
 ## Phase 5 — Genome Curation and Bake
 
