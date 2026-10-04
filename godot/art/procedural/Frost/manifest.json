@@ -1,0 +1,500 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Frost",
+  "genomeName": "Wynymir",
+  "family": "quadruped",
+  "frameWidth": 89,
+  "frameHeight": 46,
+  "originX": 49,
+  "originY": 41,
+  "fps": 12,
+  "scale": 14,
+  "onScreenWidth": 1246,
+  "onScreenHeight": 644,
+  "pages": [
+    "Frost_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Frost_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 89,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 178,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 267,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 356,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 445,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 534,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 623,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 712,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 801,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 890,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 979,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1068,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1157,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1246,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1335,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1424,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1513,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1602,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1691,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1780,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1869,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1958,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 2047,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Frost_0.png",
+          "x": 0,
+          "y": 46,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 89,
+          "y": 46,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 178,
+          "y": 46,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 267,
+          "y": 46,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 356,
+          "y": 46,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 445,
+          "y": 46,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Frost_0.png",
+          "x": 0,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 89,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 178,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 267,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 356,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 445,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 534,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 623,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 712,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 801,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 890,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 979,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1068,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1157,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1246,
+          "y": 92,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Frost_0.png",
+          "x": 0,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 89,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 178,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 267,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 356,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 445,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 534,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 623,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 712,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 801,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 890,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 979,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1068,
+          "y": 138,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Frost_0.png",
+          "x": 0,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 89,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 178,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 267,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 356,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 445,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 534,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 623,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 712,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 801,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 890,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 979,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1068,
+          "y": 184,
+          "durationMs": 83
+        },
+        {
+          "page": "Frost_0.png",
+          "x": 1157,
+          "y": 184,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

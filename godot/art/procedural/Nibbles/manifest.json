@@ -1,0 +1,518 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Nibbles",
+  "genomeName": "Galydapip",
+  "family": "quadruped",
+  "frameWidth": 44,
+  "frameHeight": 29,
+  "originX": 19,
+  "originY": 23,
+  "fps": 12,
+  "scale": 22,
+  "onScreenWidth": 968,
+  "onScreenHeight": 638,
+  "pages": [
+    "Nibbles_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Nibbles_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 44,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 88,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 132,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 176,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 220,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 264,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 308,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 352,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 396,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 440,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 484,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 528,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 572,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 616,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 660,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 704,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 748,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 792,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 836,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 880,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 924,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 968,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 1012,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Nibbles_0.png",
+          "x": 0,
+          "y": 29,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 44,
+          "y": 29,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 88,
+          "y": 29,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 132,
+          "y": 29,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Nibbles_0.png",
+          "x": 0,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 44,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 88,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 132,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 176,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 220,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 264,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 308,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 352,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 396,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 440,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 484,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 528,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 572,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 616,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 660,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 704,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 748,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 792,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 836,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 880,
+          "y": 58,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 924,
+          "y": 58,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Nibbles_0.png",
+          "x": 0,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 44,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 88,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 132,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 176,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 220,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 264,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 308,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 352,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 396,
+          "y": 87,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 440,
+          "y": 87,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Nibbles_0.png",
+          "x": 0,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 44,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 88,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 132,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 176,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 220,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 264,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 308,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 352,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 396,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 440,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 484,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 528,
+          "y": 116,
+          "durationMs": 83
+        },
+        {
+          "page": "Nibbles_0.png",
+          "x": 572,
+          "y": 116,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

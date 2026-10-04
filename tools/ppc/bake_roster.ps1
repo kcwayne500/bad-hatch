@@ -113,6 +113,47 @@ $hamsterTank = 'mass=0.95,size=0.5,torso.width=1.0,torso.belly=0.95,torso.length
     ',pattern.type=blotches,pattern.density=0.85,pattern.dark=0.75,pattern.size=0.4' +
     ',color.secondaryShift=-0.5'
 
+# --- Ladder opponents --------------------------------------------------------
+#
+# The three fixed opponents from SliceFlow.ladder. Unlike the player's roster
+# these are standalone creatures with their own identities: no juvenile to
+# inherit from and no branch to express. Colour is free here, because an
+# opponent's job is to be told apart from the player's pet at a glance --
+# which matters most for Nibbles, since it is the same SPECIES as the default
+# player pet and a hue apart is the only thing separating them.
+
+# Round 1. Weakest thing in the game: small, soft, unarmoured, no markings.
+$nibbles = 'form=rodent' +
+    ',size=0.24,head.size=0.08,head.round=0.95,head.cheeks=0.8,head.earSize=0.06' +
+    ',head.eyeSize=0.6,torso.length=0.33,torso.width=0.78,torso.belly=0.72' +
+    ',neck.length=0.25,legs.length=0.2,legs.thickness=0.42,tail.length=0.04' +
+    ',tail.thickness=0.5,mass=0.45' +
+    ',color.hue=25,color.saturation=0.2,color.value=0.48,color.accent=bone' +
+    ',pattern.type=none'
+
+# Round 2. A fox grown into its speed: pale and cold, leaner than the juvenile
+# the player raises, and visibly longer in the leg.
+$frost = 'form=canine' +
+    ',size=0.46,head.size=0.4,head.round=0.4,head.earSize=0.75,head.teeth=fangs' +
+    ',torso.length=0.5,torso.width=0.4,torso.chest=0.58,neck.length=0.42' +
+    ',legs.length=0.68,legs.thickness=0.36,tail.length=0.82,tail.tip=fluffy' +
+    ',mass=0.42,surface.material=fur' +
+    ',color.hue=205,color.saturation=0.16,color.value=0.74,color.accent=bone' +
+    ',pattern.type=none'
+
+# Round 3. The champion: the biggest creature in the roster, dark, plated, and
+# heavy-browed. Its stats carry armor 1.0 and dodge 0.05, so the plating is the
+# visual argument for a number the player will feel.
+$champion = 'form=canine' +
+    ',size=0.7,head.size=0.45,head.round=0.35,head.earSize=0.6,head.teeth=sabre' +
+    ',head.brow=0.85,torso.length=0.55,torso.width=0.78,torso.chest=0.85' +
+    ',neck.length=0.4,legs.length=0.55,legs.thickness=0.6,tail.length=0.8' +
+    ',tail.tip=fluffy,mass=0.85,surface.material=fur' +
+    ',back.feature=plates,back.size=0.7,surface.texture=0.8' +
+    ',color.hue=15,color.saturation=0.3,color.value=0.3,color.accent=dark' +
+    ',pattern.type=dorsal,pattern.density=0.8,pattern.dark=0.7' +
+    ',color.secondaryShift=-0.4'
+
 # Seeds were swept for silhouette before any gene was pinned; see the plan.
 $roster = @(
     @{ Name = 'FoxJuvenile';     Source = 'quadruped:1414'; Set = $foxJuvenile }
@@ -123,6 +164,9 @@ $roster = @(
     @{ Name = 'HamsterBrawler';  Source = 'hamster';        Set = $hamsterPower }
     @{ Name = 'HamsterZoomer';   Source = 'hamster';        Set = $hamsterSpeed }
     @{ Name = 'HamsterArmoredBall'; Source = 'hamster';     Set = $hamsterTank }
+    @{ Name = 'Nibbles';         Source = 'quadruped:707';  Set = $nibbles }
+    @{ Name = 'Frost';           Source = 'quadruped:1010'; Set = $frost }
+    @{ Name = 'Champion';        Source = 'quadruped:1414'; Set = $champion }
 )
 
 # --- Bake --------------------------------------------------------------------

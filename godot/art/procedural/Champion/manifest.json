@@ -1,0 +1,536 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Champion",
+  "genomeName": "Galaessa",
+  "family": "quadruped",
+  "frameWidth": 99,
+  "frameHeight": 56,
+  "originX": 52,
+  "originY": 45,
+  "fps": 12,
+  "scale": 11,
+  "onScreenWidth": 1089,
+  "onScreenHeight": 616,
+  "pages": [
+    "Champion_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Champion_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 99,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 198,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 297,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 396,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 495,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 594,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 693,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 792,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 891,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 990,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1089,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1188,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1287,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1386,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1485,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1584,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1683,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1782,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1881,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1980,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 2079,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 2178,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 2277,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Champion_0.png",
+          "x": 0,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 99,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 198,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 297,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 396,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 495,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 594,
+          "y": 56,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Champion_0.png",
+          "x": 0,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 99,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 198,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 297,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 396,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 495,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 594,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 693,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 792,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 891,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 990,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1089,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1188,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1287,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1386,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1485,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1584,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1683,
+          "y": 112,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Champion_0.png",
+          "x": 0,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 99,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 198,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 297,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 396,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 495,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 594,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 693,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 792,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 891,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 990,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1089,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1188,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1287,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1386,
+          "y": 168,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Champion_0.png",
+          "x": 0,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 99,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 198,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 297,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 396,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 495,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 594,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 693,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 792,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 891,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 990,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1089,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1188,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Champion_0.png",
+          "x": 1287,
+          "y": 224,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

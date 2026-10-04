@@ -351,6 +351,23 @@ another. Deciding whether opponents also move to procedural creatures belongs to
 the roster, not to the wiring, and is deferred until the player's pet is actually
 in-game to judge against.
 
+### RESOLVED (same day): opponents are procedural too
+
+The user chose to bake the opponents before wiring rather than judge the clash
+in-engine, so the deferred question above is answered: the roster is now **11
+creatures** -- the player's 8 plus the three ladder opponents, baked as
+standalone genomes with their own identities rather than as branches of a
+juvenile. Colour is free for opponents because their job is to be told apart
+from the player's pet at a glance, and Nibbles is the same SPECIES as the
+default player pet, so a hue apart is the main thing separating them.
+
+Difficulty now reads from silhouette: Nibbles 44x29 (small, soft, unmarked) is
+the weakest thing in the game; Frost 89x46 (pale, lean, long-legged) sits
+mid-ladder and its speed stat is visible in its proportions; Champion 99x56
+(dark, plated, heavy-browed) carries the armor 1.0 its stats promise. The whole
+roster is 269 KB. 245/245 tests pass -- the loader contract test iterates the
+art directory, so the new creatures were picked up without touching the test.
+
 ### Scale is decided per SPECIES, not per creature
 
 The TANK branches are now noticeably larger in native frame than their juveniles
