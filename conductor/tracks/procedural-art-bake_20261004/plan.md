@@ -226,6 +226,39 @@ The two engine installs coexist; nothing in `C:\Godot` needs to change.
 *Fallback if the bootstrap is skipped:* curate headlessly through the vendored core
 harness plus a PNG viewer. No Godot needed, but slower to art-direct than the GUI.
 
+**Toolchain decision: curating headlessly.** The Workshop is a GUI, so it is a tool
+for a human, not for me, and bootstrapping a second engine to reach it buys nothing
+this phase can use. Curation runs through the vendored harness plus
+`roster_sheet.ps1`, which lays the opening frame of a set of seeds out in a labelled
+grid so silhouettes can be judged side by side. The bootstrap stays available if the
+player of the game wants to art-direct by hand later.
+
+### Curation findings so far
+
+- **`form` is a first-class species gene**, not a description: `canine`, `feline`,
+  `bovine`, `cervine`, `ursine`, `rodent`, `boar`, `beast`, `equine`. So
+  **fox = `canine`, hamster = `rodent`**, and branch variants keep their species'
+  form and differ by proportion instead.
+- **But `form` is a weak lever.** It only nudges a few multipliers
+  (`rodent`: `skullL *= 1.15`, `Width = 1.2`, `SnoutHeight = -0.2`). Overriding
+  `form=rodent` alone on a canine seed still rendered something that read as a fox.
+- **The proportion genes are the real lever, and one of them is a trap.**
+  `skullL = baseL * Lerp(0.27, 0.42, head.size) * Lerp(1.08, 0.9, head.round)`, and
+  `form == "rodent"` multiplies that by a further `1.15`. A blunt hamster face needs
+  `head.size` **low** (0.06) and `head.round` high (0.95). My first hamster profile
+  set `head.size=0.72`, which pushes the skull toward the *long* end and fought the
+  rodent multiplier — the sweep came back looking like a shrew. Genes are read
+  absolutely at build time, so the override was landing correctly; the value was
+  simply pointing the wrong way.
+- Working hamster profile: `form=rodent,size=0.28,head.size=0.06,head.round=0.95,
+  head.cheeks=0.85,head.earSize=0.05,head.eyeSize=0.55,torso.length=0.35,
+  torso.width=0.8,torso.belly=0.75,neck.length=0.25,legs.length=0.2,
+  legs.thickness=0.45,tail.length=0.03,tail.thickness=0.5,mass=0.5`.
+  Those read as stocky, blunt-faced, small mammals rather than foxes. Seeds 707,
+  1111, 1818 and 1616 are the strongest bases.
+- Seed-only curation is a weak lever on its own: 28 swept seeds gave real variety
+  but nothing species-specific. Genes beat seeds for identity.
+
 - [ ] Task: Run the Workshop and curate 8 genomes
   - [ ] Fox juvenile, then Feral / Swiftpaw / Bristlecoat
   - [ ] Hamster juvenile, then Brawler / Zoomer / Armored-Ball

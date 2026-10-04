@@ -69,6 +69,12 @@ namespace PixelCreatures.Harness
             var reg = Program.CreateRegistry();
 
             CreatureGenome genome = LoadGenome(reg, source);
+            if (opts.TryGetValue("set", out var setSpec))
+            {
+                var (overridden, applied) = ApplyGeneOverrides(genome, setSpec);
+                genome = overridden;
+                Console.WriteLine($"  applied {applied} gene override(s)");
+            }
             var factory = new CreatureFactory(reg);
             CreatureModel model = factory.Build(genome);
 
@@ -193,7 +199,43 @@ namespace PixelCreatures.Harness
             return 0;
         }
 
-        private static readonly JsonSerializerOptions JsonOpts = new()
+        /// <summary>Applies "id=value" gene overrides to a sampled or loaded genome.
+    ///
+    /// Curation is mostly a matter of pinning a handful of genes on top of a seed that
+    /// already looks roughly right, so this exists to make that reproducible from the
+    /// command line. A numeric value goes through With(), a non-numeric one through
+    /// WithChoice(), which is how the discrete genes such as form ("canine", "rodent")
+    /// are set.
+    ///
+    /// The result is written out as the genome file either way, so a committed genome
+    /// fully describes the creature and this option is only how you arrive at it.
+    /// </summary>
+    private static (CreatureGenome genome, int applied) ApplyGeneOverrides(CreatureGenome genome, string spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return (genome, 0);
+        var g = genome;
+        int applied = 0;
+        foreach (var pair in spec.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            int eq = pair.IndexOf('=');
+            if (eq <= 0) throw new ArgumentException($"gene override must be id=value, got '{pair}'");
+            string id = pair[..eq].Trim();
+            string raw = pair[(eq + 1)..].Trim();
+            if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out double d))
+                g = g.With(id, d);
+            else
+                g = g.WithChoice(id, raw);
+            applied++;
+        }
+        // "edited" rather than "sampled": these genomes are hand-curated art assets, and
+        // the lineage is what tells a future reader that the values were chosen rather
+        // than rolled.
+        g = g.WithLineage(new GenomeLineage("edited", g.Lineage.Generation, g.Lineage.ParentIds,
+            g.Lineage.Provenance, g.Lineage.MutationStrength));
+        return (g, applied);
+    }
+
+    private static readonly JsonSerializerOptions JsonOpts = new()
         {
             WriteIndented = true,
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,

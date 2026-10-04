@@ -22,6 +22,7 @@ param(
     [int]$Cols = 4,
     [int]$Upscale = 3,
     [string]$Clip = "Idle",
+    [string]$Set = "",
     [int]$CellW = 190,
     [int]$CellH = 190
 )
@@ -40,7 +41,9 @@ foreach ($seed in $Seeds) {
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     # No spaces around '=' : PowerShell would pass "name", "=", "s101" as three
     # arguments instead of the single "name=s101" the CLI expects.
-    $bakeOutput = & dotnet run --project $here -c Release --no-build -- bake $dir "$Family`:$seed" "name=s$seed" "clips=$Clip" "upscale=$Upscale" 2>&1
+    $bakeArgs = @($dir, "$Family`:$seed", "name=s$seed", "clips=$Clip", "upscale=$Upscale")
+    if ($Set) { $bakeArgs += "set=$Set" }
+    $bakeOutput = & dotnet run --project $here -c Release --no-build -- bake @bakeArgs 2>&1
     if ($LASTEXITCODE -ne 0) { throw "bake failed for seed ${seed}: $bakeOutput" }
     $page = Get-ChildItem -LiteralPath $dir -Filter "s${seed}_0.png" | Select-Object -First 1
     if (-not $page) { throw "no page written for seed $seed" }
