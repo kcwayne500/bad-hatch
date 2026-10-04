@@ -86,7 +86,11 @@ for ($i = 0; $i -lt $tiles.Count; $i++) {
     # $col: both would alias the $Row parameter holding the label list, and the loop
     # arithmetic would silently multiply against eight strings.
     $gridCol = $i % $Cols
-    $gridRow = [int]($i / $Cols)
+    # Floor, NOT an [int] cast. The cast rounds half away from zero, so with an odd
+    # element count it put two specimens in one cell and left another cell empty --
+    # it looked like a garbled label rather than a layout fault, which is what
+    # made it easy to miss.
+    $gridRow = [int][Math]::Floor($i / $Cols)
     $x = 0
     for ($k = 0; $k -lt $gridCol; $k++) { $x += $colW[$k] }
     $y = $gridRow * ($targetH + $LabelH)
