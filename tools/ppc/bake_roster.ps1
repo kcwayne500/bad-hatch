@@ -1,0 +1,135 @@
+# Bake the eight battle-pets creature atlases.
+#
+# Two species, each with a juvenile and the three diet-evolution branches that
+# EvolutionBranch can award: POWER, SPEED and TANK. See
+# godot/scripts/sim/evolution_branch.gd for the branch names and the stat
+# identity each one is supposed to read as.
+#
+# Two rules govern every genome here:
+#
+#   1. A branch genome is the JUVENILE genome with only its own genes
+#      overridden. The body the player raised survives into every branch, which
+#      is the whole point of the evolution-as-accession idea.
+#   2. A branch keeps its juvenile's colour. color.hue, color.saturation and
+#      color.value are never overridden by a branch. What changes is the
+#      markings, which render in a secondary colour steered independently via
+#      color.secondaryShift, plus additive accessories (back.feature,
+#      surface.material, head.teeth, color.accent) and proportion.
+#
+# Earlier drafts gave each branch its own hue. That worked visually but meant the
+# player's pet changed colour on evolution, which throws away the one thing that
+# makes it recognisably theirs.
+#
+# Baked with the generator's own nearest-neighbour path (upscale=1, smooth unset).
+# Magnifying smoothly was tried and is worse: the renderer does binary per-pixel
+# coverage with no anti-aliasing anywhere, so interpolation only blurs. See the
+# plan for the measured comparison. Scale is applied in-engine from the manifest.
+#
+# Usage:  ./bake_roster.ps1 [-Out <dir>] [-Clips Idle,Walk,Action,Hit,Down]
+param(
+    [string] $Out = (Join-Path $PSScriptRoot '..\..\godot\art\procedural'),
+    [string] $Clips = 'Idle,Walk,Action,Hit,Down'
+)
+
+$ErrorActionPreference = 'Stop'
+$harness = Join-Path $PSScriptRoot 'harness'
+
+# --- Genomes -----------------------------------------------------------------
+#
+# form=canine for the fox, form=rodent for the hamster: these are first-class
+# archetype genes, not descriptions. Note head.size is LOW for the hamster. The
+# skull is built as baseL * Lerp(0.27, 0.42, head.size) * Lerp(1.08, 0.9,
+# head.round) and form=rodent then multiplies it by a further 1.15, so a high
+# head.size fights the rodent multiplier and produces a long-snouted predator
+# that reads as a fox.
+
+$foxJuvenile = 'form=canine' +
+    ',size=0.42,head.size=0.42,head.round=0.35,head.earSize=0.8,head.teeth=fangs' +
+    ',torso.length=0.55,torso.width=0.4,torso.chest=0.5,neck.length=0.42' +
+    ',legs.length=0.6,legs.thickness=0.38,tail.length=0.78,tail.tip=fluffy' +
+    ',mass=0.38,surface.material=fur' +
+    ',color.hue=40,color.saturation=0.35,color.value=0.5,color.accent=dark' +
+    ',pattern.type=none'
+
+# POWER: bulk and a spine ridge, because TANK owns armour and POWER owns attack.
+$foxPower = 'mass=0.72,size=0.5,torso.chest=0.88,torso.width=0.68,legs.thickness=0.62' +
+    ',head.jaw=0.85,head.earSize=0.5,head.teeth=sabre' +
+    ',back.feature=spikes,back.size=0.5,pattern.type=dorsal,pattern.density=0.9' +
+    ',pattern.dark=0.85,pattern.size=0.5,color.secondaryShift=0.5'
+
+# SPEED: expressed by proportion only. No accessory reads as "fast".
+$foxSpeed = 'mass=0.22,size=0.36,torso.length=0.4,torso.width=0.3,torso.chest=0.38' +
+    ',legs.length=0.85,legs.thickness=0.28,tail.length=0.95,tail.tip=tuft,head.size=0.5' +
+    ',pattern.type=stripes,pattern.density=0.7,pattern.dark=0.6,pattern.size=0.35' +
+    ',color.secondaryShift=0.6'
+
+# TANK: plating and a scaled hide. Scales rather than metal because metal is not
+# a reachable surface.material; the vocabulary is fur/hide/scales/chitin/stone/
+# slime/feather/bark/leaf.
+$foxTank = 'mass=0.8,size=0.5,torso.width=0.85,torso.chest=0.7,legs.thickness=0.7' +
+    ',back.feature=plates,back.size=0.6,surface.material=scales,head.brow=0.8' +
+    ',head.earSize=0.35,pattern.type=mottled,pattern.density=0.85,pattern.dark=0.8' +
+    ',pattern.size=0.45,color.secondaryShift=-0.5'
+
+$hamsterJuvenile = 'form=rodent' +
+    ',size=0.28,head.size=0.06,head.round=0.95,head.cheeks=0.85,head.earSize=0.05' +
+    ',head.eyeSize=0.55,torso.length=0.35,torso.width=0.8,torso.belly=0.75' +
+    ',neck.length=0.25,legs.length=0.2,legs.thickness=0.45' +
+    ',tail.length=0.03,tail.thickness=0.5,mass=0.5' +
+    ',color.hue=55,color.saturation=0.17,color.value=0.5,color.accent=bone' +
+    ',pattern.type=none'
+
+$hamsterPower = 'mass=0.8,size=0.36,torso.length=0.52,torso.width=0.62,torso.chest=0.8' +
+    ',legs.thickness=0.75,head.jaw=0.85,head.size=0.34,head.teeth=sabre' +
+    ',back.feature=quills,back.size=0.8,color.accent=dark' +
+    ',pattern.type=dorsal,pattern.density=0.9,pattern.dark=0.85,pattern.size=0.5'
+
+$hamsterSpeed = 'mass=0.22,size=0.26,torso.length=0.25,torso.width=0.5' +
+    ',legs.length=0.55,legs.thickness=0.35,head.earSize=0.4,head.size=0.12' +
+    ',tail.length=0.25,pattern.type=stripes,pattern.density=0.7,pattern.dark=0.6' +
+    ',pattern.size=0.35,pattern.socks=0.8,color.secondaryShift=0.6'
+
+$hamsterTank = 'mass=0.9,size=0.32,torso.width=1.0,torso.belly=0.95,torso.length=0.3' +
+    ',legs.length=0.1,legs.thickness=0.55,head.brow=0.8,head.earSize=0.03' +
+    ',back.feature=plates,back.size=0.7,surface.material=chitin' +
+    ',pattern.type=blotches,pattern.density=0.85,pattern.dark=0.75,pattern.size=0.4' +
+    ',color.secondaryShift=-0.5'
+
+# Seeds were swept for silhouette before any gene was pinned; see the plan.
+$roster = @(
+    @{ Name = 'FoxJuvenile';     Source = 'quadruped:1414'; Set = $foxJuvenile }
+    @{ Name = 'FoxFeral';        Source = 'fox';            Set = $foxPower }
+    @{ Name = 'FoxSwiftpaw';     Source = 'fox';            Set = $foxSpeed }
+    @{ Name = 'FoxBristlecoat';  Source = 'fox';            Set = $foxTank }
+    @{ Name = 'HamsterJuvenile'; Source = 'quadruped:1818'; Set = $hamsterJuvenile }
+    @{ Name = 'HamsterBrawler';  Source = 'hamster';        Set = $hamsterPower }
+    @{ Name = 'HamsterZoomer';   Source = 'hamster';        Set = $hamsterSpeed }
+    @{ Name = 'HamsterArmoredBall'; Source = 'hamster';     Set = $hamsterTank }
+)
+
+# --- Bake --------------------------------------------------------------------
+
+$ErrorActionPreference = 'Stop'
+dotnet build $harness -c Release -v quiet | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "harness build failed; refusing to bake with a stale binary" }
+
+foreach ($r in $roster) {
+    # A branch reads its own juvenile's genome so the inheritance is literal, not
+    # a matter of keeping two gene lists in sync by hand.
+    $source = $r.Source
+    if ($source -eq 'fox') { $source = Join-Path $Out 'FoxJuvenile\FoxJuvenile.genome.json' }
+    if ($source -eq 'hamster') { $source = Join-Path $Out 'HamsterJuvenile\HamsterJuvenile.genome.json' }
+
+    $dir = Join-Path $Out $r.Name
+    Write-Host "baking $($r.Name)"
+    & dotnet run --project $harness -c Release --no-build -- bake $dir $source `
+        "name=$($r.Name)" "clips=$Clips" "set=$($r.Set)" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "bake failed for $($r.Name)" }
+}
+
+$total = 0
+Get-ChildItem -Path $Out -Recurse -Include *.png | ForEach-Object {
+    $total += $_.Length
+    "{0,-22} {1,7} KB" -f $_.Directory.Name, [int]($_.Length / 1024)
+}
+"{0,-22} {1,7} KB  (spec ceiling is 5 MB)" -f 'TOTAL', [int]($total / 1024)

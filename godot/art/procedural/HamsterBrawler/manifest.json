@@ -1,0 +1,560 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "HamsterBrawler",
+  "genomeName": "Braemall",
+  "family": "quadruped",
+  "frameWidth": 55,
+  "frameHeight": 37,
+  "originX": 24,
+  "originY": 28,
+  "fps": 12,
+  "scale": 17,
+  "onScreenWidth": 935,
+  "onScreenHeight": 629,
+  "pages": [
+    "HamsterBrawler_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 55,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 110,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 165,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 220,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 275,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 330,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 385,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 440,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 495,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 550,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 605,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 660,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 715,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 770,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 825,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 880,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 935,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 990,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1045,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1100,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1155,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1210,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1265,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 0,
+          "y": 37,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 55,
+          "y": 37,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 110,
+          "y": 37,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 165,
+          "y": 37,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 0,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 55,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 110,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 165,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 220,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 275,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 330,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 385,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 440,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 495,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 550,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 605,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 660,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 715,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 770,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 825,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 880,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 935,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 990,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1045,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1100,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1155,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1210,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1265,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1320,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1375,
+          "y": 74,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 1430,
+          "y": 74,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 0,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 55,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 110,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 165,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 220,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 275,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 330,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 385,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 440,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 495,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 550,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 605,
+          "y": 111,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 660,
+          "y": 111,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 0,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 55,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 110,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 165,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 220,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 275,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 330,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 385,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 440,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 495,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 550,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 605,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 660,
+          "y": 148,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterBrawler_0.png",
+          "x": 715,
+          "y": 148,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "format": "ppc.spritesheet",
+  "formatVersion": 1,
+  "generatorVersion": 2,
+  "framework": "Procedural Pixel Creatures 1.0.0",
+  "creature": {
+    "name": "Galaessa",
+    "family": "quadruped",
+    "contentId": "31d12bed4f5fde9b"
+  },
+  "frameWidth": 82,
+  "frameHeight": 44,
+  "originX": 44,
+  "originY": 36,
+  "originNote": "Pixel inside each frame that sits on the creature\u0027s ground point; place it at the entity position.",
+  "cameraElevationDeg": 30,
+  "pages": [
+    {
+      "file": "FoxBristlecoat.png",
+      "width": 1968,
+      "height": 220
+    }
+  ],
+  "palette": [
+    "#2d030d",
+    "#591e29",
+    "#813f3b",
+    "#a26a57",
+    "#be9072",
+    "#d1b79d",
+    "#997458",
+    "#b3977a",
+    "#c0b094",
+    "#571719",
+    "#733424",
+    "#834c32",
+    "#281c18",
+    "#3a2d28",
+    "#574640",
+    "#796c65",
+    "#a48261",
+    "#928281",
+    "#c2b4b0",
+    "#e5dcd5",
+    "#f8f2ec",
+    "#080000",
+    "#390102",
+    "#5d230e",
+    "#7b4e2e",
+    "#95724c",
+    "#0a0d13",
+    "#282e37",
+    "#48515b",
+    "#78828b",
+    "#a9b3b9",
+    "#eae8e1",
+    "#52151c",
+    "#8f2f36",
+    "#bbafa0",
+    "#ece8db",
+    "#00663f",
+    "#4a9b55",
+    "#8cba78",
+    "#f9f7ee",
+    "#008287",
+    "#00bbc3",
+    "#87e4dc"
+  ],
+  "clips": [
+    {
+      "name": "idle_E",
+      "state": "idle",
+      "direction": 0,
+      "directionName": "E",
+      "loop": true,
+      "fps": 12,
+      "frameCount": 24,
+      "rootMotion": {
+        "groundSpeed": 0,
+        "screenVelocityX": 0,
+        "screenVelocityY": -0
+      },
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 82,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 164,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 246,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 328,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 410,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 492,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 574,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 656,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 738,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 820,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 902,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 984,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1066,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1148,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1230,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1312,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1394,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1476,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1558,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1640,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1722,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1804,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1886,
+          "y": 0,
+          "page": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "name": "walk_E",
+      "state": "walk",
+      "direction": 0,
+      "directionName": "E",
+      "loop": true,
+      "fps": 12,
+      "frameCount": 6,
+      "rootMotion": {
+        "groundSpeed": 45.5015,
+        "screenVelocityX": 45.5015,
+        "screenVelocityY": -0
+      },
+      "frames": [
+        {
+          "x": 0,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 82,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 164,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 246,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 328,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 410,
+          "y": 44,
+          "page": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "name": "action_E",
+      "state": "action",
+      "direction": 0,
+      "directionName": "E",
+      "loop": false,
+      "fps": 12,
+      "frameCount": 16,
+      "rootMotion": {
+        "groundSpeed": 0,
+        "screenVelocityX": 0,
+        "screenVelocityY": -0
+      },
+      "frames": [
+        {
+          "x": 0,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 82,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 164,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 246,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 328,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 410,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 492,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 574,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 656,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 738,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 820,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 902,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 984,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1066,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1148,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1230,
+          "y": 88,
+          "page": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "name": "hit_E",
+      "state": "hit",
+      "direction": 0,
+      "directionName": "E",
+      "loop": false,
+      "fps": 12,
+      "frameCount": 13,
+      "rootMotion": {
+        "groundSpeed": 0,
+        "screenVelocityX": 0,
+        "screenVelocityY": -0
+      },
+      "frames": [
+        {
+          "x": 0,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 82,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 164,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 246,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 328,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 410,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 492,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 574,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 656,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 738,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 820,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 902,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 984,
+          "y": 132,
+          "page": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "name": "down_E",
+      "state": "down",
+      "direction": 0,
+      "directionName": "E",
+      "loop": false,
+      "fps": 12,
+      "frameCount": 14,
+      "rootMotion": {
+        "groundSpeed": 0,
+        "screenVelocityX": 0,
+        "screenVelocityY": -0
+      },
+      "frames": [
+        {
+          "x": 0,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 82,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 164,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 246,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 328,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 410,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 492,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 574,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 656,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 738,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 820,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 902,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 984,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1066,
+          "y": 176,
+          "page": 0,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

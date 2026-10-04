@@ -1,0 +1,548 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "HamsterArmoredBall",
+  "genomeName": "Braemall",
+  "family": "quadruped",
+  "frameWidth": 49,
+  "frameHeight": 34,
+  "originX": 22,
+  "originY": 25,
+  "fps": 12,
+  "scale": 19,
+  "onScreenWidth": 931,
+  "onScreenHeight": 646,
+  "pages": [
+    "HamsterArmoredBall_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 49,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 98,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 147,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 196,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 245,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 294,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 343,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 392,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 441,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 490,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 539,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 588,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 637,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 686,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 735,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 784,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 833,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 882,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 931,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 980,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1029,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1078,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1127,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 0,
+          "y": 34,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 49,
+          "y": 34,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 98,
+          "y": 34,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 147,
+          "y": 34,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 0,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 49,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 98,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 147,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 196,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 245,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 294,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 343,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 392,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 441,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 490,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 539,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 588,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 637,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 686,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 735,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 784,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 833,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 882,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 931,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 980,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1029,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1078,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1127,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1176,
+          "y": 68,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 1225,
+          "y": 68,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 0,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 49,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 98,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 147,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 196,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 245,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 294,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 343,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 392,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 441,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 490,
+          "y": 102,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 539,
+          "y": 102,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 0,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 49,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 98,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 147,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 196,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 245,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 294,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 343,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 392,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 441,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 490,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 539,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 588,
+          "y": 136,
+          "durationMs": 83
+        },
+        {
+          "page": "HamsterArmoredBall_0.png",
+          "x": 637,
+          "y": 136,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

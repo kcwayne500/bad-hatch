@@ -1,0 +1,506 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "FoxFeral",
+  "genomeName": "Galaessa",
+  "family": "quadruped",
+  "frameWidth": 81,
+  "frameHeight": 45,
+  "originX": 43,
+  "originY": 37,
+  "fps": 12,
+  "scale": 14,
+  "onScreenWidth": 1134,
+  "onScreenHeight": 630,
+  "pages": [
+    "FoxFeral_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxFeral_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 81,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 162,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 243,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 324,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 405,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 486,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 567,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 648,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 729,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 810,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 891,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 972,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1053,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1134,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1215,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1296,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1377,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1458,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1539,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1620,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1701,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1782,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1863,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxFeral_0.png",
+          "x": 0,
+          "y": 45,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 81,
+          "y": 45,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 162,
+          "y": 45,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 243,
+          "y": 45,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 324,
+          "y": 45,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 405,
+          "y": 45,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxFeral_0.png",
+          "x": 0,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 81,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 162,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 243,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 324,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 405,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 486,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 567,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 648,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 729,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 810,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 891,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 972,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1053,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1134,
+          "y": 90,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1215,
+          "y": 90,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxFeral_0.png",
+          "x": 0,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 81,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 162,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 243,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 324,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 405,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 486,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 567,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 648,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 729,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 810,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 891,
+          "y": 135,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 972,
+          "y": 135,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxFeral_0.png",
+          "x": 0,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 81,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 162,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 243,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 324,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 405,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 486,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 567,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 648,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 729,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 810,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 891,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 972,
+          "y": 180,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxFeral_0.png",
+          "x": 1053,
+          "y": 180,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

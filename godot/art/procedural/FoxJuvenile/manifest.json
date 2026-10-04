@@ -1,0 +1,494 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "FoxJuvenile",
+  "genomeName": "Galaessa",
+  "family": "quadruped",
+  "frameWidth": 73,
+  "frameHeight": 41,
+  "originX": 38,
+  "originY": 34,
+  "fps": 12,
+  "scale": 16,
+  "onScreenWidth": 1168,
+  "onScreenHeight": 656,
+  "pages": [
+    "FoxJuvenile_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 73,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 146,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 219,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 292,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 365,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 438,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 511,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 584,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 657,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 730,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 803,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 876,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 949,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1022,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1095,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1168,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1241,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1314,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1387,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1460,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1533,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1606,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1679,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 0,
+          "y": 41,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 73,
+          "y": 41,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 146,
+          "y": 41,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 219,
+          "y": 41,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 292,
+          "y": 41,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 365,
+          "y": 41,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 0,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 73,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 146,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 219,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 292,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 365,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 438,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 511,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 584,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 657,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 730,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 803,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 876,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 949,
+          "y": 82,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 1022,
+          "y": 82,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 0,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 73,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 146,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 219,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 292,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 365,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 438,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 511,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 584,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 657,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 730,
+          "y": 123,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 803,
+          "y": 123,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 0,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 73,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 146,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 219,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 292,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 365,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 438,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 511,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 584,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 657,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 730,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 803,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 876,
+          "y": 164,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxJuvenile_0.png",
+          "x": 949,
+          "y": 164,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

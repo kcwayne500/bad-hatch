@@ -1,0 +1,494 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "FoxSwiftpaw",
+  "genomeName": "Galaessa",
+  "family": "quadruped",
+  "frameWidth": 69,
+  "frameHeight": 40,
+  "originX": 38,
+  "originY": 34,
+  "fps": 12,
+  "scale": 16,
+  "onScreenWidth": 1104,
+  "onScreenHeight": 640,
+  "pages": [
+    "FoxSwiftpaw_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 69,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 138,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 207,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 276,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 345,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 414,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 483,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 552,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 621,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 690,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 759,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 828,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 897,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 966,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1035,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1104,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1173,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1242,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1311,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1380,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1449,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1518,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 1587,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 0,
+          "y": 40,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 69,
+          "y": 40,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 138,
+          "y": 40,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 207,
+          "y": 40,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 276,
+          "y": 40,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 345,
+          "y": 40,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 0,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 69,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 138,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 207,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 276,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 345,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 414,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 483,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 552,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 621,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 690,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 759,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 828,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 897,
+          "y": 80,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 966,
+          "y": 80,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 0,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 69,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 138,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 207,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 276,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 345,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 414,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 483,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 552,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 621,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 690,
+          "y": 120,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 759,
+          "y": 120,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "ko",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 0,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 69,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 138,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 207,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 276,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 345,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 414,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 483,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 552,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 621,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 690,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 759,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 828,
+          "y": 160,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxSwiftpaw_0.png",
+          "x": 897,
+          "y": 160,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

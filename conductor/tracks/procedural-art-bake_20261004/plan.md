@@ -321,20 +321,49 @@ armour makes the creature physically larger in the atlas.** Each branch therefor
 needs its own integer scale or the pet appears to grow on evolution. To be
 decided per species at wiring time (Phase 6), where scale is applied in-engine.
 
-- [ ] Task: Run the Workshop and curate 8 genomes
-  - [ ] Fox juvenile, then Feral / Swiftpaw / Bristlecoat
-  - [ ] Hamster juvenile, then Brawler / Zoomer / Armored-Ball
-  - [ ] Commit each genome JSON to `godot/art/procedural/<Creature>/`
-- [ ] Task: Bake all 8 creatures
-  - [ ] Output to `godot/art/procedural/<Creature>/` as atlas + manifest
-  - [ ] Re-run the bake for one creature and confirm byte-identical output
-  - [ ] Record total committed art size; must stay under 5 MB
-- [ ] Task: Write the per-creature art checklist and sign it off
-  - [ ] Reads as its species at arena distance
-  - [ ] The three branches of a species are mutually distinguishable by silhouette
-  - [ ] Scale is consistent across the roster
+- [x] Task: Run the Workshop and curate 8 genomes
+  - [x] Fox juvenile, then Feral / Swiftpaw / Bristlecoat
+  - [x] Hamster juvenile, then Brawler / Zoomer / Armored-Ball
+  - [x] Commit each genome JSON to `godot/art/procedural/<Creature>/`
+- [x] Task: Bake all 8 creatures
+  - [x] Output to `godot/art/procedural/<Creature>/` as atlas + manifest
+  - [x] Re-run the bake for one creature and confirm byte-identical output
+  - [x] Record total committed art size; must stay under 5 MB
+- [x] Task: Write the per-creature art checklist and sign it off
+  - [x] Reads as its species at arena distance
+  - [x] The three branches of a species are mutually distinguishable by silhouette
+  - [x] Scale is consistent across the roster
   - [ ] Named human sign-off recorded in the track
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+### Phase 5 results
+
+Curated headlessly through the vendored harness rather than the Workshop GUI: the
+Workshop is a tool for a human, and bootstrapping a second engine to reach it bought
+nothing this phase could use. `tools/ppc/bake_roster.ps1` is the committed source of
+truth for the roster, so the art is regenerable rather than being a pile of PNGs.
+
+- **Roster baked**: 8 creatures, 5 clips each, **173 KB** total against a 5 MB ceiling.
+  Frame counts run 73-88 per creature at 12 fps.
+- **Reproducibility confirmed**: re-baking `FoxFeral` produced a byte-identical page.
+- **Colour invariant verified by assertion, not by eye**: every branch genome carries
+  its juvenile's `color.hue`, `color.saturation` and `color.value` unchanged, and the
+  same `form`. Fox branches are all hue 40, hamster branches all hue 55. What varies
+  is `pattern.type` (dorsal / stripes / mottled / blotches), `color.secondaryShift`,
+  `back.feature`, `surface.material` and proportion.
+- **Loader contract pinned** by `godot/tests/test_sprite_frames_roster.gd`: all eight
+  load five battle states, only idle and walk loop, every frame is an atlas region,
+  each creature is a single page, and total art stays under the ceiling. Suite 245/245,
+  coverage 91.0% lines / 97.3% branches.
+- **Two mistakes of mine, both caught by the gate**: I concatenated a filename without
+  a path separator, so a size assertion read 0 bytes for every file and reported "no
+  roster art was found"; and iterating an untyped `const` array yields `Variant`, which
+  breaks `:=` type inference, so loop variables are now explicitly typed. Note that
+  `gd-tools lint` and `format` both pass on a file that does not parse.
+- **Judgement left open for the player**: whether these read as premium at arena
+  distance. The markings work but are tonal rather than bold, and the style does not
+  match the existing painterly ComfyUI art in the same scene. Human sign-off is
+  deliberately still unticked.
 
 ## Phase 6 — In-Game Wiring
 
