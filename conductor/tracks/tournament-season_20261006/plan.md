@@ -26,7 +26,7 @@
   - RED: create `godot/tests/test_opponent_generator.gd` — deterministic output for same (seed, round, player stats, config); budget scaled by per-round growth factor (×1.0 → ×1.6); stat distribution respects archetype bounds and non-negative/positive constraints; round-1 opponent beatable by a fresh pet in a sim smoke batch; invalid inputs fail cleanly.
   - GREEN: implement `godot/scripts/sim/opponent_generator.gd` using seeded RNG conventions (`seeded_rng.gd`); wire into `SeasonFlow` matchup construction.
   - Verify: suite green + coverage; commit `feat(sim): stat-budget opponent generator`.
-- [ ] Task: Stablemate generation for 2v2 (FR3, AC4)
+- [x] Task: Stablemate generation for 2v2 (FR3, AC4) `2d4117b`
   - RED: extend `godot/tests/test_opponent_generator.gd` (or new `test_stablemate.gd`) — same species as player pet, stats slightly below player tier per config offset, complementary temperament selection rule, determinism, correct team assignment in BattleConfig for rounds 5–7.
   - GREEN: extend generator + `SeasonFlow` to build 2v2 teams (player + stablemate vs 2 opponents).
   - Verify: sim-level integration test of a 2v2 battle via `simulator.gd` with 4 combatants; commit `feat(sim): seeded stablemate for 2v2 team fights`.
