@@ -22,7 +22,7 @@
 
 ## Phase 2: Seeded Opponent Generation
 
-- [ ] Task: Stat-budget opponent generator (FR2, AC3)
+- [x] Task: Stat-budget opponent generator (FR2, AC3) `eb103a9`
   - RED: create `godot/tests/test_opponent_generator.gd` — deterministic output for same (seed, round, player stats, config); budget scaled by per-round growth factor (×1.0 → ×1.6); stat distribution respects archetype bounds and non-negative/positive constraints; round-1 opponent beatable by a fresh pet in a sim smoke batch; invalid inputs fail cleanly.
   - GREEN: implement `godot/scripts/sim/opponent_generator.gd` using seeded RNG conventions (`seeded_rng.gd`); wire into `SeasonFlow` matchup construction.
   - Verify: suite green + coverage; commit `feat(sim): stat-budget opponent generator`.
