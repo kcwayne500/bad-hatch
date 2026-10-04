@@ -30,3 +30,5 @@ godot/android/
 tools/ppc/harness/bin/
 tools/ppc/harness/obj/
 tools/ppc/harness/reports/
+
+# Scratch output from make_sheet.ps1 / bake inspection. Baked art for the game goes in godot/art/.
