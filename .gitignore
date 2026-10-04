@@ -42,3 +42,6 @@ tools/ppc/harness/.roster/
 # Inspection sheets from roster_sheet.ps1 / compare_sheet.ps1 / make_sheet.ps1
 tools/ppc/harness/*.png
 tools/ppc/.inspect/
+
+# Test report from the PPC core harness run at the repo root
+/reports/
