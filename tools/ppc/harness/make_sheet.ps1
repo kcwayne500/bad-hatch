@@ -27,12 +27,13 @@ if ($Families) {
         $tiles += , @($im, [int]$last.x, [int]$last.y, [int]$m.frameWidth, [int]$m.frameHeight)
     }
 } else {
+    # One manifest filename for both art layouts: the bake writes manifest.json.
     if (-not $Indices) {
-        $m = Get-Content "$Dir/$Name.json" -Raw | ConvertFrom-Json
+        $m = Get-Content "$Dir/manifest.json" -Raw | ConvertFrom-Json
         $n = $m.clips[0].frames.Count
         $Indices = @(0, 2, 4, 6, 7, 9, 11, 13) | Where-Object { $_ -lt $n }
     }
-    $m = Get-Content "$Dir/$Name.json" -Raw | ConvertFrom-Json
+    $m = Get-Content "$Dir/manifest.json" -Raw | ConvertFrom-Json
     $im = [System.Drawing.Image]::FromFile("$Dir/${Name}_0.png")
     foreach ($i in $Indices) {
         $f = $m.clips[0].frames[$i]
@@ -58,7 +59,9 @@ for ($k = 0; $k -lt $tiles.Count; $k++) {
 }
 
 $g.Dispose()
-$sheet.Save("$Dir/$Out", [System.Drawing.Imaging.ImageFormat]::Png)
+# An absolute -Out wins; otherwise the sheet lands beside the bake it came from.
+$outPath = if ([System.IO.Path]::IsPathRooted($Out)) { $Out } else { "$Dir/$Out" }
+$sheet.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
 $sheet.Dispose()
 # Only dispose images we opened ourselves; the single-clip case shares one across tiles.
 if (-not $Families) { $im.Dispose() } else { $tiles | ForEach-Object { $_[0].Dispose() } }

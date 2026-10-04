@@ -259,6 +259,27 @@ player of the game wants to art-direct by hand later.
 - Seed-only curation is a weak lever on its own: 28 swept seeds gave real variety
   but nothing species-specific. Genes beat seeds for identity.
 
+**Decision: evolution renders as an ADDITION to the juvenile, not a redesign.**
+Each branch genome is the juvenile genome with only its own genes overridden, so
+the body the player raised survives into every branch.
+
+- POWER and TANK are additive: armour and plating are things a creature *gains*.
+  This also matches the stat identity already in `evolution_branch.gd`, where TANK
+  grants +30% armor and POWER grants +30% attack, so the visual argues the number.
+- **SPEED is expressed by proportion, not by accessory**, because no accessory reads
+  as "fast". Its stat identity is already subtractive (-10% max_hp, +30% speed), so
+  the visual is the juvenile made leaner and longer-legged. Accepted cost: the
+  unified idea holds as "evolution adds something visible", and speed adds a shape
+  change rather than a thing. Alternative considered and rejected: giving speed a
+  crest or streamers, which costs the honesty of the metaphor to unify the three.
+- Two juveniles curated, then six branch variants derived from them. Only `form`,
+  proportion and surface genes differ between a juvenile and its branches.
+
+**Caveat: the exporter auto-crops to the union of all frame content, so added
+armour makes the creature physically larger in the atlas.** Each branch therefore
+needs its own integer scale or the pet appears to grow on evolution. To be
+decided per species at wiring time (Phase 6), where scale is applied in-engine.
+
 - [ ] Task: Run the Workshop and curate 8 genomes
   - [ ] Fox juvenile, then Feral / Swiftpaw / Bristlecoat
   - [ ] Hamster juvenile, then Brawler / Zoomer / Armored-Ball
