@@ -13,7 +13,7 @@
   - RED: create `godot/tests/test_season_config.gd` — parsing `season_config.json` (bracket rounds, budget base/growth, stablemate offsets, rewards, stocks count), missing-field defaults, invalid-value failure cases.
   - GREEN: implement `godot/scripts/sim/season_config.gd` (engine-independent loader + typed accessors + defaults).
   - Verify: `gd-tools test --suite test_season_config`; lint/format; commit `feat(sim): season config loader`.
-- [ ] Task: SeasonFlow bracket, stocks & run-end rules (FR1)
+- [x] Task: SeasonFlow bracket, stocks & run-end rules (FR1) `c884f8a`
   - RED: create `godot/tests/test_season_flow.gd` — 7-round progression (1–4 solo, 5–7 team), loss → same-round retry + stock spend, run end on 3rd loss, championship-loss run end, victory on round-7 win, determinism of state transitions for identical seeds/inputs, no double-advance.
   - GREEN: implement `godot/scripts/sim/season_flow.gd` (RefCounted, pure logic; owns bracket index, stocks, matchup construction from config, run-end state; BattleConfig assembly per round reusing seeded opponents once FR2 lands — stub pure function in this task).
   - Verify: suite green; commit `feat(sim): SeasonFlow bracket, stocks and run-end rules`.
