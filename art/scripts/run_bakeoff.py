@@ -20,9 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "art" / "workflows" / "bakeoff" / "bakeoff_config.json"
-COMFY = os.environ.get("COMFY_EXE") or shutil.which("comfy") or str(
-    Path(r"C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts\comfy.exe")
-)
+COMFY = os.environ.get("COMFY_EXE") or shutil.which("comfy") or "comfy"
 
 
 def comfy_json(args: list[str], timeout: int = 600) -> dict:

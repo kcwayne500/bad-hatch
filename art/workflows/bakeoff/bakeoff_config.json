@@ -9,7 +9,7 @@
     "krea2": { "workflow": "krea2_t2i.json", "prompt_addr": "30.value", "seed_addr": "30.seed_1", "notes": "krea2_turbo_int8; prompt-expander LLM disabled (sampling_mode=off); darkbrush LoRA strength 0; 8 steps cfg 1" },
     "sdxl": { "workflow": "sdxl_t2i.json", "prompt_addr": "6.text", "seed_addr": "13.noise_seed", "negative_addr": "7.text", "notes": "sd_xl_turbo_1.0_fp16; 4 steps (bumped from template 1-step for 1024px) cfg 1" }
   },
-  "comfy_output_dir": "C:\\Users\\Ansyar\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output",
+  "comfy_output_dir": "art/_comfy/output",
   "output_dir": "art/bakeoff",
   "output_name_template": "{model}_seed{seed}.png"
 }

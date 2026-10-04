@@ -279,7 +279,7 @@ godot --headless --script res://scripts/cli/battle_cli_main.gd -- run --config r
 godot --headless --script res://scripts/cli/battle_cli_main.gd -- batch --config res://samples/melee-vs-ranged.json --count 100
 
 # Art pipeline: run the comfy CLI (needs Python Scripts dir on PATH; server on 127.0.0.1:8188)
-$env:Path = "$env:PATH;C:\Users\Ansyar\AppData\Local\Programs\Python\Python313\Scripts"
+$env:Path = "$env:PATH;<your ComfyUI/Python Scripts directory>"
 comfy --json workflow validate --workflow <wf.json>     # preflight
 comfy --json run --workflow <wf.json>                   # submit (watch: jobs watch <prompt_id>)
 

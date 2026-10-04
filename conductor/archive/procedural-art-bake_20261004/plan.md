@@ -212,7 +212,7 @@ mandatory: the existing ComfyUI art and its tests must keep working untouched.
 Manual art direction. There is no test cycle here and pretending otherwise would
 be dishonest; the gate is the checklist plus human sign-off.
 
-Curation happens in the **external PPC checkout** (`D:\Projects\procedural-pixel-creatures`),
+Curation happens in the **external PPC checkout** (a local clone of procedural-pixel-creatures, kept outside this repo),
 never in battle-pets. Only `Core/` and the harness are vendored; the Workshop is a
 curation tool, not a build dependency, and does not enter this repo.
 
