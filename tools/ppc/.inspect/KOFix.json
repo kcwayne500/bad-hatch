@@ -7,14 +7,14 @@
   "name": "KOFix",
   "genomeName": "Wynora",
   "family": "quadruped",
-  "frameWidth": 344,
-  "frameHeight": 180,
-  "originX": 184,
-  "originY": 144,
+  "frameWidth": 516,
+  "frameHeight": 258,
+  "originX": 276,
+  "originY": 216,
   "fps": 12,
-  "scale": 4,
-  "onScreenWidth": 1376,
-  "onScreenHeight": 720,
+  "scale": 2,
+  "onScreenWidth": 1032,
+  "onScreenHeight": 516,
   "pages": [
     "KOFix_0.png"
   ],
@@ -34,13 +34,7 @@
         },
         {
           "page": "KOFix_0.png",
-          "x": 344,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOFix_0.png",
-          "x": 688,
+          "x": 516,
           "y": 0,
           "durationMs": 83
         },
@@ -52,13 +46,7 @@
         },
         {
           "page": "KOFix_0.png",
-          "x": 1376,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOFix_0.png",
-          "x": 1720,
+          "x": 1548,
           "y": 0,
           "durationMs": 83
         },
@@ -70,13 +58,7 @@
         },
         {
           "page": "KOFix_0.png",
-          "x": 2408,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOFix_0.png",
-          "x": 2752,
+          "x": 2580,
           "y": 0,
           "durationMs": 83
         },
@@ -88,13 +70,7 @@
         },
         {
           "page": "KOFix_0.png",
-          "x": 3440,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOFix_0.png",
-          "x": 3784,
+          "x": 3612,
           "y": 0,
           "durationMs": 83
         },
@@ -106,7 +82,31 @@
         },
         {
           "page": "KOFix_0.png",
-          "x": 4472,
+          "x": 4644,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOFix_0.png",
+          "x": 5160,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOFix_0.png",
+          "x": 5676,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOFix_0.png",
+          "x": 6192,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOFix_0.png",
+          "x": 6708,
           "y": 0,
           "durationMs": 83
         }

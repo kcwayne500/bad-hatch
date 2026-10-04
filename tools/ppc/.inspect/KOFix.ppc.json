@@ -9,7 +9,7 @@
     "contentId": "825c2af420ab838b"
   },
   "frameWidth": 86,
-  "frameHeight": 45,
+  "frameHeight": 43,
   "originX": 46,
   "originY": 36,
   "originNote": "Pixel inside each frame that sits on the creature\u0027s ground point; place it at the entity position.",
@@ -18,7 +18,7 @@
     {
       "file": "KOFix.png",
       "width": 1204,
-      "height": 45
+      "height": 43
     }
   ],
   "palette": [

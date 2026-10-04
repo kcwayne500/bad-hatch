@@ -9,7 +9,7 @@
     "contentId": "19d29764aececf51"
   },
   "frameWidth": 101,
-  "frameHeight": 70,
+  "frameHeight": 69,
   "originX": 46,
   "originY": 58,
   "originNote": "Pixel inside each frame that sits on the creature\u0027s ground point; place it at the entity position.",
@@ -18,7 +18,7 @@
     {
       "file": "KOAlt.png",
       "width": 1414,
-      "height": 70
+      "height": 69
     }
   ],
   "palette": [

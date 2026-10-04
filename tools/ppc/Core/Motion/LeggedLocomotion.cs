@@ -360,23 +360,30 @@ namespace PixelCreatures.Core.Motion
                 // folds up toward the body instead.
                 if (ctx.CollapseWeight > 0)
                 {
-                    // Creature-local, NOT world: the body is rolled onto its flank by the time
-                    // this lands, so aiming the legs along a world axis points them sideways --
-                    // or, as it did, straight up, because BodyRoll rotates local down to
-                    // sideways and local -Z to world up. Folding toward the body's own underside
-                    // in local space is what makes the roll carry the legs down with it.
-                    //
-                    // Straight down the hip's own axis, with no leg.Side term: every limb has to
-                    // go to the same flank, and splaying them left and right is what leaves a
-                    // sprawled silhouette instead of one lying flat.
-                    Vec3 limp = hip + new Vec3(-leg.TotalLength * 0.1, -leg.TotalLength * 0.42, 0);
+                    // Authored along the body's own down axis and then rotated by whatever roll
+                    // the body actually has, so the legs follow the body onto its flank. A fixed
+                    // world-down offset does not: the hip is already rolled by the time this runs
+                    // (ApplyBody runs before ApplyLimbs), so a world-down target leaves one limb
+                    // solving toward the floor while the body has gone over -- which reads as a
+                    // leg still standing. No leg.Side term either, so every limb goes to the same
+                    // flank instead of splaying left and right.
+                    Vec3 down = Quat.RotX(p.BodyRoll).Rotate(new Vec3(0, -1, 0));
+                    Vec3 limp = hip + down * (leg.TotalLength * 0.42) + new Vec3(-leg.TotalLength * 0.1, 0, 0);
                     target = Vec3.Lerp(target, limp, ctx.CollapseWeight);
                 }
-                if (p.FrontReach != 0 && leg.Pair == 0)
-                    target = target + new Vec3(p.FrontReach * _legLen, Math.Max(0, p.FrontReach) * _legLen * 0.35, 0);
-                double lift = leg.Pair == 0 ? DMath.Clamp(p.FrontLift, 0, 1.2) : 0;
-                if (lift > 0)
-                    target = target + new Vec3(lift * _legLen * 0.3, lift * _legLen * 0.8, 0);
+                // Locomotion intent, and it is meaningless once the creature is down: FrontReach and
+                // FrontLift push the FRONT legs out and up, and they run after the collapse
+                // blend above, so they re-extended the one pair that had just been folded --
+                // leaving a front leg planted while the hind legs read correctly.
+                double lift = 0;
+                if (ctx.CollapseWeight <= 0)
+                {
+                    if (p.FrontReach != 0 && leg.Pair == 0)
+                        target = target + new Vec3(p.FrontReach * _legLen, Math.Max(0, p.FrontReach) * _legLen * 0.35, 0);
+                    lift = leg.Pair == 0 ? DMath.Clamp(p.FrontLift, 0, 1.2) : 0;
+                    if (lift > 0)
+                        target = target + new Vec3(lift * _legLen * 0.3, lift * _legLen * 0.8, 0);
+                }
                 // grounded creatures in the air (jumps) let their legs hang
                 if (ctx.Altitude > 0.5 && tuck < 0.5)
                     target = Vec3.Lerp(target, hip + new Vec3(0, -leg.TotalLength * 0.8, leg.Side * 0.5), DMath.Saturate(ctx.Altitude / (_legLen * 0.4)));

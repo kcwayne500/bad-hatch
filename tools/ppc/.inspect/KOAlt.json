@@ -7,14 +7,14 @@
   "name": "KOAlt",
   "genomeName": "Nyall",
   "family": "quadruped",
-  "frameWidth": 404,
-  "frameHeight": 280,
-  "originX": 184,
-  "originY": 232,
+  "frameWidth": 606,
+  "frameHeight": 414,
+  "originX": 276,
+  "originY": 348,
   "fps": 12,
   "scale": 2,
-  "onScreenWidth": 808,
-  "onScreenHeight": 560,
+  "onScreenWidth": 1212,
+  "onScreenHeight": 828,
   "pages": [
     "KOAlt_0.png"
   ],
@@ -34,13 +34,7 @@
         },
         {
           "page": "KOAlt_0.png",
-          "x": 404,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOAlt_0.png",
-          "x": 808,
+          "x": 606,
           "y": 0,
           "durationMs": 83
         },
@@ -52,13 +46,7 @@
         },
         {
           "page": "KOAlt_0.png",
-          "x": 1616,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOAlt_0.png",
-          "x": 2020,
+          "x": 1818,
           "y": 0,
           "durationMs": 83
         },
@@ -70,13 +58,7 @@
         },
         {
           "page": "KOAlt_0.png",
-          "x": 2828,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOAlt_0.png",
-          "x": 3232,
+          "x": 3030,
           "y": 0,
           "durationMs": 83
         },
@@ -88,13 +70,7 @@
         },
         {
           "page": "KOAlt_0.png",
-          "x": 4040,
-          "y": 0,
-          "durationMs": 83
-        },
-        {
-          "page": "KOAlt_0.png",
-          "x": 4444,
+          "x": 4242,
           "y": 0,
           "durationMs": 83
         },
@@ -106,7 +82,31 @@
         },
         {
           "page": "KOAlt_0.png",
-          "x": 5252,
+          "x": 5454,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOAlt_0.png",
+          "x": 6060,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOAlt_0.png",
+          "x": 6666,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOAlt_0.png",
+          "x": 7272,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "KOAlt_0.png",
+          "x": 7878,
           "y": 0,
           "durationMs": 83
         }
