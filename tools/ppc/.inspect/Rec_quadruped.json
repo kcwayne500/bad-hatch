@@ -1,0 +1,596 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Rec_quadruped",
+  "genomeName": "Grydougar",
+  "family": "quadruped",
+  "frameWidth": 74,
+  "frameHeight": 56,
+  "originX": 31,
+  "originY": 44,
+  "fps": 12,
+  "scale": 11,
+  "onScreenWidth": 814,
+  "onScreenHeight": 616,
+  "pages": [
+    "Rec_quadruped_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 74,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 148,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 222,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 296,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 370,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 444,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 518,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 592,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 666,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 740,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 814,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 888,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 962,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1036,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1110,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1184,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1258,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1332,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1406,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1480,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1554,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1628,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1702,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 0,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 74,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 148,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 222,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 296,
+          "y": 56,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 370,
+          "y": 56,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 0,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 74,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 148,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 222,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 296,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 370,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 444,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 518,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 592,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 666,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 740,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 814,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 888,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 962,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1036,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1110,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1184,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1258,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1332,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1406,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1480,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1554,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1628,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1702,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1776,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1850,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1924,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 1998,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 2072,
+          "y": 112,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 2146,
+          "y": 112,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 0,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 74,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 148,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 222,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 296,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 370,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 444,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 518,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 592,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 666,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 740,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 814,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 888,
+          "y": 168,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 962,
+          "y": 168,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "down",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 0,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 74,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 148,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 222,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 296,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 370,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 444,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 518,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 592,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 666,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 740,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 814,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 888,
+          "y": 224,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_quadruped_0.png",
+          "x": 962,
+          "y": 224,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

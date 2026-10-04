@@ -1,0 +1,542 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Rec_biped",
+  "genomeName": "Grydougar",
+  "family": "biped",
+  "frameWidth": 62,
+  "frameHeight": 110,
+  "originX": 16,
+  "originY": 68,
+  "fps": 12,
+  "scale": 6,
+  "onScreenWidth": 372,
+  "onScreenHeight": 660,
+  "pages": [
+    "Rec_biped_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_biped_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 62,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 124,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 186,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 248,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 310,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 372,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 434,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 496,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 558,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 620,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 682,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 744,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 806,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 868,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 930,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 992,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1054,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1116,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1178,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1240,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1302,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1364,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1426,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_biped_0.png",
+          "x": 0,
+          "y": 110,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 62,
+          "y": 110,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 124,
+          "y": 110,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 186,
+          "y": 110,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 248,
+          "y": 110,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 310,
+          "y": 110,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_biped_0.png",
+          "x": 0,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 62,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 124,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 186,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 248,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 310,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 372,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 434,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 496,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 558,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 620,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 682,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 744,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 806,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 868,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 930,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 992,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1054,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1116,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1178,
+          "y": 220,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 1240,
+          "y": 220,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_biped_0.png",
+          "x": 0,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 62,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 124,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 186,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 248,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 310,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 372,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 434,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 496,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 558,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 620,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 682,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 744,
+          "y": 330,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 806,
+          "y": 330,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "down",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_biped_0.png",
+          "x": 0,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 62,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 124,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 186,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 248,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 310,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 372,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 434,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 496,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 558,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 620,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 682,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 744,
+          "y": 440,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_biped_0.png",
+          "x": 806,
+          "y": 440,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

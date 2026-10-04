@@ -1,0 +1,518 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "Rec_reptile",
+  "genomeName": "Grydougar",
+  "family": "reptile",
+  "frameWidth": 71,
+  "frameHeight": 49,
+  "originX": 34,
+  "originY": 32,
+  "fps": 12,
+  "scale": 13,
+  "onScreenWidth": 923,
+  "onScreenHeight": 637,
+  "pages": [
+    "Rec_reptile_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 71,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 142,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 213,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 284,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 355,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 426,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 497,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 568,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 639,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 710,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 781,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 852,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 923,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 994,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1065,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1136,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1207,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1278,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1349,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1420,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1491,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1562,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1633,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "Walk",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 0,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 71,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 142,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 213,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 284,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 355,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 426,
+          "y": 49,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 497,
+          "y": 49,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "attack",
+      "clip": "Action",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 0,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 71,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 142,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 213,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 284,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 355,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 426,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 497,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 568,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 639,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 710,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 781,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 852,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 923,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 994,
+          "y": 98,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 1065,
+          "y": 98,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "hurt",
+      "clip": "Hit",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 0,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 71,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 142,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 213,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 284,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 355,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 426,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 497,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 568,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 639,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 710,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 781,
+          "y": 147,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 852,
+          "y": 147,
+          "durationMs": 83
+        }
+      ]
+    },
+    {
+      "state": "down",
+      "clip": "Down",
+      "direction": 0,
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 0,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 71,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 142,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 213,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 284,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 355,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 426,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 497,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 568,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 639,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 710,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 781,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 852,
+          "y": 196,
+          "durationMs": 83
+        },
+        {
+          "page": "Rec_reptile_0.png",
+          "x": 923,
+          "y": 196,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

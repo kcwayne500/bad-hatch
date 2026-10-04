@@ -9,6 +9,7 @@ using System.Text.Json.Nodes;
 using PixelCreatures.Core;
 using PixelCreatures.Core.Anatomy;
 using PixelCreatures.Core.Export;
+using System.Threading;
 using PixelCreatures.Core.Genetics;
 using PixelCreatures.Core.Motion;
 using PixelCreatures.Core.Rendering;
@@ -40,6 +41,7 @@ namespace PixelCreatures.Tests
             r.Run("anatomy.extreme_genes_build_move_and_render", ctx => ExtremeGenes(ctx, registry, factory));
             r.Run("export.knockout_clip_is_distinct_from_rest", ctx => KnockoutClip(ctx, registry, factory));
             r.Run("export.knockout_clip_generalises_to_every_family", ctx => KnockoutAllFamilies(ctx, registry, factory));
+            r.Run("export.bake_is_byte_reproducible", ctx => BakeReproducible(ctx, registry, factory));
         }
 
         /// <summary>
@@ -52,6 +54,52 @@ namespace PixelCreatures.Tests
         /// Asserts, for each family: the clip exports, the knockout is terminal, and the creature
         /// does not end up in the same pose as one that fell asleep.
         /// </summary>
+        /// <summary>
+        /// The whole "free art" arrangement rests on this one property: the same genome must bake
+        /// to the same bytes, on any machine, now and in a year. Every other determinism test in
+        /// this file compares hashes of intermediate state; this one compares the artefacts that
+        /// actually get committed -- the encoded PNG and the manifest -- because that is what
+        /// would silently change if something reached the render path from outside the genome.
+        ///
+        /// Encodes the pages rather than comparing raw RGBA, so a PNG encoder that stamps a
+        /// timestamp or walks a dictionary into a chunk order would fail here even though the
+        /// pixels are identical.
+        /// </summary>
+        private static void BakeReproducible(TestContext ctx, CreatureRegistry registry, CreatureFactory factory)
+        {
+            var genome = GenomeFactory.Sample(registry.GetFamily("quadruped"), 20261004);
+            var options = new SpritesheetOptions
+            {
+                Clips = { ClipKind.Idle, ClipKind.Walk, ClipKind.Action, ClipKind.Hit, ClipKind.Down },
+                Directions = { 0 },
+                Fps = 12,
+            };
+            var model = factory.Build(genome, CancellationToken.None);
+
+            var a = SpritesheetExporter.Export(model, registry, options, "repro", CancellationToken.None, null);
+            var b = SpritesheetExporter.Export(model, registry, options, "repro", CancellationToken.None, null);
+
+            ctx.Equal(a.Pages.Count, b.Pages.Count, "page count");
+            ctx.True(a.TotalFrames > 20, $"baked a real number of frames (got {a.TotalFrames})");
+            for (int i = 0; i < a.Pages.Count; i++)
+            {
+                var pngA = PngEncoder.Encode(a.Pages[i].rgba, a.Pages[i].width, a.Pages[i].height);
+                var pngB = PngEncoder.Encode(b.Pages[i].rgba, b.Pages[i].width, b.Pages[i].height);
+                ctx.True(pngA.AsSpan().SequenceEqual(pngB), $"page {i} PNG bytes are identical");
+                ctx.Near(a.FrameWidth, b.FrameWidth, 0, "frame width");
+                ctx.Near(a.FrameHeight, b.FrameHeight, 0, "frame height");
+            }
+            ctx.Equal(a.MetadataJson, b.MetadataJson, "metadata json");
+
+            // Page dimensions are the one thing a bake can silently get wrong in a way that only
+            // shows up on a target machine, so they are asserted rather than reported.
+            foreach (var page in a.Pages)
+            {
+                ctx.True(page.width <= 16384 && page.height <= 16384,
+                    $"page {page.width}x{page.height} is within Godot's 16384 texture limit");
+            }
+        }
+
         private static void KnockoutAllFamilies(TestContext ctx, CreatureRegistry registry, CreatureFactory factory)
         {
             foreach (var family in registry.Families)

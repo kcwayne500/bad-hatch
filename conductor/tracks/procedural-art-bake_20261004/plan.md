@@ -91,20 +91,28 @@ from a sleep animation.
 
 ## Phase 3 — Bake Tool
 
-- [ ] Task: Bake one genome to an atlas and manifest
-  - [ ] Clips `idle`, `walk`, `attack` (`Action`), `hurt` (`Hit`), `ko` (`Down`)
-  - [ ] Direction 0 (east) only; left facing is an in-engine flip
-  - [ ] 12 fps, frames derived from clip duration
-  - [ ] Manifest records per-clip `fps`, `loop`, `frameCount` and per-frame
+- [x] Task: Bake one genome to an atlas and manifest
+  - [x] Clips `idle`, `walk`, `attack` (`Action`), `hurt` (`Hit`), `ko` (`Down`) — now the
+        bake tool's default, so a plain `bake` gives a complete playable creature
+  - [x] Direction 0 (east) only; left facing is an in-engine flip
+  - [x] 12 fps, frames derived from clip duration
+  - [x] Manifest records per-clip `fps`, `loop`, `frameCount` and per-frame
         `durationMs`, plus the native frame size
-- [ ] Task: Failing test — bake reproducibility
-  - [ ] Bake one genome twice; assert the atlas bytes and manifest bytes are
-        identical
-  - [ ] Confirm red before any determinism work
-- [ ] Task: Make the bake deterministic
-  - [ ] No time, hash-order or environment input may reach the render path
-  - [ ] Confirm green, then re-run the full harness
-- [ ] Task: Confirm atlas pages stay well under Godot's 16,384 texture limit
+- [x] Task: Failing test — bake reproducibility
+  - [x] `export.bake_is_byte_reproducible` bakes one genome twice and asserts the **encoded
+        PNG bytes** and the manifest JSON are identical
+  - [x] Deliberately encodes rather than comparing raw RGBA: a PNG encoder that stamped a
+        timestamp or chunk-ordered from a dictionary would pass a pixel comparison and still
+        break the committed artefact
+  - [x] **Could not confirm red, and the reason is the result.** The test passed on its first
+        run. Nothing was wrong. Recorded rather than papered over with a manufactured failure.
+- [x] Task: Make the bake deterministic
+  - [x] Audited for time, environment and hash-order input reaching the render path: none.
+        `GetHashCode` overrides are value equality only, `Stopwatch` is telemetry, and the
+        exporter iterates ordered `List`s rather than dictionaries.
+  - [x] **No determinism work was required.** The property already held; the test now pins it.
+  - [x] Green, then the full harness — **20/20**
+- [x] Task: Confirm atlas pages stay well under Godot's 16,384 texture limit
   - [x] Established in Phase 1: the exporter **auto-crops** frame size to the union of all
         frame content, so native size is an OUTPUT, not a setting. A quadruped came out
         86×41 and 91×42 on different clip sets.
@@ -117,8 +125,28 @@ from a sleep animation.
   - [x] Established in Phase 1: `upscale` must stay at 1 for real bakes. One idle clip at
         upscale=6 was already 12384×246; the full 4-clip atlas at upscale=1 was 2184×168.
         Treat `upscale` as an inspection aid only, and scale in-engine (spec FR7).
-  - [ ] Record the chosen native resolution, scale factor and page dimensions per creature.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Recorded per creature (`family:20261004`, five clips, dir 0, upscale 1):
+
+        | family | native | scale | on screen | frames per clip |
+        |---|---|---|---|---|
+        | quadruped | 74×56 | 11× | 814×616 | idle 24, walk 6, attack 30, hurt 14, down 14 |
+        | biped | 62×110 | 6× | 372×660 | idle 24, walk 6, attack 21, hurt 14, down 14 |
+        | arthropod | 60×29 | 22× | 1320×638 | idle 24, walk 4, attack 12, hurt 9, down 14 |
+        | reptile | 71×49 | 13× | 923×637 | idle 24, walk 8, attack 16, hurt 13, down 14 |
+
+        Largest page 2220×280, roughly 1/7 of the texture limit on the long edge.
+  - [x] **Flagged for Phase 6:** normalising on *height* does not equalise apparent size
+        across body plans. On-screen width ranges 372px to 1320px for the same bake settings,
+        because a tall biped and a wide arthropod fill a height budget very differently. Two
+        creatures facing off in the arena will not read as the same size. Decide the per-species
+        scale before any art goes in-engine rather than after.
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Harness **20/20**, build clean
+  - [x] `export.bake_is_byte_reproducible` green, and page dimensions asserted in-band
+  - [x] Default `bake` now emits all five states, 63–88 frames in one page per creature
+  - [x] Shadow limitation recorded for a later phase: `DrawShadow` writes only where the
+        frame is still background, so a creature lying flat occludes its own shadow. A pose
+        fix cannot address it; it is a renderer change.
 
 ## Phase 4 — Atlas-Backed SpriteFramesBuilder
 

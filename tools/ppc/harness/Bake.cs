@@ -27,7 +27,7 @@ namespace PixelCreatures.Harness
     ///
     /// Options (all optional):
     ///   name=FoxFeral        image base name, also the manifest name
-    ///   clips=Idle,Walk,Action,Hit    ClipKind list
+    ///   clips=Idle,Walk,Action,Hit    ClipKind list. Default is the five states Battle Pets plays.
     ///   dirs=0               dir8 indices. We only bake 0 (East) and flip in-engine,
     ///                         because profile pixel art mirrors cleanly and it halves the art.
     ///   fps=12               must divide 60
@@ -70,7 +70,7 @@ namespace PixelCreatures.Harness
 
             var sheet = new SpritesheetOptions
             {
-                Clips = ParseClips(opts.TryGetValue("clips", out var c) ? c : "Idle,Walk,Action,Hit"),
+                Clips = ParseClips(opts.TryGetValue("clips", out var c) ? c : "Idle,Walk,Action,Hit,Down"),
                 Directions = ParseInts(opts.TryGetValue("dirs", out var d) ? d : "0"),
                 Fps = ParseInt(opts, "fps", 12),
                 Padding = ParseInt(opts, "padding", 1),
