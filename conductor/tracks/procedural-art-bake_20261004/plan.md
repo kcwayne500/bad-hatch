@@ -460,9 +460,9 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
         scale
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[65a5a94]`
 
-## Phase 7 — Acceptance & Track Close [checkpoint: 3f0f8ea]
+## Phase 7 — Acceptance & Track Close [checkpoint: 38cfd0d]
 
-- [x] Task: Encode the spec's acceptance criteria as tests where they are automatable `[3f0f8ea]`
+- [x] Task: Encode the spec's acceptance criteria as tests where they are automatable `[38cfd0d]`
   - [x] AC1 generator builds — harness green, now **20/20** (spec said 17/17;
         the count grew because the track added three export tests to the
         harness — exceeding, not deviating)
@@ -489,7 +489,7 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
   - [x] AC8 art signed off — per-creature checklist in this plan, human
         sign-off given by the user in-game ("look good", 2026-10-05)
   - [x] AC9 gate green — see the final gate below
-- [x] Task: Run the final gate `[3f0f8ea]`
+- [x] Task: Run the final gate `[38cfd0d]`
   - [x] Full suite passes: **253/253**, coverage **91.1% lines / 97.4%
         branches**, lint and format clean, all coverage targets instrumented
   - [x] CLI battle regression unchanged: melee-vs-ranged seed 42 still
@@ -500,5 +500,5 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
         the loose-PNG loader path is unchanged and its original tests still
         pass; the old art directories remain in the tree unreferenced by the
         game
-- [x] Task: Update `metadata.json`, `tracks.md`, and write the close-out note `[3f0f8ea]`
-- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[3f0f8ea]`
+- [x] Task: Update `metadata.json`, `tracks.md`, and write the close-out note `[38cfd0d]`
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[38cfd0d]`
