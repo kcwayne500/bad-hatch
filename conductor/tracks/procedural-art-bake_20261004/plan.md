@@ -263,8 +263,27 @@ player of the game wants to art-direct by hand later.
   barely registers at these sprite sizes, but 0.05 visibly greys a creature out. Two
   passes of "muting" the palette therefore looked like no-ops; comparing page hashes
   confirmed the genes were applied and the pixels did differ. Conclusion: **hue
-  separates creatures, saturation barely shows at 44-54px.** Branches get distinct
-  hues; saturation is left near its default rather than fought over.
+  separates creatures, saturation barely shows at 44-54px.**
+
+**Decision: a branch keeps its juvenile's COLOUR and gains MARKINGS.** Varying
+`color.hue` per branch was tried first and rejected. It works visually, but it
+means the player's pet changes colour on evolution, which throws away the one
+thing that makes the creature recognisably theirs. Instead every branch inherits
+`color.hue`/`saturation`/`value` from the juvenile unchanged, and the branch is
+identified by:
+
+- **Markings**: `pattern.type` (`none`, `stripes`, `spots`, `rosettes`, `saddle`,
+  `dorsal`, `mottled`, `bands`, `blotches`) with `pattern.density`, `pattern.dark`,
+  `pattern.size`, `pattern.socks`, `pattern.mask`. The markings render in a
+  *secondary* colour, so `color.secondaryShift` steers the marking hue independently
+  of the body colour.
+- **Accessories**: the additive part agreed earlier (`back.feature`, `surface.material`,
+  `head.teeth`, `color.accent`).
+- **Proportion**: shape changes only, and least of all for POWER/TANK.
+
+This is strictly better on both counts the earlier hue approach failed: the player
+keeps their pet's colour across evolution, and the branches still read apart because
+markings and silhouette do the work rather than hue.
 
 **Decision: evolution renders as an ADDITION to the juvenile, not a redesign.**
 Each branch genome is the juvenile genome with only its own genes overridden, so
