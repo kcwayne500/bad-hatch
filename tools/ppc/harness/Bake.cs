@@ -93,12 +93,6 @@ namespace PixelCreatures.Harness
             Directory.CreateDirectory(outDir);
 
             // The exporter auto-crops every cell to the union of all frame content, so the
-            // native frame size is an OUTPUT, not a setting. Report it: battle-pets scales by
-            // 640 / frameHeight and that must be a whole number, because the source project
-            // snaps 2D transforms and vertices to the pixel grid and a fractional scale jitters.
-            int fw = result.FrameWidth * upscale, fh = result.FrameHeight * upscale;
-
-            // The exporter auto-crops every cell to the union of all frame content, so the
             // native frame size is an OUTPUT, not a setting: 91x42 for one quadruped.
             //
             // That means the sprite can almost never divide 640 evenly (42 = 2*3*7 does not
@@ -107,6 +101,7 @@ namespace PixelCreatures.Harness
             // snaps 2D transforms and vertices to the pixel grid, and a fractional scale makes
             // sprites jitter as they move. So pick the nearest whole scale and let the on-screen
             // height land slightly off 640.
+            int fw = result.FrameWidth * upscale, fh = result.FrameHeight * upscale;
             int scale = Math.Max(1, (int)Math.Round(640.0 / fh));
             Console.WriteLine($"  frame {result.FrameWidth}x{result.FrameHeight} native -> {fw}x{fh} baked");
             Console.WriteLine($"  in-engine integer scale: {scale}x  ({fw * scale}x{fh * scale} on screen, target was 640 tall)");
@@ -132,6 +127,15 @@ namespace PixelCreatures.Harness
 
             // Upstream metadata verbatim, for provenance. Not consumed by the game.
             File.WriteAllText(Path.Combine(outDir, $"{name}.ppc.json"), result.MetadataJson);
+
+            // The genome that produced this atlas. This is the source of truth: the
+            // atlas is a build product, and without this file a curated creature could
+            // not be regenerated or adjusted. Written whether the genome was sampled
+            // from a seed or read from disk, so re-baking a committed genome
+            // round-trips through the same serialiser.
+            string genomeJson = new GenomeSerializer(reg).Serialize(genome);
+            File.WriteAllText(Path.Combine(outDir, $"{name}.genome.json"), genomeJson);
+            Console.WriteLine($"  genome: {name}.genome.json");
 
             // The manifest the game consumes. Consumed by SpriteFramesBuilder once it learns to
             // read atlas sub-regions instead of loose per-frame PNGs.

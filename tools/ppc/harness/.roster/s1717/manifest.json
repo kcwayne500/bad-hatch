@@ -1,0 +1,176 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "s1717",
+  "genomeName": "Seriryzul",
+  "family": "quadruped",
+  "frameWidth": 261,
+  "frameHeight": 213,
+  "originX": 99,
+  "originY": 195,
+  "fps": 12,
+  "scale": 3,
+  "onScreenWidth": 783,
+  "onScreenHeight": 639,
+  "pages": [
+    "s1717_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "s1717_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 261,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 522,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 783,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 1044,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 1305,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 1566,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 1827,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 2088,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 2349,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 2610,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 2871,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 3132,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 3393,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 3654,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 3915,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 4176,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 4437,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 4698,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 4959,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 5220,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 5481,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 5742,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s1717_0.png",
+          "x": 6003,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}

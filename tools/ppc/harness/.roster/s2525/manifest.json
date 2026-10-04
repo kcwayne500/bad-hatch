@@ -1,0 +1,176 @@
+{
+  "generator": {
+    "source": "https://github.com/idlerunner00/procedural-pixel-creatures",
+    "commit": "24d26df10e9f0d369f1caf5b6ba0e8e724ec0888",
+    "version": 2
+  },
+  "name": "s2525",
+  "genomeName": "Krouzul",
+  "family": "quadruped",
+  "frameWidth": 225,
+  "frameHeight": 132,
+  "originX": 96,
+  "originY": 108,
+  "fps": 12,
+  "scale": 5,
+  "onScreenWidth": 1125,
+  "onScreenHeight": 660,
+  "pages": [
+    "s2525_0.png"
+  ],
+  "clips": [
+    {
+      "state": "idle",
+      "clip": "Idle",
+      "direction": 0,
+      "fps": 12,
+      "loop": true,
+      "frames": [
+        {
+          "page": "s2525_0.png",
+          "x": 0,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 225,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 450,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 675,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 900,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 1125,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 1350,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 1575,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 1800,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 2025,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 2250,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 2475,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 2700,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 2925,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 3150,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 3375,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 3600,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 3825,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 4050,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 4275,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 4500,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 4725,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 4950,
+          "y": 0,
+          "durationMs": 83
+        },
+        {
+          "page": "s2525_0.png",
+          "x": 5175,
+          "y": 0,
+          "durationMs": 83
+        }
+      ]
+    }
+  ]
+}
