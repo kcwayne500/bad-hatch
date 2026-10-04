@@ -9,7 +9,7 @@
 
 ## Phase 1: Season Config & SeasonFlow Core
 
-- [ ] Task: Season config loader (FR5)
+- [x] Task: Season config loader (FR5) `44b20cb`
   - RED: create `godot/tests/test_season_config.gd` — parsing `season_config.json` (bracket rounds, budget base/growth, stablemate offsets, rewards, stocks count), missing-field defaults, invalid-value failure cases.
   - GREEN: implement `godot/scripts/sim/season_config.gd` (engine-independent loader + typed accessors + defaults).
   - Verify: `gd-tools test --suite test_season_config`; lint/format; commit `feat(sim): season config loader`.
