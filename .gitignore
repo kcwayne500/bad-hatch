@@ -35,3 +35,6 @@ tools/ppc/harness/reports/
 
 # gd-tools coverage reports
 godot/reports/
+
+# Scratch output from roster_sheet.ps1 (per-seed bake dirs and grids)
+tools/ppc/harness/.roster/
