@@ -1,0 +1,11 @@
+{
+  "id": "tournament-season_20261006",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-10-06T00:00:00Z",
+  "updated_at": "2026-10-06T00:00:00Z",
+  "branch": "tournament-season_20261006",
+  "description": "Replace the 3-rung slice ladder with the real run spine: 7-round tournament season (1v1 -> 2v2), stocks system, deterministic 3-option food draft, player-relative stat-budget opponents with seeded stablemate, sim collision separation, data-driven season config, full-loop themed UI with in-battle HUD, parallax arena backdrops, and a headless season CLI for determinism and difficulty verification.",
+  "spec": "spec.md",
+  "plan": "plan.md"
+}

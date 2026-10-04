@@ -10,3 +10,5 @@
 - [archived] **Track: Godot Migration — Unity → Godot 4.7.2 Parity Port** *Link: [godot-migration_20261002](./archive/godot-migration_20261002/index.md)*
 
 - [archived] **Track: Procedural Art Pipeline — Offline Creature Baking** *Link: [procedural-art-bake_20261004](./archive/procedural-art-bake_20261004/index.md)*
+
+- [ ] **Track: Tournament Season Loop** *Link: [tournament-season_20261006](./tracks/tournament-season_20261006/index.md)*
