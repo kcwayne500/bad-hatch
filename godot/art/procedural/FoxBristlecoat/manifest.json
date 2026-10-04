@@ -7,14 +7,14 @@
   "name": "FoxBristlecoat",
   "genomeName": "Galaessa",
   "family": "quadruped",
-  "frameWidth": 82,
-  "frameHeight": 44,
-  "originX": 44,
-  "originY": 36,
+  "frameWidth": 87,
+  "frameHeight": 46,
+  "originX": 46,
+  "originY": 37,
   "fps": 12,
-  "scale": 15,
-  "onScreenWidth": 1230,
-  "onScreenHeight": 660,
+  "scale": 14,
+  "onScreenWidth": 1218,
+  "onScreenHeight": 644,
   "pages": [
     "FoxBristlecoat_0.png"
   ],
@@ -34,139 +34,139 @@
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 82,
+          "x": 87,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 164,
+          "x": 174,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 246,
+          "x": 261,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 328,
+          "x": 348,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 410,
+          "x": 435,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 492,
+          "x": 522,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 574,
+          "x": 609,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 656,
+          "x": 696,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 738,
+          "x": 783,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 820,
+          "x": 870,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 902,
+          "x": 957,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 984,
+          "x": 1044,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1066,
+          "x": 1131,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1148,
+          "x": 1218,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1230,
+          "x": 1305,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1312,
+          "x": 1392,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1394,
+          "x": 1479,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1476,
+          "x": 1566,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1558,
+          "x": 1653,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1640,
+          "x": 1740,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1722,
+          "x": 1827,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1804,
+          "x": 1914,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1886,
+          "x": 2001,
           "y": 0,
           "durationMs": 83
         }
@@ -182,37 +182,37 @@
         {
           "page": "FoxBristlecoat_0.png",
           "x": 0,
-          "y": 44,
+          "y": 46,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 82,
-          "y": 44,
+          "x": 87,
+          "y": 46,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 164,
-          "y": 44,
+          "x": 174,
+          "y": 46,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 246,
-          "y": 44,
+          "x": 261,
+          "y": 46,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 328,
-          "y": 44,
+          "x": 348,
+          "y": 46,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 410,
-          "y": 44,
+          "x": 435,
+          "y": 46,
           "durationMs": 83
         }
       ]
@@ -227,97 +227,103 @@
         {
           "page": "FoxBristlecoat_0.png",
           "x": 0,
-          "y": 88,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 82,
-          "y": 88,
+          "x": 87,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 164,
-          "y": 88,
+          "x": 174,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 246,
-          "y": 88,
+          "x": 261,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 328,
-          "y": 88,
+          "x": 348,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 410,
-          "y": 88,
+          "x": 435,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 492,
-          "y": 88,
+          "x": 522,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 574,
-          "y": 88,
+          "x": 609,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 656,
-          "y": 88,
+          "x": 696,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 738,
-          "y": 88,
+          "x": 783,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 820,
-          "y": 88,
+          "x": 870,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 902,
-          "y": 88,
+          "x": 957,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 984,
-          "y": 88,
+          "x": 1044,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1066,
-          "y": 88,
+          "x": 1131,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1148,
-          "y": 88,
+          "x": 1218,
+          "y": 92,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1230,
-          "y": 88,
+          "x": 1305,
+          "y": 92,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxBristlecoat_0.png",
+          "x": 1392,
+          "y": 92,
           "durationMs": 83
         }
       ]
@@ -332,79 +338,85 @@
         {
           "page": "FoxBristlecoat_0.png",
           "x": 0,
-          "y": 132,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 82,
-          "y": 132,
+          "x": 87,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 164,
-          "y": 132,
+          "x": 174,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 246,
-          "y": 132,
+          "x": 261,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 328,
-          "y": 132,
+          "x": 348,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 410,
-          "y": 132,
+          "x": 435,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 492,
-          "y": 132,
+          "x": 522,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 574,
-          "y": 132,
+          "x": 609,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 656,
-          "y": 132,
+          "x": 696,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 738,
-          "y": 132,
+          "x": 783,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 820,
-          "y": 132,
+          "x": 870,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 902,
-          "y": 132,
+          "x": 957,
+          "y": 138,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 984,
-          "y": 132,
+          "x": 1044,
+          "y": 138,
+          "durationMs": 83
+        },
+        {
+          "page": "FoxBristlecoat_0.png",
+          "x": 1131,
+          "y": 138,
           "durationMs": 83
         }
       ]
@@ -419,85 +431,85 @@
         {
           "page": "FoxBristlecoat_0.png",
           "x": 0,
-          "y": 176,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 82,
-          "y": 176,
+          "x": 87,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 164,
-          "y": 176,
+          "x": 174,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 246,
-          "y": 176,
+          "x": 261,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 328,
-          "y": 176,
+          "x": 348,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 410,
-          "y": 176,
+          "x": 435,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 492,
-          "y": 176,
+          "x": 522,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 574,
-          "y": 176,
+          "x": 609,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 656,
-          "y": 176,
+          "x": 696,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 738,
-          "y": 176,
+          "x": 783,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 820,
-          "y": 176,
+          "x": 870,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 902,
-          "y": 176,
+          "x": 957,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 984,
-          "y": 176,
+          "x": 1044,
+          "y": 184,
           "durationMs": 83
         },
         {
           "page": "FoxBristlecoat_0.png",
-          "x": 1066,
-          "y": 176,
+          "x": 1131,
+          "y": 184,
           "durationMs": 83
         }
       ]

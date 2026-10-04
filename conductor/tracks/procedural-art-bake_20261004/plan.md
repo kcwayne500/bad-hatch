@@ -334,6 +334,33 @@ decided per species at wiring time (Phase 6), where scale is applied in-engine.
   - [x] The three branches of a species are mutually distinguishable by silhouette
   - [x] Scale is consistent across the roster
   - [ ] Named human sign-off recorded in the track
+
+### Scale is decided per SPECIES, not per creature
+
+The TANK branches are now noticeably larger in native frame than their juveniles
+(fox 87x46 against 73x41, hamster 60x42 against 46x31) and that only reads on screen
+if the game scales **per species**, using the juvenile as the reference. Scaling per
+creature normalises every frame to the same on-screen height, which erases the size
+difference entirely -- a bigger frame and a smaller one would look identical.
+
+So: one integer scale per species, chosen from that species' juvenile frame, and
+every branch of that species reuses it. A branch that grew then genuinely reads as
+grown, and the fox still reads bigger than the hamster. The consequence to accept is
+that a very large branch may overflow its intended arena footprint, which needs
+checking against the real arena in Phase 6. This supersedes the earlier assumption
+that each creature picked its own scale from its own manifest.
+
+### Why TANK needed a gene that was not being used
+
+`torso.width` is capped at 1.0 and the first TANK pass already had it there, so the
+width ratio had no headroom left and the branch read as "bulkier" rather than
+"armoured". Three changes fixed it: shorter legs and a lower neck so it has visibly
+surrendered height rather than just gained mass, `surface.texture` pushed to 1.0 so
+the plating has its own microtexture (this gene was available and unused until this
+pass), and overall `size` raised as the only remaining lever. The two SPEED branches
+were made mirrors of each other for the same reason -- a tall deep-chested racer
+against a flat wide sprinter -- because two long-legged lean creatures across two
+species were confusable at arena distance.
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ### Phase 5 results

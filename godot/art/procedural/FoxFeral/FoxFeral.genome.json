@@ -12,7 +12,7 @@
   },
   "genes": {
     "form": "canine",
-    "size": 0.5,
+    "size": 0.55,
     "mass": 0.72,
     "torso.length": 0.55,
     "torso.chest": 0.88,

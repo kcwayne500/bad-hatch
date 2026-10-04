@@ -7,14 +7,14 @@
   "name": "FoxFeral",
   "genomeName": "Galaessa",
   "family": "quadruped",
-  "frameWidth": 81,
-  "frameHeight": 45,
-  "originX": 43,
-  "originY": 37,
+  "frameWidth": 86,
+  "frameHeight": 48,
+  "originX": 46,
+  "originY": 39,
   "fps": 12,
-  "scale": 14,
-  "onScreenWidth": 1134,
-  "onScreenHeight": 630,
+  "scale": 13,
+  "onScreenWidth": 1118,
+  "onScreenHeight": 624,
   "pages": [
     "FoxFeral_0.png"
   ],
@@ -34,139 +34,139 @@
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 81,
+          "x": 86,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 162,
+          "x": 172,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 243,
+          "x": 258,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 324,
+          "x": 344,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 405,
+          "x": 430,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 486,
+          "x": 516,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 567,
+          "x": 602,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 648,
+          "x": 688,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 729,
+          "x": 774,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 810,
+          "x": 860,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 891,
+          "x": 946,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 972,
+          "x": 1032,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1053,
+          "x": 1118,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1134,
+          "x": 1204,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1215,
+          "x": 1290,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1296,
+          "x": 1376,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1377,
+          "x": 1462,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1458,
+          "x": 1548,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1539,
+          "x": 1634,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1620,
+          "x": 1720,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1701,
+          "x": 1806,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1782,
+          "x": 1892,
           "y": 0,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1863,
+          "x": 1978,
           "y": 0,
           "durationMs": 83
         }
@@ -182,37 +182,37 @@
         {
           "page": "FoxFeral_0.png",
           "x": 0,
-          "y": 45,
+          "y": 48,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 81,
-          "y": 45,
+          "x": 86,
+          "y": 48,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 162,
-          "y": 45,
+          "x": 172,
+          "y": 48,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 243,
-          "y": 45,
+          "x": 258,
+          "y": 48,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 324,
-          "y": 45,
+          "x": 344,
+          "y": 48,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 405,
-          "y": 45,
+          "x": 430,
+          "y": 48,
           "durationMs": 83
         }
       ]
@@ -227,97 +227,97 @@
         {
           "page": "FoxFeral_0.png",
           "x": 0,
-          "y": 90,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 81,
-          "y": 90,
+          "x": 86,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 162,
-          "y": 90,
+          "x": 172,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 243,
-          "y": 90,
+          "x": 258,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 324,
-          "y": 90,
+          "x": 344,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 405,
-          "y": 90,
+          "x": 430,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 486,
-          "y": 90,
+          "x": 516,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 567,
-          "y": 90,
+          "x": 602,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 648,
-          "y": 90,
+          "x": 688,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 729,
-          "y": 90,
+          "x": 774,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 810,
-          "y": 90,
+          "x": 860,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 891,
-          "y": 90,
+          "x": 946,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 972,
-          "y": 90,
+          "x": 1032,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1053,
-          "y": 90,
+          "x": 1118,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1134,
-          "y": 90,
+          "x": 1204,
+          "y": 96,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1215,
-          "y": 90,
+          "x": 1290,
+          "y": 96,
           "durationMs": 83
         }
       ]
@@ -332,79 +332,79 @@
         {
           "page": "FoxFeral_0.png",
           "x": 0,
-          "y": 135,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 81,
-          "y": 135,
+          "x": 86,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 162,
-          "y": 135,
+          "x": 172,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 243,
-          "y": 135,
+          "x": 258,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 324,
-          "y": 135,
+          "x": 344,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 405,
-          "y": 135,
+          "x": 430,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 486,
-          "y": 135,
+          "x": 516,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 567,
-          "y": 135,
+          "x": 602,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 648,
-          "y": 135,
+          "x": 688,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 729,
-          "y": 135,
+          "x": 774,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 810,
-          "y": 135,
+          "x": 860,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 891,
-          "y": 135,
+          "x": 946,
+          "y": 144,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 972,
-          "y": 135,
+          "x": 1032,
+          "y": 144,
           "durationMs": 83
         }
       ]
@@ -419,85 +419,85 @@
         {
           "page": "FoxFeral_0.png",
           "x": 0,
-          "y": 180,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 81,
-          "y": 180,
+          "x": 86,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 162,
-          "y": 180,
+          "x": 172,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 243,
-          "y": 180,
+          "x": 258,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 324,
-          "y": 180,
+          "x": 344,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 405,
-          "y": 180,
+          "x": 430,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 486,
-          "y": 180,
+          "x": 516,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 567,
-          "y": 180,
+          "x": 602,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 648,
-          "y": 180,
+          "x": 688,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 729,
-          "y": 180,
+          "x": 774,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 810,
-          "y": 180,
+          "x": 860,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 891,
-          "y": 180,
+          "x": 946,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 972,
-          "y": 180,
+          "x": 1032,
+          "y": 192,
           "durationMs": 83
         },
         {
           "page": "FoxFeral_0.png",
-          "x": 1053,
-          "y": 180,
+          "x": 1118,
+          "y": 192,
           "durationMs": 83
         }
       ]

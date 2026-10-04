@@ -6,19 +6,19 @@
   "creature": {
     "name": "Galaessa",
     "family": "quadruped",
-    "contentId": "31d12bed4f5fde9b"
+    "contentId": "af23ffa6b30d01cd"
   },
-  "frameWidth": 82,
-  "frameHeight": 44,
-  "originX": 44,
-  "originY": 36,
+  "frameWidth": 87,
+  "frameHeight": 46,
+  "originX": 46,
+  "originY": 37,
   "originNote": "Pixel inside each frame that sits on the creature\u0027s ground point; place it at the entity position.",
   "cameraElevationDeg": 30,
   "pages": [
     {
       "file": "FoxBristlecoat.png",
-      "width": 1968,
-      "height": 220
+      "width": 2088,
+      "height": 230
     }
   ],
   "palette": [
@@ -88,139 +88,139 @@
           "durationMs": 83
         },
         {
-          "x": 82,
+          "x": 87,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 164,
+          "x": 174,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 246,
+          "x": 261,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 328,
+          "x": 348,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 410,
+          "x": 435,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 492,
+          "x": 522,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 574,
+          "x": 609,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 656,
+          "x": 696,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 738,
+          "x": 783,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 820,
+          "x": 870,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 902,
+          "x": 957,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 984,
+          "x": 1044,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1066,
+          "x": 1131,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1148,
+          "x": 1218,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1230,
+          "x": 1305,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1312,
+          "x": 1392,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1394,
+          "x": 1479,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1476,
+          "x": 1566,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1558,
+          "x": 1653,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1640,
+          "x": 1740,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1722,
+          "x": 1827,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1804,
+          "x": 1914,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1886,
+          "x": 2001,
           "y": 0,
           "page": 0,
           "durationMs": 83
@@ -236,44 +236,44 @@
       "fps": 12,
       "frameCount": 6,
       "rootMotion": {
-        "groundSpeed": 45.5015,
-        "screenVelocityX": 45.5015,
+        "groundSpeed": 44.5174,
+        "screenVelocityX": 44.5174,
         "screenVelocityY": -0
       },
       "frames": [
         {
           "x": 0,
-          "y": 44,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 82,
-          "y": 44,
+          "x": 87,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 164,
-          "y": 44,
+          "x": 174,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 246,
-          "y": 44,
+          "x": 261,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 328,
-          "y": 44,
+          "x": 348,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 410,
-          "y": 44,
+          "x": 435,
+          "y": 46,
           "page": 0,
           "durationMs": 83
         }
@@ -286,7 +286,7 @@
       "directionName": "E",
       "loop": false,
       "fps": 12,
-      "frameCount": 16,
+      "frameCount": 17,
       "rootMotion": {
         "groundSpeed": 0,
         "screenVelocityX": 0,
@@ -295,97 +295,103 @@
       "frames": [
         {
           "x": 0,
-          "y": 88,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 82,
-          "y": 88,
+          "x": 87,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 164,
-          "y": 88,
+          "x": 174,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 246,
-          "y": 88,
+          "x": 261,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 328,
-          "y": 88,
+          "x": 348,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 410,
-          "y": 88,
+          "x": 435,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 492,
-          "y": 88,
+          "x": 522,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 574,
-          "y": 88,
+          "x": 609,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 656,
-          "y": 88,
+          "x": 696,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 738,
-          "y": 88,
+          "x": 783,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 820,
-          "y": 88,
+          "x": 870,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 902,
-          "y": 88,
+          "x": 957,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 984,
-          "y": 88,
+          "x": 1044,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1066,
-          "y": 88,
+          "x": 1131,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1148,
-          "y": 88,
+          "x": 1218,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1230,
-          "y": 88,
+          "x": 1305,
+          "y": 92,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1392,
+          "y": 92,
           "page": 0,
           "durationMs": 83
         }
@@ -398,7 +404,7 @@
       "directionName": "E",
       "loop": false,
       "fps": 12,
-      "frameCount": 13,
+      "frameCount": 14,
       "rootMotion": {
         "groundSpeed": 0,
         "screenVelocityX": 0,
@@ -407,79 +413,85 @@
       "frames": [
         {
           "x": 0,
-          "y": 132,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 82,
-          "y": 132,
+          "x": 87,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 164,
-          "y": 132,
+          "x": 174,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 246,
-          "y": 132,
+          "x": 261,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 328,
-          "y": 132,
+          "x": 348,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 410,
-          "y": 132,
+          "x": 435,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 492,
-          "y": 132,
+          "x": 522,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 574,
-          "y": 132,
+          "x": 609,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 656,
-          "y": 132,
+          "x": 696,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 738,
-          "y": 132,
+          "x": 783,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 820,
-          "y": 132,
+          "x": 870,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 902,
-          "y": 132,
+          "x": 957,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 984,
-          "y": 132,
+          "x": 1044,
+          "y": 138,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1131,
+          "y": 138,
           "page": 0,
           "durationMs": 83
         }
@@ -501,85 +513,85 @@
       "frames": [
         {
           "x": 0,
-          "y": 176,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 82,
-          "y": 176,
+          "x": 87,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 164,
-          "y": 176,
+          "x": 174,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 246,
-          "y": 176,
+          "x": 261,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 328,
-          "y": 176,
+          "x": 348,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 410,
-          "y": 176,
+          "x": 435,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 492,
-          "y": 176,
+          "x": 522,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 574,
-          "y": 176,
+          "x": 609,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 656,
-          "y": 176,
+          "x": 696,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 738,
-          "y": 176,
+          "x": 783,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 820,
-          "y": 176,
+          "x": 870,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 902,
-          "y": 176,
+          "x": 957,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 984,
-          "y": 176,
+          "x": 1044,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1066,
-          "y": 176,
+          "x": 1131,
+          "y": 184,
           "page": 0,
           "durationMs": 83
         }

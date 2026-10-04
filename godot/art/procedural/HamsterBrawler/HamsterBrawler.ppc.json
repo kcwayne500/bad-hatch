@@ -6,19 +6,19 @@
   "creature": {
     "name": "Braemall",
     "family": "quadruped",
-    "contentId": "22b50be1ea9cdb2b"
+    "contentId": "8b43fcb51884bff7"
   },
-  "frameWidth": 55,
-  "frameHeight": 37,
-  "originX": 24,
-  "originY": 28,
+  "frameWidth": 59,
+  "frameHeight": 40,
+  "originX": 26,
+  "originY": 30,
   "originNote": "Pixel inside each frame that sits on the creature\u0027s ground point; place it at the entity position.",
   "cameraElevationDeg": 30,
   "pages": [
     {
       "file": "HamsterBrawler.png",
-      "width": 1485,
-      "height": 185
+      "width": 1652,
+      "height": 200
     }
   ],
   "palette": [
@@ -88,139 +88,139 @@
           "durationMs": 83
         },
         {
-          "x": 55,
+          "x": 59,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 110,
+          "x": 118,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 165,
+          "x": 177,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 220,
+          "x": 236,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 275,
+          "x": 295,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 330,
+          "x": 354,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 385,
+          "x": 413,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 440,
+          "x": 472,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 495,
+          "x": 531,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 550,
+          "x": 590,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 605,
+          "x": 649,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 660,
+          "x": 708,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 715,
+          "x": 767,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 770,
+          "x": 826,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 825,
+          "x": 885,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 880,
+          "x": 944,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 935,
+          "x": 1003,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 990,
+          "x": 1062,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1045,
+          "x": 1121,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1100,
+          "x": 1180,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1155,
+          "x": 1239,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1210,
+          "x": 1298,
           "y": 0,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1265,
+          "x": 1357,
           "y": 0,
           "page": 0,
           "durationMs": 83
@@ -236,32 +236,32 @@
       "fps": 12,
       "frameCount": 4,
       "rootMotion": {
-        "groundSpeed": 37.514,
-        "screenVelocityX": 37.514,
+        "groundSpeed": 39.0454,
+        "screenVelocityX": 39.0454,
         "screenVelocityY": -0
       },
       "frames": [
         {
           "x": 0,
-          "y": 37,
+          "y": 40,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 55,
-          "y": 37,
+          "x": 59,
+          "y": 40,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 110,
-          "y": 37,
+          "x": 118,
+          "y": 40,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 165,
-          "y": 37,
+          "x": 177,
+          "y": 40,
           "page": 0,
           "durationMs": 83
         }
@@ -274,7 +274,7 @@
       "directionName": "E",
       "loop": false,
       "fps": 12,
-      "frameCount": 27,
+      "frameCount": 28,
       "rootMotion": {
         "groundSpeed": 0,
         "screenVelocityX": 0,
@@ -283,163 +283,169 @@
       "frames": [
         {
           "x": 0,
-          "y": 74,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 55,
-          "y": 74,
+          "x": 59,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 110,
-          "y": 74,
+          "x": 118,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 165,
-          "y": 74,
+          "x": 177,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 220,
-          "y": 74,
+          "x": 236,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 275,
-          "y": 74,
+          "x": 295,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 330,
-          "y": 74,
+          "x": 354,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 385,
-          "y": 74,
+          "x": 413,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 440,
-          "y": 74,
+          "x": 472,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 495,
-          "y": 74,
+          "x": 531,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 550,
-          "y": 74,
+          "x": 590,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 605,
-          "y": 74,
+          "x": 649,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 660,
-          "y": 74,
+          "x": 708,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 715,
-          "y": 74,
+          "x": 767,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 770,
-          "y": 74,
+          "x": 826,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 825,
-          "y": 74,
+          "x": 885,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 880,
-          "y": 74,
+          "x": 944,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 935,
-          "y": 74,
+          "x": 1003,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 990,
-          "y": 74,
+          "x": 1062,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1045,
-          "y": 74,
+          "x": 1121,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1100,
-          "y": 74,
+          "x": 1180,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1155,
-          "y": 74,
+          "x": 1239,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1210,
-          "y": 74,
+          "x": 1298,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1265,
-          "y": 74,
+          "x": 1357,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1320,
-          "y": 74,
+          "x": 1416,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1375,
-          "y": 74,
+          "x": 1475,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 1430,
-          "y": 74,
+          "x": 1534,
+          "y": 80,
+          "page": 0,
+          "durationMs": 83
+        },
+        {
+          "x": 1593,
+          "y": 80,
           "page": 0,
           "durationMs": 83
         }
@@ -461,79 +467,79 @@
       "frames": [
         {
           "x": 0,
-          "y": 111,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 55,
-          "y": 111,
+          "x": 59,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 110,
-          "y": 111,
+          "x": 118,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 165,
-          "y": 111,
+          "x": 177,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 220,
-          "y": 111,
+          "x": 236,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 275,
-          "y": 111,
+          "x": 295,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 330,
-          "y": 111,
+          "x": 354,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 385,
-          "y": 111,
+          "x": 413,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 440,
-          "y": 111,
+          "x": 472,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 495,
-          "y": 111,
+          "x": 531,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 550,
-          "y": 111,
+          "x": 590,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 605,
-          "y": 111,
+          "x": 649,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 660,
-          "y": 111,
+          "x": 708,
+          "y": 120,
           "page": 0,
           "durationMs": 83
         }
@@ -555,85 +561,85 @@
       "frames": [
         {
           "x": 0,
-          "y": 148,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 55,
-          "y": 148,
+          "x": 59,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 110,
-          "y": 148,
+          "x": 118,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 165,
-          "y": 148,
+          "x": 177,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 220,
-          "y": 148,
+          "x": 236,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 275,
-          "y": 148,
+          "x": 295,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 330,
-          "y": 148,
+          "x": 354,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 385,
-          "y": 148,
+          "x": 413,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 440,
-          "y": 148,
+          "x": 472,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 495,
-          "y": 148,
+          "x": 531,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 550,
-          "y": 148,
+          "x": 590,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 605,
-          "y": 148,
+          "x": 649,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 660,
-          "y": 148,
+          "x": 708,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         },
         {
-          "x": 715,
-          "y": 148,
+          "x": 767,
+          "y": 160,
           "page": 0,
           "durationMs": 83
         }

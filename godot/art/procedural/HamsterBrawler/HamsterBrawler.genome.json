@@ -12,7 +12,7 @@
   },
   "genes": {
     "form": "rodent",
-    "size": 0.36,
+    "size": 0.42,
     "mass": 0.8,
     "torso.length": 0.52,
     "torso.chest": 0.8,

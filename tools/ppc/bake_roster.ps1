@@ -52,23 +52,36 @@ $foxJuvenile = 'form=canine' +
     ',pattern.type=none'
 
 # POWER: bulk and a spine ridge, because TANK owns armour and POWER owns attack.
-$foxPower = 'mass=0.72,size=0.5,torso.chest=0.88,torso.width=0.68,legs.thickness=0.62' +
+$foxPower = 'mass=0.72,size=0.55,torso.chest=0.88,torso.width=0.68,legs.thickness=0.62' +
     ',head.jaw=0.85,head.earSize=0.5,head.teeth=sabre' +
     ',back.feature=spikes,back.size=0.5,pattern.type=dorsal,pattern.density=0.9' +
     ',pattern.dark=0.85,pattern.size=0.5,color.secondaryShift=0.5'
 
-# SPEED: expressed by proportion only. No accessory reads as "fast".
-$foxSpeed = 'mass=0.22,size=0.36,torso.length=0.4,torso.width=0.3,torso.chest=0.38' +
-    ',legs.length=0.85,legs.thickness=0.28,tail.length=0.95,tail.tip=tuft,head.size=0.5' +
+# SPEED: expressed by proportion only. No accessory reads as "fast". Built as a
+# RACER -- long-legged, deep-chested, held high. The hamster's SPEED branch is the
+# mirror image: flat, wide and low. Both are "lean", but a tall lean and a flat lean
+# do not read as the same animal at arena distance, which is the problem the first
+# pass had when both branches came out long-legged and low.
+$foxSpeed = 'mass=0.22,size=0.36,torso.length=0.32,torso.width=0.28,torso.chest=0.62' +
+    ',legs.length=0.95,legs.thickness=0.26,tail.length=0.95,tail.tip=tuft,head.size=0.5' +
     ',pattern.type=stripes,pattern.density=0.7,pattern.dark=0.6,pattern.size=0.35' +
     ',color.secondaryShift=0.6'
 
 # TANK: plating and a scaled hide. Scales rather than metal because metal is not
 # a reachable surface.material; the vocabulary is fur/hide/scales/chitin/stone/
-# slime/feather/bark/leaf.
-$foxTank = 'mass=0.8,size=0.5,torso.width=0.85,torso.chest=0.7,legs.thickness=0.7' +
-    ',back.feature=plates,back.size=0.6,surface.material=scales,head.brow=0.8' +
-    ',head.earSize=0.35,pattern.type=mottled,pattern.density=0.85,pattern.dark=0.8' +
+# slime/feather/bark/leaf. The first pass only read as "bulkier than POWER", which
+# is the wrong argument: +30% armor should look like armour AND like something that
+# has surrendered its height. Short legs, a wide low body and a set-down neck put it
+# on the ground. torso.width is already pinned at its maximum of 1.0, so the width
+# ratio is at the gene ceiling and the only remaining lever is overall size -- which
+# is why this branch is noticeably larger than its juvenile and why the game has to
+# scale per SPECIES rather than per creature, or a bigger frame looks identical to a
+# smaller one. surface.texture is the plating's own microtexture and was unused
+# until this pass.
+$foxTank = 'mass=0.8,size=0.62,torso.length=0.42,torso.width=1.0,torso.chest=0.7,torso.belly=0.85' +
+    ',legs.length=0.4,legs.thickness=0.75,neck.length=0.34,head.brow=0.8' +
+    ',head.earSize=0.35,back.feature=plates,back.size=1.0,surface.material=scales' +
+    ',surface.texture=1.0,pattern.type=mottled,pattern.density=0.85,pattern.dark=0.8' +
     ',pattern.size=0.45,color.secondaryShift=-0.5'
 
 $hamsterJuvenile = 'form=rodent' +
@@ -79,19 +92,24 @@ $hamsterJuvenile = 'form=rodent' +
     ',color.hue=55,color.saturation=0.17,color.value=0.5,color.accent=bone' +
     ',pattern.type=none'
 
-$hamsterPower = 'mass=0.8,size=0.36,torso.length=0.52,torso.width=0.62,torso.chest=0.8' +
+$hamsterPower = 'mass=0.8,size=0.42,torso.length=0.52,torso.width=0.62,torso.chest=0.8' +
     ',legs.thickness=0.75,head.jaw=0.85,head.size=0.34,head.teeth=sabre' +
     ',back.feature=quills,back.size=0.8,color.accent=dark' +
     ',pattern.type=dorsal,pattern.density=0.9,pattern.dark=0.85,pattern.size=0.5'
 
-$hamsterSpeed = 'mass=0.22,size=0.26,torso.length=0.25,torso.width=0.5' +
-    ',legs.length=0.55,legs.thickness=0.35,head.earSize=0.4,head.size=0.12' +
+# The mirror of Swiftpaw: a sprinter. Flat, wide and low with a big head, where the
+# fox's SPEED branch is tall, deep-chested and narrow.
+$hamsterSpeed = 'mass=0.22,size=0.26,torso.length=0.2,torso.width=0.78,torso.belly=0.8' +
+    ',legs.length=0.4,legs.thickness=0.35,head.earSize=0.4,head.size=0.05' +
     ',tail.length=0.25,pattern.type=stripes,pattern.density=0.7,pattern.dark=0.6' +
     ',pattern.size=0.35,pattern.socks=0.8,color.secondaryShift=0.6'
 
-$hamsterTank = 'mass=0.9,size=0.32,torso.width=1.0,torso.belly=0.95,torso.length=0.3' +
-    ',legs.length=0.1,legs.thickness=0.55,head.brow=0.8,head.earSize=0.03' +
-    ',back.feature=plates,back.size=0.7,surface.material=chitin' +
+# A rolled-up armoured ball: plating and microtexture at their maximum, the shortest
+# legs and the lowest neck in the roster, so it reads as a creature that has given up
+# its height rather than simply a fatter one. See the fox TANK note on size.
+$hamsterTank = 'mass=0.95,size=0.5,torso.width=1.0,torso.belly=0.95,torso.length=0.26' +
+    ',legs.length=0.08,legs.thickness=0.55,neck.length=0.18,head.brow=0.8,head.earSize=0.03' +
+    ',back.feature=plates,back.size=1.0,surface.material=chitin,surface.texture=1.0' +
     ',pattern.type=blotches,pattern.density=0.85,pattern.dark=0.75,pattern.size=0.4' +
     ',color.secondaryShift=-0.5'
 
