@@ -96,16 +96,30 @@ func test_the_two_species_do_not_resolve_to_the_same_scale() -> void:
 	)
 
 
-func test_feet_land_on_one_ground_line_at_the_shared_species_scale() -> void:
-	# Sprites are centre-anchored, so each is raised by half its own scaled
-	# height. The juvenile and the tank share the fox scale but have different
-	# frame heights, so this only passes if the offset reads the creature's OWN
-	# height rather than the species'.
+func test_the_ground_point_lands_on_the_ground_line_at_the_species_scale() -> void:
+	# The manifest's originY is the generator's ground point, NOT the frame
+	# bottom: the shared crop extends below the standing feet because the Down
+	# clip's lying pose widens the union. The juvenile and the tank share the
+	# fox scale but have different frame heights AND different origins, so this
+	# only passes if the offset reads each creature's own geometry.
 	var juvenile := PetArt.ROOT + "FoxJuvenile"
 	var tank := PetArt.ROOT + "FoxBristlecoat"
 	var s := PetArt.species_scale(PetConfig.Species.FOX)
-	var hj := float(SpriteFramesBuilder.manifest(juvenile).get("frameHeight", 1))
-	var ht := float(SpriteFramesBuilder.manifest(tank).get("frameHeight", 1))
+	var mj := SpriteFramesBuilder.manifest(juvenile)
+	var mt := SpriteFramesBuilder.manifest(tank)
+	var hj := float(mj.get("frameHeight", 1))
+	var ht := float(mt.get("frameHeight", 1))
+	var oj := float(mj.get("originY", hj))
+	var ot := float(mt.get("originY", ht))
 	assert_true(ht != hj, "the branches must differ in height for this to mean anything")
-	assert_almost_eq(PetArt.ground_offset(juvenile, s) + hj * s / 2.0, GROUND, 0.01)
-	assert_almost_eq(PetArt.ground_offset(tank, s) + ht * s / 2.0, GROUND, 0.01)
+	# Top edge + origin rows = the ground line, for both creatures.
+	assert_almost_eq(PetArt.ground_offset(juvenile, s) - hj * s / 2.0 + oj * s, GROUND, 0.01)
+	assert_almost_eq(PetArt.ground_offset(tank, s) - ht * s / 2.0 + ot * s, GROUND, 0.01)
+	# Regression pin on the reviewed bug: with real manifests originY is well
+	# above the frame bottom, so the correct offset must differ from anchoring
+	# the frame bottom -- if these ever come out equal, originY is being
+	# ignored again.
+	assert_true(
+		PetArt.ground_offset(juvenile, s) != GROUND - hj * s / 2.0,
+		"ground_offset must anchor the origin row, not the frame bottom"
+	)

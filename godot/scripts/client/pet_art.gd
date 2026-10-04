@@ -76,9 +76,17 @@ static func species_scale(species: PetConfig.Species) -> int:
 	return maxi(1, roundi(TARGET_HEIGHT / h))
 
 
-## Sprite centre for a creature drawn at `scale`, so its feet sit on GROUND_Y.
-## The height is the creature's own, not the species', because the atlas frame
-## is a union of all clips and branches differ in it.
+## Sprite centre for a creature drawn at `scale`, so the generator's ground
+## point lands on GROUND_Y. The anchor is the manifest's originY -- documented
+## upstream as "the ground point below the root" -- NOT the frame bottom: the
+## shared crop extends below the standing feet (the Down clip's lying pose
+## widens the union), so frame-bottom anchoring floats the feet by whatever
+## empty rows the crop happens to have. Measured across the shipped roster:
+## 16-32 on-screen px, varying per creature, so two combatants did not even
+## float by the same amount. Falls back to the frame bottom only when a
+## manifest carries no origin at all.
 static func ground_offset(dir: String, scale: int) -> float:
-	var h := float(SpriteFramesBuilder.manifest(dir).get("frameHeight", 1))
-	return GROUND_Y - h * float(scale) / 2.0
+	var m := SpriteFramesBuilder.manifest(dir)
+	var h := float(m.get("frameHeight", 1))
+	var origin_y := float(m.get("originY", h))
+	return GROUND_Y + float(scale) * (h / 2.0 - origin_y)
