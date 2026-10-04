@@ -52,19 +52,33 @@ never returns to zero.
 
 ## `Core/Motion/LeggedLocomotion.cs`
 
-- The leg IK target blends toward the hip as `CollapseWeight` rises.
+- The leg IK target blends toward the hip as `CollapseWeight` rises, and `FrontReach` /
+  `FrontLift` are suppressed while it does.
 
-### The trap worth reading before touching the legs
+### The traps worth reading before touching the legs
 
-`TuckTarget` rests a tucked foot **on the floor**. That is correct for a resting creature —
-legs folded under the body, feet still planted — and it is what the whole `RestStyle` set
-relies on. But it is wrong for a knockout: solved to the ground from a hip still above it,
-the leg comes out fully extended, and a fully extended leg reads on screen as *the creature
-is still standing on that leg*. Folding a collapsed leg to the floor does not look folded.
+Three separate things had to be right, and each one failed on its own first.
 
-So the collapsed leg has to fold **up toward the body** instead, which is why this needed
-its own weight rather than reusing `RestWeight`: the rest pose and the collapse pose agree
-about a folded leg and disagree completely about where the foot goes.
+**1. A tucked foot rests on the floor, and for a knockout that is wrong.** `TuckTarget`
+puts the foot on the ground. That is correct for a resting creature — legs folded under the
+body, feet still planted — and the whole `RestStyle` set depends on it. But solved to the
+ground from a hip still above it, the leg comes out fully extended, and a fully extended leg
+reads on screen as *the creature is still standing on that leg*. A collapsed leg has to fold
+**up toward the body**, which is why this needed its own weight rather than reusing
+`RestWeight`: the rest pose and the collapse pose agree about a folded leg and disagree
+completely about where the foot goes.
+
+**2. The target has to be authored along the body's own axis, not a world one.** The hip is
+already rolled by the time the limbs are solved (`ApplyBody` runs before `ApplyLimbs`), so a
+world-down offset points the legs sideways — or, as it did on the first attempt, straight up,
+because `BodyRoll` rotates local down to sideways and local `-Z` to world up. The offset is
+now rotated by the actual `p.BodyRoll`, so the legs follow the body onto its flank.
+
+**3. `FrontReach` and `FrontLift` re-extend the front legs afterwards.** Both apply only to
+`leg.Pair == 0` and both run *after* the collapse blend, so they undid the fold for exactly
+one pair of legs. This is the least obvious of the three, because the symptom — one front leg
+propping the torso up while the hind legs read fine — looks like a pose problem rather than
+an ordering one. Locomotion intent is meaningless once the creature is down.
 
 Two details that are easy to get wrong, and were:
 
