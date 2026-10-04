@@ -7,8 +7,10 @@ extends RefCounted
 ## the champion. Pure state + rules, no Godot scene types, so the whole season
 ## is headless-testable and replay-deterministic.
 ##
-## Opponent/stablemate generation is stubbed here with budget-scaled copies of
-## the player's stats; the seeded stat-budget generator replaces it in Phase 2.
+## Opponent/stablemate rosters come from OpponentGenerator (spec FR2/FR3),
+## seeded per battle attempt so retries face a fresh (but deterministic)
+## roster. The stablemate complements the player's temperament; the player's
+## personality system will feed the real temperament here later.
 
 const ARENA_WIDTH := 20.0
 const ARENA_HEIGHT := 10.0
@@ -16,6 +18,9 @@ const ARENA_HEIGHT := 10.0
 ## Retry seeds must differ from the initial attempt so a loss can never
 ## deterministically replay itself; spacing keeps rounds/attempt independent.
 const _ROUND_SEED_STRIDE := 1000
+## Offsets the opponent roster stream from the battle sim stream so the two
+## never share rng draws for the same attempt.
+const _OPPONENT_SEED_OFFSET := 17
 
 var raise: RaiseState
 var season_seed: int
@@ -51,11 +56,20 @@ func next_battle() -> BattleConfig:
 	if season_over:
 		return null
 	var team_size := config.get_team_size_for_round(round_index)
+	var player_stats := raise.effective_stats()
+	var rng := SeededRng.new(battle_seed() + _OPPONENT_SEED_OFFSET)
 	var team_a: Array[PetConfig] = [_player_config()]
 	if team_size == 2:
-		team_a.append(_stablemate_stub())
+		team_a.append(
+			OpponentGenerator.generate_stablemate(
+				rng, player_stats, BattleEnums.Temperament.BOLD, config, "%s Mate" % raise.name
+			)
+		)
 	return BattleConfig.new(
-		battle_seed(), ArenaBounds.new(ARENA_WIDTH, ARENA_HEIGHT), team_a, _opponent_stub(team_size)
+		battle_seed(),
+		ArenaBounds.new(ARENA_WIDTH, ARENA_HEIGHT),
+		team_a,
+		OpponentGenerator.generate_opponents(rng, round_index, player_stats, config)
 	)
 
 
@@ -84,35 +98,3 @@ func report_result(winner: BattleEnums.Team) -> bool:
 
 func _player_config() -> PetConfig:
 	return PetConfig.new(raise.name, raise.effective_stats())
-
-
-## Phase 2 replaces these stubs with the seeded stat-budget generator
-## (spec FR2/FR3). Stubs scale the player's HP/damage by the round's budget
-## factor so battles stay roughly fair while the generator lands.
-func _scaled_stats(factor: float) -> PetStats:
-	var stats := raise.effective_stats()
-	return PetStats.new(
-		stats.max_hp * factor,
-		stats.attack_damage * factor,
-		stats.attack_cooldown_ticks,
-		stats.move_speed,
-		stats.attack_range,
-		stats.armor,
-		stats.dodge_chance
-	)
-
-
-func _stablemate_stub() -> PetConfig:
-	return PetConfig.new("%s Mate" % raise.name, _scaled_stats(config.get_stablemate_tier_offset()))
-
-
-func _opponent_stub(count: int) -> Array[PetConfig]:
-	var opponents: Array[PetConfig] = []
-	for i in range(count):
-		opponents.append(
-			PetConfig.new(
-				"Round %d Challenger %d" % [round_index, i + 1],
-				_scaled_stats(config.get_budget_factor(round_index))
-			)
-		)
-	return opponents
