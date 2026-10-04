@@ -88,6 +88,8 @@ namespace PixelCreatures.Harness
                 DrawShadow = !opts.TryGetValue("shadow", out var s) || s != "0",
             };
             int upscale = Math.Max(1, ParseInt(opts, "upscale", 1));
+            // 0 = nearest (the pixel-art default), 1 = bilinear, 2 = bicubic. See Resample.
+            int smooth = Math.Max(0, ParseInt(opts, "smooth", 0));
 
             Console.WriteLine($"Baking '{genome.Name}' ({model.Genome.FamilyId}) -> {outDir}");
             Console.WriteLine($"  clips={string.Join(",", sheet.Clips)} dirs={string.Join(",", sheet.Directions)} fps={sheet.Fps} upscale={upscale}");
@@ -120,7 +122,7 @@ namespace PixelCreatures.Harness
                 int pw = w, ph = h;
                 if (upscale > 1)
                 {
-                    rgba = PngEncoder.Upscale(rgba, w, h, upscale);
+                    rgba = smooth > 0 ? Resample(rgba, w, h, upscale, smooth) : PngEncoder.Upscale(rgba, w, h, upscale);
                     pw = w * upscale;
                     ph = h * upscale;
                 }
@@ -254,7 +256,124 @@ namespace PixelCreatures.Harness
             return d;
         }
 
-        private static int ParseInt(Dictionary<string, string> o, string key, int fallback)
+        /// <summary>
+/// Smooth magnification of a finished page, as an alternative to the nearest-neighbour
+/// upscale the generator ships. This exists because "less pixel art" was asked for and the
+/// renderer offers no edge softening at all: the rasteriser keeps a binary inside/outside
+/// array per pixel, there is no anti-aliasing, supersampling or dithering anywhere in Core,
+/// and one world unit is hard-wired to one pixel. Magnifying smoothly is NOT the same as
+/// rendering at higher resolution -- it interpolates what is already there and cannot
+/// recover detail. Expect softer and less crisp, not higher fidelity. Real anti-aliasing
+/// needs an RGBA intermediate rendered oversize and dithered back to a palette, which is a
+/// much larger change than this spike.
+/// </summary>
+/// <param name="mode">1 = bilinear, 2 = Catmull-Rom bicubic.</param>
+private static byte[] Resample(byte[] src, int w, int h, int factor, int mode)
+{
+    int w2 = w * factor, h2 = h * factor;
+
+    // Premultiply before filtering. The background is fully transparent but still carries
+    // an RGB value, so filtering the colour channels independently would drag that dead
+    // colour into every visible edge and ring the silhouette. Multiplying by alpha first
+    // makes transparent pixels contribute nothing but their alpha.
+    var pm = new float[src.Length];
+    for (int i = 0; i < src.Length; i += 4)
+    {
+        float a = src[i + 3] / 255f;
+        pm[i] = src[i] * a;
+        pm[i + 1] = src[i + 1] * a;
+        pm[i + 2] = src[i + 2] * a;
+        pm[i + 3] = src[i + 3];
+    }
+
+    var dst = new byte[w2 * h2 * 4];
+    for (int y = 0; y < h2; y++)
+    {
+        // Map destination pixel centre back into source space. The half-pixel offset keeps
+        // an integer upscale symmetric about each source pixel rather than half a pixel off.
+        float sy = (y + 0.5f) / factor - 0.5f;
+        for (int x = 0; x < w2; x++)
+        {
+            float sx = (x + 0.5f) / factor - 0.5f;
+            int di = (y * w2 + x) * 4;
+
+            if (mode == 1)
+            {
+                int x0 = (int)MathF.Floor(sx), y0 = (int)MathF.Floor(sy);
+                float fx = sx - x0, fy = sy - y0;
+                for (int c = 0; c < 4; c++)
+                {
+                    float v =
+                        Tap(pm, w, h, x0, y0, c) * (1 - fx) * (1 - fy) +
+                        Tap(pm, w, h, x0 + 1, y0, c) * fx * (1 - fy) +
+                        Tap(pm, w, h, x0, y0 + 1, c) * (1 - fx) * fy +
+                        Tap(pm, w, h, x0 + 1, y0 + 1, c) * fx * fy;
+                    dst[di + c] = (byte)Math.Clamp(v, 0f, 255f);
+                }
+            }
+            else
+            {
+                int x0 = (int)MathF.Floor(sx), y0 = (int)MathF.Floor(sy);
+                float fx = sx - x0, fy = sy - y0;
+                for (int c = 0; c < 4; c++)
+                {
+                    float v = 0f;
+                    for (int j = -1; j <= 2; j++)
+                    {
+                        float wy = Cubic(fy - j);
+                        for (int i = -1; i <= 2; i++)
+                        {
+                            v += Tap(pm, w, h, x0 + i, y0 + j, c) * Cubic(fx - i) * wy;
+                        }
+                    }
+                    dst[di + c] = (byte)Math.Clamp(v, 0f, 255f);
+                }
+            }
+        }
+    }
+
+    // Undo the premultiply so the PNG carries straight alpha again. Where alpha collapsed
+    // to zero the colour is undefined, so it is pinned to zero rather than divided by it.
+    for (int i = 0; i < dst.Length; i += 4)
+    {
+        float a = dst[i + 3];
+        if (a <= 0.5f)
+        {
+            dst[i] = dst[i + 1] = dst[i + 2] = 0;
+        }
+        else
+        {
+            float f = 255f / a;
+            dst[i] = (byte)Math.Clamp(dst[i] * f, 0f, 255f);
+            dst[i + 1] = (byte)Math.Clamp(dst[i + 1] * f, 0f, 255f);
+            dst[i + 2] = (byte)Math.Clamp(dst[i + 2] * f, 0f, 255f);
+        }
+    }
+    return dst;
+}
+
+/// <summary>Clamped source fetch of one premultiplied channel.</summary>
+private static float Tap(float[] pm, int w, int h, int x, int y, int c)
+{
+    x = Math.Clamp(x, 0, w - 1);
+    y = Math.Clamp(y, 0, h - 1);
+    return pm[(y * w + x) * 4 + c];
+}
+
+/// <summary>
+/// Cubic convolution kernel on the distance from the sample centre. The four weights sum
+/// to 1 across the taps, which is what keeps the result free of brightness shifts. Written
+/// against absolute distance so it handles taps on either side of the centre.
+/// </summary>
+private static float Cubic(float d)
+{
+    d = MathF.Abs(d);
+    if (d < 1f) return (1.5f * d * d * d) - (2.5f * d * d) + 1f;
+    if (d < 2f) return (-0.5f * d * d * d) + (2.5f * d * d) - (4f * d) + 2f;
+    return 0f;
+}
+
+private static int ParseInt(Dictionary<string, string> o, string key, int fallback)
             => o.TryGetValue(key, out var v) ? int.Parse(v, CultureInfo.InvariantCulture) : fallback;
 
         private static List<int> ParseInts(string s)

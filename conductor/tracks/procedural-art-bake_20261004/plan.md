@@ -256,6 +256,21 @@ player of the game wants to art-direct by hand later.
   legs.thickness=0.45,tail.length=0.03,tail.thickness=0.5,mass=0.5`.
   Those read as stocky, blunt-faced, small mammals rather than foxes. Seeds 707,
   1111, 1818 and 1616 are the strongest bases.
+- **Smooth magnification was tried and rejected.** The generator offers no edge softening
+  at all: the rasteriser keeps a binary inside/outside array per pixel, there is no
+  anti-aliasing, supersampling or dithering anywhere in Core, `Quality` only gates which
+  primitives draw rather than edge softness, and the projection hard-wires one world unit
+  to one pixel. So `Bake.cs` grew a `smooth=` option (1 bilinear, 2 bicubic, both with
+  correct premultiplied-alpha handling) alongside the shipped nearest-neighbour upscale.
+  Baked the same creature all three ways: **nearest is clearly the best.** Bilinear is
+  mushy and loses the eye, teeth and ear; bicubic is softer still. Page size is the tell
+  too: 13 KB nearest, 47 KB bilinear, 101 KB bicubic, the extra weight being gradients
+  where nearest had flat blocks. Godot's default *linear* texture filtering would add a
+  further softening layer on top of either. This does not produce "less pixel art", it
+  produces blurry pixel art that reads as a rendering bug. **Bake nearest.** The only
+  route to genuinely softer edges is rendering oversize to RGBA and dithering back to a
+  palette, which disturbs the palette-index invariant the pipeline relies on and is a much
+  larger piece of work than this spike.
 - Seed-only curation is a weak lever on its own: 28 swept seeds gave real variety
   but nothing species-specific. Genes beat seeds for identity.
 - **Colour is `color.hue` in DEGREES**, not 0-1, and the OKLCH palette makes hue 28 a
