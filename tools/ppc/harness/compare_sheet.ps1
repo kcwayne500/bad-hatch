@@ -29,7 +29,11 @@ Add-Type -AssemblyName System.Drawing
 $tiles = @()
 foreach ($r in $Row) {
     foreach ($pair in $r.Split(',')) {
-        $label, $dir = $pair.Split('=')
+        # Split on the LAST '=', so a label may itself contain one. "B saturation=0.05=DIR"
+        # previously split into three parts and resolved the directory to "0.05".
+        $i = $pair.LastIndexOf('=')
+        $label = $pair.Substring(0, $i)
+        $dir = $pair.Substring($i + 1)
         $manifest = Get-Content (Join-Path $dir 'manifest.json') -Raw | ConvertFrom-Json
         $first = $manifest.clips[0].frames[0]
         $tiles += [pscustomobject]@{

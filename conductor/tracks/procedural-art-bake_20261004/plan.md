@@ -258,6 +258,13 @@ player of the game wants to art-direct by hand later.
   1111, 1818 and 1616 are the strongest bases.
 - Seed-only curation is a weak lever on its own: 28 swept seeds gave real variety
   but nothing species-specific. Genes beat seeds for identity.
+- **Colour is `color.hue` in DEGREES**, not 0-1, and the OKLCH palette makes hue 28 a
+  dusty rose rather than a rust red. Setting `color.saturation` to 0.62 versus 0.34
+  barely registers at these sprite sizes, but 0.05 visibly greys a creature out. Two
+  passes of "muting" the palette therefore looked like no-ops; comparing page hashes
+  confirmed the genes were applied and the pixels did differ. Conclusion: **hue
+  separates creatures, saturation barely shows at 44-54px.** Branches get distinct
+  hues; saturation is left near its default rather than fought over.
 
 **Decision: evolution renders as an ADDITION to the juvenile, not a redesign.**
 Each branch genome is the juvenile genome with only its own genes overridden, so
