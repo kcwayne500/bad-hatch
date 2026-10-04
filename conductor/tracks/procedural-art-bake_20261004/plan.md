@@ -427,20 +427,34 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
 
 ## Phase 6 — In-Game Wiring
 
-- [ ] Task: Failing tests — species and branch art resolution
-  - [ ] Fox juvenile resolves to fox juvenile art; fox evolved resolves to its
+- [x] Task: Failing tests — species and branch art resolution `[65a5a94]`
+  - [x] Fox juvenile resolves to fox juvenile art; fox evolved resolves to its
         branch art
-  - [ ] Hamster juvenile and all three hamster branches resolve correctly
-  - [ ] The displayed sprite changes when `has_evolved()` flips
-  - [ ] Confirm red for the right reason
-- [ ] Task: Replace the hardcoded player-art constant with a lookup
-  - [ ] Resolve from `raise.species` and `raise.evolution_branch`
-  - [ ] Opponent art paths are untouched
-- [ ] Task: In-engine nearest-neighbour scaling
-  - [ ] `Sprite2D` scale is `640 / native` with `TEXTURE_FILTER_NEAREST`
-  - [ ] Confirm a baked creature occupies the same on-screen footprint as the
-        current 640×640 art — no arena layout shift
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+  - [x] Hamster juvenile and all three hamster branches resolve correctly
+  - [x] The displayed sprite changes when `has_evolved()` flips — covered at
+        the directory level (`player_dir` NONE vs each branch), not by
+        comparing SpriteFrames objects; the directory IS the sprite choice, so
+        a directory assertion pins everything downstream of it
+  - [x] Confirm red for the right reason — `Unable to load suite script`
+        (PetArt did not exist), then two `:=` inference failures fixed
+- [x] Task: Replace the hardcoded player-art constant with a lookup `[65a5a94]`
+  - [x] Resolve from `raise.species` and `raise.evolution_branch`
+  - [x] Opponent art paths are untouched — resolved by name via `PetArt`,
+        replacing the by-index `OPPONENT_ART` array with the sim's own names
+- [x] Task: In-engine nearest-neighbour scaling `[65a5a94]`
+  - [x] `Sprite2D` scale with `TEXTURE_FILTER_NEAREST` — scale is per SPECIES
+        (derived from the juvenile's manifest frame height), not per creature;
+        a branch that grew keeps the species scale so its growth is visible
+  - [x] DEVIATION, recorded: the plan said `640 / native`, but that figure was
+        written before the arena layout was measured. The battle host is 560
+        tall with HP bars at y=120 and two static sprites 640 px apart, so the
+        target on-screen height is 240 — a 640-tall creature overflows the
+        arena and collides the combatants. The requirement this actually
+        serves, "no arena layout shift", is met by grounding: every sprite is
+        offset so its feet sit on one shared ground line (GROUND_Y 460),
+        computed from the creature's OWN frame height at the shared species
+        scale
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[65a5a94]`
 
 ## Phase 7 — Acceptance & Track Close
 
