@@ -45,3 +45,7 @@ tools/ppc/.inspect/
 
 # Test report from the PPC core harness run at the repo root
 /reports/
+
+# Dead ComfyUI creature art, kept on disk only (no backup exists yet).
+# Pending a real backup elsewhere before it is safe to delete.
+_attic/

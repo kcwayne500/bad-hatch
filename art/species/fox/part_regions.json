@@ -1,9 +1,0 @@
-{
-  "_comment": "Fox (quadruped) part regions: head incl ears+muzzle; torso; 4 legs as 2 rect unions (front pair x430-510, back pair x180-330); bushy tail upper-left. Overlaps for deformation-safe rig margins.",
-  "parts": {
-    "head": { "polygon": [[450, 210], [475, 130], [560, 135], [595, 205], [660, 290], [655, 355], [640, 385], [555, 395], [495, 380], [445, 340]] },
-    "body": { "polygon": [[230, 400], [440, 385], [560, 380], [565, 540], [545, 700], [505, 890], [300, 905], [185, 700], [175, 555], [195, 430]] },
-    "legs": { "rects": [[425, 555, 515, 915], [175, 615, 335, 915]] },
-    "tail": { "polygon": [[25, 250], [115, 168], [205, 180], [235, 300], [235, 425], [120, 435], [30, 380]] }
-  }
-}
