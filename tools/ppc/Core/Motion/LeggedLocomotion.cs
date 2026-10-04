@@ -360,8 +360,16 @@ namespace PixelCreatures.Core.Motion
                 // folds up toward the body instead.
                 if (ctx.CollapseWeight > 0)
                 {
-                    Vec3 limp = hip + new Vec3(-leg.TotalLength * 0.15, -leg.TotalLength * 0.3,
-                        leg.Side * leg.TotalLength * 0.2);
+                    // Creature-local, NOT world: the body is rolled onto its flank by the time
+                    // this lands, so aiming the legs along a world axis points them sideways --
+                    // or, as it did, straight up, because BodyRoll rotates local down to
+                    // sideways and local -Z to world up. Folding toward the body's own underside
+                    // in local space is what makes the roll carry the legs down with it.
+                    //
+                    // Straight down the hip's own axis, with no leg.Side term: every limb has to
+                    // go to the same flank, and splaying them left and right is what leaves a
+                    // sprawled silhouette instead of one lying flat.
+                    Vec3 limp = hip + new Vec3(-leg.TotalLength * 0.1, -leg.TotalLength * 0.42, 0);
                     target = Vec3.Lerp(target, limp, ctx.CollapseWeight);
                 }
                 if (p.FrontReach != 0 && leg.Pair == 0)
