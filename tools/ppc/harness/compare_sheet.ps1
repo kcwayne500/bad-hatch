@@ -20,7 +20,10 @@ param(
     [Parameter(Mandatory = $true)][string[]]$Row,
     [string]$Out = "compare.png",
     [int]$CellH = 150,
-    [int]$LabelH = 18
+    [int]$LabelH = 18,
+    # 1 = one specimen per row (default). >1 lays the tiles out as a grid so two
+    # species can be compared at the same evolution stage.
+    [int]$Cols = 1
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,11 +52,24 @@ foreach ($r in $Row) {
 
 # Common height across the whole sheet so bulk is judged by shape, not by area.
 # Every specimen is scaled to this height regardless of its native size: these
-# sprites are 44-72px tall, which is unreadable at 1:1.
+# sprites are 44-72px tall, which is unreadable at 1:1. Equalising height is also
+# what the game will do -- each creature gets its own integer scale chosen to land
+# near 640px on screen -- so this is the in-game framing, not a convenience.
 $targetH = $CellH
 $widths = @($tiles | ForEach-Object { [int]($_.W * ($targetH / $_.H)) })
-$sheetW = [int](($widths | Measure-Object -Maximum).Maximum)
-$sheetH = [int]($targetH * $tiles.Count + $LabelH * $tiles.Count)
+
+# With -Cols the tiles are laid out in a grid, which is how you compare species
+# against each other at the SAME evolution stage. Column widths are sized per
+# column rather than uniformly, so a tall narrow species does not force a wide gap.
+$colW = @()
+for ($c = 0; $c -lt $Cols; $c++) {
+    $inCol = @(for ($i = $c; $i -lt $tiles.Count; $i += $Cols) { $widths[$i] })
+    $colW += [int](($inCol | Measure-Object -Maximum).Maximum) + 12
+}
+$sheetW = 0
+foreach ($w in $colW) { $sheetW += $w }
+$rows = [int][Math]::Ceiling($tiles.Count / $Cols)
+$sheetH = [int]($targetH * $rows + $LabelH * $rows)
 
 $sheet = [System.Drawing.Bitmap]::new($sheetW, $sheetH)
 $g = [System.Drawing.Graphics]::FromImage($sheet)
@@ -66,10 +82,17 @@ $brush = [System.Drawing.Brushes]::Gainsboro
 for ($i = 0; $i -lt $tiles.Count; $i++) {
     $t = $tiles[$i]
     $img = [System.Drawing.Image]::FromFile($t.Path)
-    $w = [int]($t.W * ($targetH / $t.H))
-    $g.DrawImage($img, [System.Drawing.Rectangle]::new(0, [int]($i * ($targetH + $LabelH)), $w, $targetH),
+    # PowerShell variable names are case-insensitive, so these must NOT be $row or
+    # $col: both would alias the $Row parameter holding the label list, and the loop
+    # arithmetic would silently multiply against eight strings.
+    $gridCol = $i % $Cols
+    $gridRow = [int]($i / $Cols)
+    $x = 0
+    for ($k = 0; $k -lt $gridCol; $k++) { $x += $colW[$k] }
+    $y = $gridRow * ($targetH + $LabelH)
+    $g.DrawImage($img, [System.Drawing.Rectangle]::new($x, $y, [int]($widths[$i]), $targetH),
         $t.X, $t.Y, $t.W, $t.H, [System.Drawing.GraphicsUnit]::Pixel)
-    $g.DrawString("$($t.Label)  ($($t.W)x$($t.H))", $font, $brush, [float]4, [float]($i * ($targetH + $LabelH) + $targetH + 2))
+    $g.DrawString("$($t.Label)  ($($t.W)x$($t.H))", $font, $brush, [float]($x + 4), [float]($y + $targetH + 2))
     $img.Dispose()
 }
 
