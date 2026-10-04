@@ -502,3 +502,7 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
         game
 - [x] Task: Update `metadata.json`, `tracks.md`, and write the close-out note `[38cfd0d]`
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[38cfd0d]`
+
+## Phase: Review Fixes
+
+- [x] Task: Apply review suggestions [5a4a0e5] (HIGH: anchor the generator ground point, not the frame bottom -- measured 16-32px floats, up to 16px combatant misalignment, now 0 across all 11; LOW findings noted, PpcQuadruped fixture and dotnet section left as-is)
