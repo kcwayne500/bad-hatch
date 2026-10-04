@@ -70,6 +70,23 @@ build product.
 from `raise.species` and `raise.evolution_branch` instead of the hardcoded
 `PLAYER_ART` constant. Juvenile art before `has_evolved()`, branch art after.
 
+> **Decision: the ladder is NOT gated on evolution.** The player may fight before
+> their pet evolves, and does so in juvenile art. This is what makes the two
+> juvenile art sets worth baking.
+>
+> The alternative was to refuse `begin_battle()` until `has_evolved()`, which
+> would have saved 2 of the 8 art sets and closed the degenerate "skip the raising"
+> line. Rejected: early fights are a legitimate build choice, and the player is
+> better served by being allowed to rush and live with it than by a gate.
+>
+> Two consequences accepted knowingly:
+> 1. The slice is completable without ever evolving, so the diet system is
+>    optional rather than load-bearing. A cheap non-art mitigation exists if that
+>    proves wrong — require one evolved fight before the slice counts as complete —
+>    and it is deliberately not built now.
+> 2. An unevolved pet fights at base stats: `effective_stats()` applies branch
+>    modifiers only once `has_evolved()` is true.
+
 **FR7 — In-engine scaling.** Native-resolution atlases are displayed at 640×640 by
 scaling `Sprite2D` by `640 / native` with `TEXTURE_FILTER_NEAREST`. Committed art
 stays small and no atlas page approaches Godot's 16,384 texture limit.
