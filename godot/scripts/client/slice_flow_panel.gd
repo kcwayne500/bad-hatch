@@ -7,12 +7,10 @@ extends Control
 ## headless tests.
 
 const BATTLE_SCENE := "res://scenes/battle.tscn"
-const PLAYER_ART := "res://art/Hamster"
 ## The player is drawn as a hamster, so it must also raise as one: naming it a
 ## fox evolution ("Feral Fox") while a hamster sprite stands in the arena reads
 ## as a bug to the player.
 const PLAYER_SPECIES := PetConfig.Species.HAMSTER
-const OPPONENT_ART := ["res://art/Hamster", "res://art/FoxFrost", "res://art/FoxChampion"]
 
 # Longest single playback step. A hitch (first frame, GC, alt-tab) must not
 # dump the whole command stream into one frame — following the fight at 1x is
@@ -207,9 +205,17 @@ func begin_battle() -> void:
 	var packed := load(BATTLE_SCENE) as PackedScene
 	battle = packed.instantiate() as BattleController
 	_battle_host.add_child(battle)
-	var player_frames := SpriteFramesBuilder.build(PLAYER_ART)
-	var opponent_dir: String = OPPONENT_ART[flow.battle_index]
-	battle.setup(player_frames, SpriteFramesBuilder.build(opponent_dir), flow.next_battle())
+	var player_dir := PetArt.player_dir(flow.raise.species, flow.raise.evolution_branch)
+	var player_scale := PetArt.species_scale(flow.raise.species)
+	var opponent_dir := PetArt.ROOT + flow.opponent_name
+	var opponent_scale := PetArt.species_scale(PetArt.opponent_species(flow.opponent_name))
+	battle.setup(
+		SpriteFramesBuilder.build(player_dir),
+		SpriteFramesBuilder.build(opponent_dir),
+		flow.next_battle()
+	)
+	battle.dress("Player", player_dir, player_scale)
+	battle.dress("Enemy", opponent_dir, opponent_scale)
 	battle.log_label = battle_log_text
 	form_text.text = _form_summary()
 	_reported = false

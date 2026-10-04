@@ -80,6 +80,19 @@ func setup(player_frames: SpriteFrames, enemy_frames: SpriteFrames, config: Batt
 	)
 
 
+## Pixel-art presentation for one side: nearest filtering (Godot's default is
+## linear, which blurs small upscaled art into mush), the species' integer
+## scale, and the sprite raised so its feet sit on the shared ground line. Safe
+## to call any time after setup; nothing renders until advance().
+func dress(side: String, dir: String, scale: int) -> void:
+	var sprite := get_node(side) as AnimatedSprite2D
+	if sprite == null:
+		return
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.scale = Vector2(scale, scale)
+	sprite.position.y = PetArt.ground_offset(dir, scale)
+
+
 func _apply(command) -> void:
 	if command is BattleDirector.PlayAnimCommand:
 		_play_anim(command.pet, command.anim)

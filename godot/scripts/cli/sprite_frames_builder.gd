@@ -18,6 +18,12 @@ const STATES := ["idle", "walk", "attack", "hurt", "ko"]
 const DEFAULT_FPS := 24.0
 
 
+## The parsed manifest for an art directory, or {} when there is none. Public so
+## callers can read frame geometry and the baked scale without re-parsing JSON.
+static func manifest(species_dir: String) -> Dictionary:
+	return _read_manifest(species_dir + "/manifest.json")
+
+
 static func build(species_dir: String) -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	if not DirAccess.dir_exists_absolute(species_dir):

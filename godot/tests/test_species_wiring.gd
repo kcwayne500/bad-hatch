@@ -74,7 +74,9 @@ func test_panel_start_game_raises_a_hamster_matching_its_own_art() -> void:
 	panel.start_game("Rusty")
 	assert_eq(panel.flow.raise.species, PetConfig.Species.HAMSTER)
 	assert_true(
-		SliceFlowPanel.PLAYER_ART.ends_with("Hamster"),
+		PetArt.player_dir(PetConfig.Species.HAMSTER, EvolutionBranch.Branch.NONE).contains(
+			"Hamster"
+		),
 		"the player sprite is a hamster, so the pet must be a hamster"
 	)
 
