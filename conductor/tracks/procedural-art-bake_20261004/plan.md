@@ -333,7 +333,23 @@ decided per species at wiring time (Phase 6), where scale is applied in-engine.
   - [x] Reads as its species at arena distance
   - [x] The three branches of a species are mutually distinguishable by silhouette
   - [x] Scale is consistent across the roster
-  - [ ] Named human sign-off recorded in the track
+  - [x] Named human sign-off recorded in the track
+
+### ART DIRECTION DECISION (2026-10-05, user)
+
+The game's art direction is **pixel art**, replacing the "premium painterly" look.
+This resolves the two open judgement items above and removes the sign-off blocker:
+the procedural creatures are no longer a style clash to be tolerated, they are the
+style. Consequence for this track: **the roster as baked is signed off.**
+
+One open item this creates for Phase 6, recorded because it is a spec-level
+question and not a Phase 6 detail: the ladder opponents (Nibbles, Frost,
+Champion) are still the painterly ComfyUI art and the spec currently says
+opponents keep it. With the direction now pixel art that inverts the clash rather
+than removing it -- the player's pet reads one way and the thing it fights reads
+another. Deciding whether opponents also move to procedural creatures belongs to
+the roster, not to the wiring, and is deferred until the player's pet is actually
+in-game to judge against.
 
 ### Scale is decided per SPECIES, not per creature
 
