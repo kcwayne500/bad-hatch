@@ -237,8 +237,14 @@ namespace PixelCreatures.Core.Motion
             _action.Step(dt);
             _hit.Step(ctx, dt);
             _idle.Step(ctx, dt);
-            ctx.RestWeight = _rest.Progress;
+            // A collapsed creature is as immobile as a resting one, so it has to carry that
+            // weight into locomotion. Foot planting is driven off RestWeight, and a knockdown
+            // used to leave it at zero -- which meant the legs stayed IK'd to the ground the
+            // creature had just fallen off, so one leg kept standing while the body went over.
+            // The rest *pose* is unaffected: RestPlayer evaluates from its own Progress.
+            ctx.RestWeight = Math.Max(_rest.Progress, _collapse.Progress);
             ctx.RestExiting = _rest.Exiting;
+            ctx.CollapseWeight = _collapse.Progress;
             ctx.ActionWeight = _action.Envelope;
             if (_pendingAction && _rest.Progress <= 0.001)
             {

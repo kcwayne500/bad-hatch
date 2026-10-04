@@ -353,6 +353,17 @@ namespace PixelCreatures.Core.Motion
                     target = target + new Vec3(0, DMath.Clamp(offset, -leg.TotalLength * 0.35, leg.TotalLength * 0.35), 0);
                 }
                 if (tuck > 0) target = Vec3.Lerp(footC, TuckTarget(leg, hip), tuck);
+                // TuckTarget rests the foot on the floor, which is correct for a creature that
+                // has settled down but wrong for one that has been knocked out: solved to the
+                // ground from a hip that is still above it, the leg ends up fully extended and
+                // reads as still standing while the rest of the body is on its side. A limp leg
+                // folds up toward the body instead.
+                if (ctx.CollapseWeight > 0)
+                {
+                    Vec3 limp = hip + new Vec3(-leg.TotalLength * 0.15, -leg.TotalLength * 0.3,
+                        leg.Side * leg.TotalLength * 0.2);
+                    target = Vec3.Lerp(target, limp, ctx.CollapseWeight);
+                }
                 if (p.FrontReach != 0 && leg.Pair == 0)
                     target = target + new Vec3(p.FrontReach * _legLen, Math.Max(0, p.FrontReach) * _legLen * 0.35, 0);
                 double lift = leg.Pair == 0 ? DMath.Clamp(p.FrontLift, 0, 1.2) : 0;

@@ -52,6 +52,15 @@ namespace PixelCreatures.Core.Motion
         /// <summary>0..1 how far the creature is into its rest pose.</summary>
         public double RestWeight;
         public bool RestExiting;
+
+        /// <summary>
+        /// How far gone a knocked-out creature is, 0 upright to 1 collapsed. Separate from
+        /// RestWeight because the two need different legs: a resting creature folds its legs
+        /// under it with the feet still on the floor, whereas a limp one draws them up toward
+        /// the body. Folding a collapsed leg to the floor leaves it fully extended, which reads
+        /// on screen as the creature still standing on that leg.
+        /// </summary>
+        public double CollapseWeight;
         /// <summary>Action envelope 0..1 (locomotion is damped while acting).</summary>
         public double ActionWeight;
         /// <summary>Root altitude (flight, jumps, swimming offset).</summary>
