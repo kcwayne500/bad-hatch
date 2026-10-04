@@ -42,7 +42,29 @@ never returns to zero.
 ## `Core/Motion/CreatureMotor.cs`
 
 - **`KnockDown()`, `Downed`, `CollapseProgress`**, and the player stepped and evaluated
-  alongside `_rest`.
+  alongside `_rest`. `ctx.RestWeight` folds in the collapse progress, because a creature
+  that is down is as immobile as one that is resting and locomotion has to see that.
+
+## `Core/Motion/MotorContext.cs`
+
+- **`CollapseWeight`** — how far gone a knocked-out creature is. Added because collapsing
+  and resting need *different* legs, which is the trap below.
+
+## `Core/Motion/LeggedLocomotion.cs`
+
+- The leg IK target blends toward the hip as `CollapseWeight` rises.
+
+### The trap worth reading before touching the legs
+
+`TuckTarget` rests a tucked foot **on the floor**. That is correct for a resting creature —
+legs folded under the body, feet still planted — and it is what the whole `RestStyle` set
+relies on. But it is wrong for a knockout: solved to the ground from a hip still above it,
+the leg comes out fully extended, and a fully extended leg reads on screen as *the creature
+is still standing on that leg*. Folding a collapsed leg to the floor does not look folded.
+
+So the collapsed leg has to fold **up toward the body** instead, which is why this needed
+its own weight rather than reusing `RestWeight`: the rest pose and the collapse pose agree
+about a folded leg and disagree completely about where the foot goes.
 
 Two details that are easy to get wrong, and were:
 
@@ -63,12 +85,14 @@ enum is back to upstream.
 
 ## Verifying that nothing else drifted
 
-Compare against a clean checkout of the pinned commit. Exactly three files should differ:
+Compare against a clean checkout of the pinned commit. Exactly five files should differ:
 
 ```
 Export/SpritesheetExporter.cs
 Motion/Behaviors.cs
 Motion/CreatureMotor.cs
+Motion/LeggedLocomotion.cs
+Motion/MotorContext.cs
 ```
 
 A fourth appearing means an upstream update was copied in without re-reading this file.
