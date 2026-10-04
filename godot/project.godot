@@ -17,6 +17,10 @@ run/main_scene="res://scenes/slice_flow.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[dotnet]
+
+project/assembly_name="Battle Pets"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

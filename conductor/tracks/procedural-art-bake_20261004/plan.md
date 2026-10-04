@@ -365,8 +365,12 @@ Difficulty now reads from silhouette: Nibbles 44x29 (small, soft, unmarked) is
 the weakest thing in the game; Frost 89x46 (pale, lean, long-legged) sits
 mid-ladder and its speed stat is visible in its proportions; Champion 99x56
 (dark, plated, heavy-browed) carries the armor 1.0 its stats promise. The whole
-roster is 269 KB. 245/245 tests pass -- the loader contract test iterates the
-art directory, so the new creatures were picked up without touching the test.
+roster is 269 KB. 245/245 tests pass. CORRECTION (2026-10-05): this section
+originally claimed the loader contract test iterates the art directory, so the
+new creatures were picked up without touching the test. That was wrong — the
+test's ROSTER was a hardcoded list of eight, and the three opponents were
+silently uncovered by every roster test until Phase 7 made the roster a
+directory walk.
 
 ### Scale is decided per SPECIES, not per creature
 
@@ -425,7 +429,7 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
   match the existing painterly ComfyUI art in the same scene. Human sign-off is
   deliberately still unticked.
 
-## Phase 6 — In-Game Wiring
+## Phase 6 — In-Game Wiring [checkpoint: 65a5a94]
 
 - [x] Task: Failing tests — species and branch art resolution `[65a5a94]`
   - [x] Fox juvenile resolves to fox juvenile art; fox evolved resolves to its
@@ -456,15 +460,45 @@ truth for the roster, so the art is regenerable rather than being a pile of PNGs
         scale
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[65a5a94]`
 
-## Phase 7 — Acceptance & Track Close
+## Phase 7 — Acceptance & Track Close [checkpoint: 3f0f8ea]
 
-- [ ] Task: Encode the spec's acceptance criteria as tests where they are automatable
-  - [ ] Criteria 1–4 and 6–7 as automated checks
-  - [ ] Criteria 3 and 5 via the CLI reproducibility and roster checks
-  - [ ] Criteria 8 and 9 confirmed by sign-off and the final gate
-- [ ] Task: Run the final gate
-  - [ ] Full suite passes, coverage ≥ 80%, lint and format clean
-  - [ ] CLI battle regression unchanged
-  - [ ] Confirm the ComfyUI art is untouched and still loads as a fallback
-- [ ] Task: Update `metadata.json`, `tracks.md`, and write the close-out note
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Encode the spec's acceptance criteria as tests where they are automatable `[3f0f8ea]`
+  - [x] AC1 generator builds — harness green, now **20/20** (spec said 17/17;
+        the count grew because the track added three export tests to the
+        harness — exceeding, not deviating)
+  - [x] AC2 KO exists and is distinct — `export.knockout_clip_is_distinct_from_rest`
+        and `export.knockout_clip_generalises_to_every_family`
+  - [x] AC3 bake is reproducible — `export.bake_is_byte_reproducible` (PNG
+        bytes, not RGBA) plus a confirmed byte-identical FoxFeral re-bake
+  - [x] AC4 atlas loading and compatibility — `test_sprite_frames_atlas.gd`,
+        `test_sprite_frames_baked.gd`, and every pre-existing loose-PNG test
+        green unmodified
+  - [x] AC5 roster complete — now enforced by the directory walk plus
+        `test_every_creature_directory_ships_its_bake_inputs_and_outputs`
+        (atlas page + manifest + committed genome JSON per creature). The
+        roster is **11** creatures, not the spec's 8: the three ladder
+        opponents were baked as procedural art by user decision, superseding
+        the spec's "opponents keep their ComfyUI sprites" line in Out of Scope
+  - [x] AC6 lookup and evolution — `test_pet_art.gd` (juvenile/branch
+        directories per species, opponent species map, directory-existence
+        guard)
+  - [x] AC7 no layout shift — automated half is `ground_offset` feet-on-ground
+        tests; the target height deviated from the plan's 640 to 240 with the
+        measured arena geometry recorded under Phase 6; the visual half is the
+        user's in-game sign-off
+  - [x] AC8 art signed off — per-creature checklist in this plan, human
+        sign-off given by the user in-game ("look good", 2026-10-05)
+  - [x] AC9 gate green — see the final gate below
+- [x] Task: Run the final gate `[3f0f8ea]`
+  - [x] Full suite passes: **253/253**, coverage **91.1% lines / 97.4%
+        branches**, lint and format clean, all coverage targets instrumented
+  - [x] CLI battle regression unchanged: melee-vs-ranged seed 42 still
+        `Winner: Team A`
+  - [x] Harness 20/20; vendored Core still 5 patched files of 60 per
+        `PATCHES.md`
+  - [x] Confirm the ComfyUI art is untouched and still loads as a fallback —
+        the loose-PNG loader path is unchanged and its original tests still
+        pass; the old art directories remain in the tree unreferenced by the
+        game
+- [x] Task: Update `metadata.json`, `tracks.md`, and write the close-out note `[3f0f8ea]`
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) `[3f0f8ea]`
