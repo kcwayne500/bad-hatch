@@ -95,7 +95,7 @@
   - RED: extend backdrop tests — hall mapped to late/championship rounds; mapping deterministic from config/round.
   - GREEN: generate hall art; wire stage→arena mapping (rounds 1–4 meadow, 5–7 hall or per config).
   - Verify: suite green; visual check; commit `feat(art): tournament hall parallax arena and stage mapping`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol.
 
 ## Phase 8: Final Verification & AC Sweep
