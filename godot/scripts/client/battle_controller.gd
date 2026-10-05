@@ -15,15 +15,27 @@ const KO_ANIM := "ko"
 # cap: an unresolved fight becomes a draw rather than replaying forever.
 const SIM_TICK_LIMIT := 1000
 
+# Screen mapping for the free-movement arena (spec FR4): sim-space x spans the
+# fighting strip, sim-space y reads as depth (smaller y = closer to camera).
+const SCREEN_LEFT := 200.0
+const SCREEN_RIGHT := 1080.0
+const SCREEN_FRONT := 430.0
+const SCREEN_BACK := 350.0
+
 var log_label: Label = null
 var finished := false
 var winner = null
+## The per-combatant HUD (name + HP rows + round indicator); null for the
+## legacy fixed-side path.
+var hud: BattleHud = null
 
 var _events: Array = []
 var _commands: Array = []
 var _playhead := 0.0
 var _cursor := 0
 var _sides := {}
+var _combatants: Array = []  # [{id, sprite: AnimatedSprite2D, world_pos, raise}]
+var _bounds: ArenaBounds = null
 
 
 ## Run the deterministic sim to completion and prepare the replay.
@@ -50,6 +62,107 @@ func register_sides_from_spawns(
 		if event is BattleEvents.SpawnedEvent:
 			_sides[event.pet.id] = views[index]
 			index += 1
+
+
+## Season path (spec FR7/AC8): one sprite + HUD row per spawned combatant
+## (team A first, matching world.gd placement), a round indicator, and
+## sprite travel driven by MoveCommands — the deterministic sim is a
+## free-movement arena, so the view must show pets actually moving.
+func setup_team(
+	frames_list: Array, config: BattleConfig, round_index: int, round_count: int = 7
+) -> void:
+	hud = get_node_or_null("Hud") as BattleHud
+	log_label = get_node_or_null("Log") as Label
+	begin(config)
+	_bounds = config.bounds
+	var frames_index := 0
+	var descriptors := []
+	for event in _events:
+		var spawned := event as BattleEvents.SpawnedEvent
+		if spawned == null:
+			continue
+		var pet := spawned.pet
+		var sprite := AnimatedSprite2D.new()
+		sprite.name = "Combatant%d" % pet.id
+		if frames_index < frames_list.size():
+			sprite.sprite_frames = frames_list[frames_index]
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(sprite)
+		(
+			_combatants
+			. append(
+				{
+					"id": pet.id,
+					"sprite": sprite,
+					"world_pos": pet.position,
+					"raise": 0.0,
+				}
+			)
+		)
+		_place_combatant(_combatants.back())
+		(
+			descriptors
+			. append(
+				{
+					"id": pet.id,
+					"name": pet.config.name,
+					"team": pet.team,
+					"max_hp": pet.config.stats.max_hp,
+				}
+			)
+		)
+		frames_index += 1
+	if hud != null:
+		hud.set_combatants(descriptors)
+		hud.set_round(round_index, round_count)
+
+
+## Pixel-art dressing for one combatant (see dress()): nearest filtering, the
+## species' integer scale, and a vertical raise so its feet sit on the mapped
+## ground point instead of the sprite centre.
+func dress_combatant(index: int, dir: String, scale: int) -> void:
+	if index >= _combatants.size():
+		return
+	var entry: Dictionary = _combatants[index]
+	var sprite: AnimatedSprite2D = entry["sprite"]
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.scale = Vector2(scale, scale)
+	entry["raise"] = PetArt.GROUND_Y - PetArt.ground_offset(dir, scale)
+	_place_combatant(entry)
+
+
+func _place_combatant(entry: Dictionary) -> void:
+	var screen := _world_to_screen(entry["world_pos"])
+	var sprite: AnimatedSprite2D = entry["sprite"]
+	sprite.position = Vector2(screen.x, screen.y - entry["raise"])
+	sprite.z_index = 100 - roundi(entry["world_pos"].y * 10.0)
+
+
+func _world_to_screen(pos: Vector2) -> Vector2:
+	var clamped := pos.clamp(Vector2.ZERO, Vector2(_bounds.width, _bounds.height))
+	return Vector2(
+		remap(clamped.x, 0.0, _bounds.width, SCREEN_LEFT, SCREEN_RIGHT),
+		remap(clamped.y, 0.0, _bounds.height, SCREEN_FRONT, SCREEN_BACK)
+	)
+
+
+## Test/inspection surface: number of spawned combatant sprites.
+func combatant_count() -> int:
+	return _combatants.size()
+
+
+## Test/inspection surface: current screen position of every combatant sprite,
+## in spawn order.
+func combatant_positions() -> Array:
+	var positions := []
+	for entry in _combatants:
+		positions.append((entry["sprite"] as AnimatedSprite2D).position)
+	return positions
+
+
+## Test/inspection surface: the round indicator text ("" when no HUD).
+func round_text() -> String:
+	return hud.round_text() if hud != null else ""
 
 
 ## Advance playback by the given wall-clock seconds.
@@ -101,6 +214,14 @@ func _apply(command) -> void:
 		if side.size() > 0 and command.max_hp > 0.0:
 			side[1].max_value = command.max_hp
 			side[1].value = command.hp
+		if hud != null:
+			hud.set_hp(command.pet, command.hp, command.max_hp)
+	elif command is BattleDirector.MoveCommand:
+		for entry in _combatants:
+			if entry["id"] == command.pet:
+				entry["world_pos"] = command.pos
+				_place_combatant(entry)
+				break
 	elif command is BattleDirector.LogCommand:
 		if log_label != null:
 			log_label.text = command.message
@@ -111,9 +232,9 @@ func _apply(command) -> void:
 
 func _play_anim(pet_id: int, anim: String) -> void:
 	var side: Array = _sides.get(pet_id, [])
-	if side.size() == 0:
+	var sprite: AnimatedSprite2D = side[0] if side.size() > 0 else _combatant_sprite(pet_id)
+	if sprite == null:
 		return
-	var sprite: AnimatedSprite2D = side[0]
 	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim):
 		return
 	# Loop semantics live in manifest.json (SpriteFramesBuilder applies them),
@@ -133,3 +254,10 @@ func _on_one_shot_finished(sprite: AnimatedSprite2D) -> void:
 	if sprite.animation == KO_ANIM:
 		return
 	sprite.play("idle")
+
+
+func _combatant_sprite(pet_id: int) -> AnimatedSprite2D:
+	for entry in _combatants:
+		if entry["id"] == pet_id:
+			return entry["sprite"]
+	return null

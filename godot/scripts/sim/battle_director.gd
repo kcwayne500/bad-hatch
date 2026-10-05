@@ -33,6 +33,19 @@ class HpCommand:
 		max_hp = max_hp_value
 
 
+## Move a pet's sprite to a world position (free-movement arena, spec FR4).
+## `pos` is the sim-space position; the view maps it to screen space.
+class MoveCommand:
+	var tick: int
+	var pet: int
+	var pos: Vector2
+
+	func _init(tick_value: int, pet_value: int, pos_value: Vector2) -> void:
+		tick = tick_value
+		pet = pet_value
+		pos = pos_value
+
+
 ## Append a log line.
 class LogCommand:
 	var tick: int
@@ -69,6 +82,7 @@ static func map(events: Array) -> Array:
 		var moved := event as BattleEvents.MovedEvent
 		if moved != null:
 			commands.append(PlayAnimCommand.new(event.tick, moved.pet_id, "walk"))
+			commands.append(MoveCommand.new(event.tick, moved.pet_id, moved.to_pos))
 			continue
 		var attacked := event as BattleEvents.AttackedEvent
 		if attacked != null:

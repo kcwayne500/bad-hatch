@@ -18,6 +18,8 @@ func _command_repr(command) -> String:
 		return "Hp:%d:%d:%s:%s" % [command.tick, command.pet, command.hp, command.max_hp]
 	if command is BattleDirector.LogCommand:
 		return "Log:%d:%s" % [command.tick, command.message]
+	if command is BattleDirector.MoveCommand:
+		return "Move:%d:%d:%s" % [command.tick, command.pet, command.pos]
 	if command is BattleDirector.BattleEndCommand:
 		var winner_key: String = "null"
 		if command.winner != null:
