@@ -10,6 +10,13 @@ extends RefCounted
 
 const PROJECTILE_SPEED := 5.0
 const TIMID_RETREAT_HP_FRACTION := 0.3
+## Uniform body radius for pet-vs-pet separation (FR4). Uniform until sprite
+## metrics exist; kept well below the default attack range so melee/ranged
+## equilibrium distances never trigger separation jitter.
+const BODY_RADIUS := 0.2
+## Relaxation passes for separation; more than enough for <= 4 combatants
+## (corner clamping can leave residual overlap that a later pass clears).
+const SEPARATION_PASSES := 4
 
 var tick := 0
 var events: Array = []
@@ -44,6 +51,7 @@ func step() -> void:
 		_move_pet(pet)
 		_try_attack(pet)
 		pet.ticks_since_last_attack += 1
+	resolve_collisions()
 	_advance_projectiles()
 	_resolve_kos()
 	_resolve_battle_end()
@@ -165,6 +173,54 @@ func select_target(pet: SimPet) -> SimPet:
 			best_score = score
 			best_id = enemy.id
 	return best
+
+
+## Deterministic pet-vs-pet collision separation (FR4): overlapping alive
+## pets are pushed apart symmetrically, pure math with no RNG draws so
+## replays stay byte-identical. Exactly coincident pets split along +x by
+## id order. Public despite internal use, mirroring the C# `internal`
+## SelectTarget exposed for tests.
+func resolve_collisions() -> void:
+	var alive: Array[SimPet] = []
+	for pet in pets:
+		if pet.is_alive:
+			alive.append(pet)
+	for _pass in range(SEPARATION_PASSES):
+		var any_overlap := false
+		for i in range(alive.size()):
+			for j in range(i + 1, alive.size()):
+				if _separate_pair(alive[i], alive[j]):
+					any_overlap = true
+		if not any_overlap:
+			return
+
+
+## Pushes an overlapping pair apart by half the overlap each; returns true
+## when the pair needed separation. Pushed positions clamp to arena bounds
+## and emit MovedEvents so replays and presentation stay exact.
+func _separate_pair(a: SimPet, b: SimPet) -> bool:
+	var offset: Vector2 = b.position - a.position
+	var dist := offset.length()
+	var min_dist := 2.0 * BODY_RADIUS
+	if dist >= min_dist:
+		return false
+	var dir := Vector2.RIGHT if dist < 1e-6 else offset * (1.0 / dist)
+	var push := (min_dist - dist) * 0.5
+	_apply_position(a, _clamp_position(a.position - dir * push))
+	_apply_position(b, _clamp_position(b.position + dir * push))
+	return true
+
+
+func _clamp_position(pos: Vector2) -> Vector2:
+	return Vector2(
+		clampf(pos.x, 0.0, _config.bounds.width), clampf(pos.y, 0.0, _config.bounds.height)
+	)
+
+
+func _apply_position(pet: SimPet, new_pos: Vector2) -> void:
+	if new_pos != pet.position:
+		events.append(BattleEvents.MovedEvent.new(tick, pet.id, pet.position, new_pos))
+		pet.position = new_pos
 
 
 ## Archetype movement (spec FR3): melee approaches until within attack
