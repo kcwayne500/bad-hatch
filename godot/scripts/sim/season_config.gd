@@ -15,12 +15,15 @@ const DEFAULT_ROUNDS := 7
 const DEFAULT_TEAM_FROM_ROUND := 5
 const DEFAULT_TEAM_SIZE := 2
 const DEFAULT_BUDGET_START := 0.85
-## Championship factor sits at parity: with the +-10% per-stat budget jitter
-## this plays as a genuine coin flip, while any factor above ~1.05 turns the
-## Championship parity: 1.07 empirically bisects to a ~50% champion rate
-## and a ~51% round-7 attempt win rate over 150-season batches (AC11;
-## re-tuned after the bird's-eye geometry pivot flattened the curve).
-const DEFAULT_BUDGET_END := 1.07
+## Early-pressure curve: the budget rises fast after round 1 (t^0.4) so a
+## pet that never raises starts losing around rounds 2-3 (do-nothing
+## champion rate ~10-20% over 150-season batches), while a raised pet
+## (training + diet evolution) rides above the knee — the anchor is BASE
+## stats, so raising is a real edge (spec FR2 amendment; AC11).
+const DEFAULT_BUDGET_END := 1.13
+## Exponent of the budget ramp: < 1 front-loads pressure into the early
+## rounds, 1.0 restores the plain linear ramp.
+const DEFAULT_BUDGET_POWER := 0.4
 ## Per-pet budget multiplier for team rounds (2v2): two opponents at factor f
 ## focus-fire a single target, so parity-per-pet plays far harder than a solo
 ## fight at the same factor. Empirically tuned via the season batch CLI so
@@ -35,6 +38,7 @@ var team_from_round: int = DEFAULT_TEAM_FROM_ROUND
 var team_size: int = DEFAULT_TEAM_SIZE
 var budget_start: float = DEFAULT_BUDGET_START
 var budget_end: float = DEFAULT_BUDGET_END
+var budget_power: float = DEFAULT_BUDGET_POWER
 var stablemate_tier_offset: float = DEFAULT_STABLEMATE_TIER_OFFSET
 var team_budget_multiplier: float = DEFAULT_TEAM_BUDGET_MULTIPLIER
 var reward_shapes: Array = []
@@ -76,6 +80,7 @@ static func from_dict(dict: Dictionary) -> SeasonConfig:
 	cfg.team_budget_multiplier = float(
 		budget.get("team_multiplier", DEFAULT_TEAM_BUDGET_MULTIPLIER)
 	)
+	cfg.budget_power = float(budget.get("power", DEFAULT_BUDGET_POWER))
 	var stablemate: Dictionary = dict.get("stablemate", {})
 	cfg.stablemate_tier_offset = float(
 		stablemate.get("tier_offset", DEFAULT_STABLEMATE_TIER_OFFSET)
@@ -96,6 +101,7 @@ func _is_valid() -> bool:
 		and team_from_round <= rounds
 		and team_size >= 1
 		and budget_end > budget_start
+		and budget_power > 0.0
 		and team_budget_multiplier > 0.0
 	)
 
@@ -120,7 +126,10 @@ func get_budget_factor(round_index: int) -> float:
 	if rounds <= 1:
 		return budget_start
 	var t := float(round_index - 1) / float(rounds - 1)
-	return budget_start + (budget_end - budget_start) * t
+	# Early-pressure curve (t^power, power < 1): the budget rises fast after
+	# round 1 so a pet that never raises starts losing around rounds 2-3,
+	# while a raised pet stays ahead of the knee (spec FR2 amendment).
+	return budget_start + (budget_end - budget_start) * pow(t, budget_power)
 
 
 func get_stablemate_tier_offset() -> float:
@@ -131,6 +140,12 @@ func get_stablemate_tier_offset() -> float:
 ## dynamics land team fights in the hard-but-fair band (AC11).
 func get_team_budget_multiplier() -> float:
 	return team_budget_multiplier
+
+
+## Exponent of the budget ramp (< 1 front-loads pressure, see
+## DEFAULT_BUDGET_END's docstring).
+func get_budget_power() -> float:
+	return budget_power
 
 
 func is_championship_round(round_index: int) -> bool:

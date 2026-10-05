@@ -32,16 +32,32 @@ func test_team_budget_multiplier_must_be_positive() -> void:
 	assert_null(SeasonConfig.from_dict({"stat_budget": {"team_multiplier": 0.0}}))
 
 
-func test_default_budget_factor_grows_from_0_85_to_1_07() -> void:
+func test_default_budget_factor_grows_from_0_85_to_1_13() -> void:
 	var cfg := SeasonConfig.from_dict({})
 	assert_almost_eq(cfg.get_budget_factor(1), 0.85, 0.0001)
-	assert_almost_eq(cfg.get_budget_factor(7), 1.07, 0.0001)
+	assert_almost_eq(cfg.get_budget_factor(7), 1.13, 0.0001)
 	# Monotonic increase across the bracket.
 	var prev: float = cfg.get_budget_factor(1)
 	for round_index in range(2, 8):
 		var factor: float = cfg.get_budget_factor(round_index)
 		assert_gt(factor, prev)
 		prev = factor
+
+
+func test_budget_curve_front_loads_pressure_into_the_early_rounds() -> void:
+	# power < 1 lifts the early rounds ABOVE the linear ramp: round 3 on the
+	# default curve sits well past the do-nothing coin-flip point (~1.0),
+	# which is what pushes unraised runs out around rounds 2-3 (AC11).
+	var cfg := SeasonConfig.from_dict({})
+	assert_gt(cfg.get_budget_factor(2), 0.93, "round 2 must already press")
+	assert_gt(cfg.get_budget_factor(3), 1.0, "round 3 must exceed base parity")
+	# Power 1.0 restores the plain linear ramp.
+	var linear := SeasonConfig.from_dict({"stat_budget": {"power": 1.0}})
+	assert_almost_eq(linear.get_budget_factor(2), 0.85 + 0.28 / 6.0, 0.0001)
+
+
+func test_budget_power_must_be_positive() -> void:
+	assert_null(SeasonConfig.from_dict({"stat_budget": {"power": 0.0}}))
 
 
 func test_explicit_config_overrides_defaults() -> void:

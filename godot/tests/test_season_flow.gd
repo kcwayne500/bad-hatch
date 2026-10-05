@@ -152,3 +152,19 @@ func test_opponents_stay_anchored_to_base_stats_when_the_pet_trains() -> void:
 		untrained_opponent.stats.max_hp,
 		"opponent hp must not scale with the player's training"
 	)
+
+
+func test_raising_creates_a_real_edge_over_the_late_bracket() -> void:
+	# The mirror of the anchoring test: a raised pet must sit comfortably
+	# ABOVE the round-7 budget copies of its own base stats (spec FR2).
+	var flow := _new_flow()
+	flow.round_index = 7
+	for _i in 4:
+		flow.raise.train()
+	var player: PetStats = flow.raise.effective_stats()
+	var budget_opponent: PetConfig = flow.next_battle().team_b[0]
+	assert_gt(
+		player.attack_damage,
+		budget_opponent.stats.attack_damage * 2.0,
+		"trained damage must more than double the round-7 budget copy"
+	)
