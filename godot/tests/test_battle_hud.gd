@@ -181,9 +181,13 @@ func test_engaged_sprites_never_overlap_on_screen() -> void:
 		if battle.finished:
 			break
 	var positions: Array = battle.combatant_positions()
+	var needed: float = (
+		battle.combatant_half_width(0) + battle.combatant_half_width(1)
+		+ BattleController.VISUAL_MARGIN
+	)
 	assert_true(
-		absf(positions[1].x - positions[0].x) >= BattleController.MIN_VISUAL_GAP - 0.001,
-		"two engaged pets must read as separate sprites, not one blob"
+		absf(positions[1].x - positions[0].x) >= needed - 0.001,
+		"two engaged pets must not overlap: gap must cover both sprite widths"
 	)
 
 

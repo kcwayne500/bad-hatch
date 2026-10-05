@@ -23,9 +23,11 @@ const SCREEN_FRONT := 430.0
 const SCREEN_BACK := 350.0
 ## Presentation-only minimum on-screen gap between combatant sprites. The sim
 ## lets melee pets stop at attack_range (well under a sprite width), so the
-## view must push sprites apart or engaged pets render as one blob. The sim
-## never sees this — it only affects where sprites are drawn.
+## view must push sprites apart or engaged pets render as one blob. The floor
+## applies to tiny sprites; normal combatants are separated by their actual
+## idle-frame widths. The sim never sees this — it only affects drawing.
 const MIN_VISUAL_GAP := 96.0
+const VISUAL_MARGIN := 10.0
 
 var log_label: Label = null
 var finished := false
@@ -152,11 +154,16 @@ func _place_combatant(_entry: Dictionary) -> void:
 ## separation never feeds back into the sim.
 func _layout_sprites() -> void:
 	var positions: Array = []
+	var half_widths: Array = []
 	for entry in _combatants:
 		positions.append(_world_to_screen(entry["world_pos"]))
+		half_widths.append(_sprite_half_width(entry))
 	for i in positions.size():
 		for j in range(i + 1, positions.size()):
-			var gap := MIN_VISUAL_GAP - absf(positions[j].x - positions[i].x)
+			var needed: float = maxf(
+				MIN_VISUAL_GAP, half_widths[i] + half_widths[j] + VISUAL_MARGIN
+			)
+			var gap: float = needed - absf(positions[j].x - positions[i].x)
 			if gap > 0.0:
 				var dir := 1.0 if positions[j].x >= positions[i].x else -1.0
 				positions[i].x -= dir * gap / 2.0
@@ -166,6 +173,16 @@ func _layout_sprites() -> void:
 		var sprite: AnimatedSprite2D = entry["sprite"]
 		sprite.position = Vector2(positions[i].x, positions[i].y - entry["raise"])
 		sprite.z_index = 100 - roundi(entry["world_pos"].y * 10.0)
+
+
+## Half the on-screen width of a combatant's idle frame (sprites are centred
+## on their position), so separation accounts for how wide the creature is.
+func _sprite_half_width(entry: Dictionary) -> float:
+	var sprite: AnimatedSprite2D = entry["sprite"]
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation("idle"):
+		return MIN_VISUAL_GAP / 2.0
+	var tex := sprite.sprite_frames.get_frame_texture("idle", 0)
+	return tex.get_width() * sprite.scale.x / 2.0
 
 
 func _world_to_screen(pos: Vector2) -> Vector2:
@@ -186,6 +203,11 @@ func combatant_count() -> int:
 func combatant_facing(index: int) -> bool:
 	var sprite: AnimatedSprite2D = _combatants[index]["sprite"]
 	return sprite.flip_h
+
+
+## Test/inspection surface: half the on-screen width of the sprite at `index`.
+func combatant_half_width(index: int) -> float:
+	return _sprite_half_width(_combatants[index])
 
 
 ## Test/inspection surface: current screen position of every combatant sprite,
