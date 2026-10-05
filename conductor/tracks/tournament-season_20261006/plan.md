@@ -44,7 +44,7 @@
 
 ## Phase 4: Sim Collision Separation
 
-- [ ] Task: Pet-vs-pet collision separation (FR4, AC5)
+- [x] Task: Pet-vs-pet collision separation (FR4, AC5) `4e55dfd`
   - RED: create `godot/tests/test_collision_separation.gd` — two pets driven to the same point are deterministically separated (no overlap at any tick), separation respects arena bounds, replay determinism (identical MovedEvent streams for identical seeds), existing behaviors (chase/kite/timid retreat) unchanged; 2v2 surrounding behavior (both attackers can engage without stacking).
   - GREEN: implement deterministic repulsion in `simulator.gd`/`sim_pet.gd` (pure math, seeded-RNG-free where possible; body radius from config/stats).
   - Verify: full sim suite green; verify per-battle tick budget not inflated beyond threshold in a batch run; commit `feat(sim): deterministic collision separation`.
