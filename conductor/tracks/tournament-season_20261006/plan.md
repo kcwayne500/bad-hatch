@@ -66,7 +66,7 @@
 
 ## Phase 6: Full-Loop UI Migration
 
-- [ ] Task: Season theme (FR7, AC8)
+- [x] Task: Season theme (FR7, AC8) `04228f8`
   - RED: create `godot/tests/test_season_theme.gd` — theme resource builds pixel-game StyleBoxes (chunky borders, rounded panels, button states) with no missing required styles.
   - GREEN: implement `godot/scripts/client/season_theme.gd` (code-drawn theme, colors matching creature art palette).
   - Verify: suite green; commit `feat(ui): cozy pixel-game season theme`.
