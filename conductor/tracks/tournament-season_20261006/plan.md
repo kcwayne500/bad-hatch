@@ -74,7 +74,7 @@
   - RED: create `godot/tests/test_season_hub_panel.gd` — round progress 1–7, stocks display, diet/branch summary, matchup card (opponent names, portraits, arena name, stocks reminder) driven purely by `SeasonFlow` state; no placeholder/mock data paths.
   - GREEN: implement `godot/scripts/client/season_hub_panel.gd` (+ scene wiring).
   - Verify: suite green; commit `feat(ui): season hub and matchup screens`.
-- [ ] Task: In-battle HUD (FR7, AC8)
+- [x] Task: In-battle HUD (FR7, AC8) `1a61606`
   - RED: create `godot/tests/test_battle_hud.gd` — per-pet name + HP bar bound to battle state, round indicator, updates from battle events deterministically, correct 2v2 attribution.
   - GREEN: implement `godot/scripts/client/battle_hud.gd`; integrate into battle scene.
   - Verify: suite green; commit `feat(ui): in-battle HUD with names and HP bars`.
