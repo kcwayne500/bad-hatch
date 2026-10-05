@@ -53,11 +53,11 @@
 
 ## Phase 5: Season CLI & Difficulty Verification
 
-- [ ] Task: Season CLI `run` (FR8, AC1)
+- [x] Task: Season CLI `run` (FR8, AC1) `e368d1b`
   - RED: create `godot/tests/test_season_cli.gd` — arg parsing (run/--seed/--config), full-season headless execution, per-round report format, byte-identical output across two runs with same seed, error exits for bad args.
   - GREEN: implement `godot/scripts/cli/season_cli_main.gd` (+ supporting `season_cli.gd`) following `battle_cli_main.gd` patterns.
   - Verify: `godot --headless --script res://scripts/cli/season_cli_main.gd -- run --seed 42` twice → identical output; commit `feat(cli): season run CLI with per-round reports`.
-- [ ] Task: Season CLI `batch` + difficulty report (FR8, AC11)
+- [x] Task: Season CLI `batch` + difficulty report (FR8, AC11) `ef7e620`
   - RED: extend tests — batch aggregation (count, per-round player win rates, average ticks, stocks-used distribution), deterministic aggregation, report file output to `reports/`.
   - GREEN: implement `batch --count N --seed-base N` mode + report writer.
   - Verify: run batch and confirm round-1 win rate ≈ guaranteed and championship rate lands in the target band; commit `feat(cli): season batch mode and difficulty report`.
