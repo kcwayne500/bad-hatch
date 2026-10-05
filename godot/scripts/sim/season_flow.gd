@@ -31,6 +31,8 @@ var round_index: int = 1
 var stocks: int
 var season_over: bool = false
 var champion: bool = false
+## Rounds the player has won this season — the run-end summary reads it.
+var rounds_won: int = 0
 var _attempt: int = 0
 var _reward_pending: bool = false
 
@@ -88,6 +90,7 @@ func report_result(winner: BattleEnums.Team) -> bool:
 	if season_over:
 		return false
 	if winner == BattleEnums.Team.A:
+		rounds_won += 1
 		_reward_pending = true
 		if config.is_championship_round(round_index):
 			champion = true

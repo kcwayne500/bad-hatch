@@ -46,6 +46,19 @@ const OPPONENTS := {
 	"Champion": PetConfig.Species.FOX,
 }
 
+## Deterministic art for generated season opponents ("Round N Challenger M"),
+## which have no name-keyed entry: (round, slot) rotates through the baked
+## roster so a given matchup always shows the same creature. Recolored variants
+## dedicated to the season roster replace this stopgap when they are baked.
+const SEASON_OPPONENT_ART := [
+	"FoxFeral",
+	"FoxBristlecoat",
+	"FoxSwiftpaw",
+	"HamsterBrawler",
+	"HamsterZoomer",
+	"HamsterArmoredBall",
+]
+
 
 ## Directory for a raised pet. NONE is the unevolved branch, which is exactly
 ## the juvenile; every other value is looked up in the branch tables.
@@ -62,6 +75,20 @@ static func player_dir(species: PetConfig.Species, branch: EvolutionBranch.Branc
 static func opponent_species(name: String) -> PetConfig.Species:
 	var species: PetConfig.Species = OPPONENTS.get(name, PetConfig.Species.HAMSTER)
 	return species
+
+
+## Art directory for a generated season opponent. Deterministic in
+## (round_index, slot): the same matchup always shows the same creature.
+static func season_opponent_dir(round_index: int, slot: int) -> String:
+	var pick: String = SEASON_OPPONENT_ART[(round_index - 1 + slot) % SEASON_OPPONENT_ART.size()]
+	return ROOT + pick
+
+
+## The species a season opponent's art belongs to, read back from its roster
+## entry so the scale derivation stays a species property.
+static func season_opponent_species(round_index: int, slot: int) -> PetConfig.Species:
+	var pick: String = SEASON_OPPONENT_ART[(round_index - 1 + slot) % SEASON_OPPONENT_ART.size()]
+	return PetConfig.Species.FOX if pick.begins_with("Fox") else PetConfig.Species.HAMSTER
 
 
 ## Whole-number scale for a whole species, derived from its juvenile's baked
