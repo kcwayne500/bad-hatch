@@ -7,7 +7,7 @@
 
 > Task markers: `[ ]` pending · `[~]` in progress · `[x]` complete (append commit hash).
 
-## Phase 1: Season Config & SeasonFlow Core
+## Phase 1: Season Config & SeasonFlow Core `[checkpoint: c884f8a]`
 
 - [x] Task: Season config loader (FR5) `44b20cb`
   - RED: create `godot/tests/test_season_config.gd` — parsing `season_config.json` (bracket rounds, budget base/growth, stablemate offsets, rewards, stocks count), missing-field defaults, invalid-value failure cases.
@@ -20,7 +20,7 @@
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Scope: `git diff --name-only` since first commit of phase; every changed code file has a test file; run `gd-tools test --coverage --min 80`; announce test command; propose manual verification plan; await user yes; attach verification note; append `[checkpoint: <sha7>]`; commit plan update.
 
-## Phase 2: Seeded Opponent Generation
+## Phase 2: Seeded Opponent Generation `[checkpoint: 2d4117b]`
 
 - [x] Task: Stat-budget opponent generator (FR2, AC3) `eb103a9`
   - RED: create `godot/tests/test_opponent_generator.gd` — deterministic output for same (seed, round, player stats, config); budget scaled by per-round growth factor (×1.0 → ×1.6); stat distribution respects archetype bounds and non-negative/positive constraints; round-1 opponent beatable by a fresh pet in a sim smoke batch; invalid inputs fail cleanly.
