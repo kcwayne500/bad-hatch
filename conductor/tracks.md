@@ -11,4 +11,4 @@
 
 - [archived] **Track: Procedural Art Pipeline — Offline Creature Baking** *Link: [procedural-art-bake_20261004](./archive/procedural-art-bake_20261004/index.md)*
 
-- [~] **Track: Tournament Season Loop** *Link: [tournament-season_20261006](./tracks/tournament-season_20261006/index.md)*
+- [x] **Track: Tournament Season Loop** *Link: [tournament-season_20261006](./tracks/tournament-season_20261006/index.md)*
