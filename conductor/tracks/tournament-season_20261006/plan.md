@@ -85,7 +85,7 @@
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol (manual verification plan includes running the real game scene and completing a full season by hand).
 
-## Phase 7: Arena Backdrops
+## Phase 7: Arena Backdrops [checkpoint: efae27a]
 
 - [x] Task: Backyard Meadow parallax arena (FR7, AC9) `5ef6aba`
   - RED: create `godot/tests/test_arena_backdrop.gd` — backdrop resource exposes layers (sky/far/mid/ground) per layer contract; meadow mapped to early rounds in `SeasonFlow`/client mapping.
