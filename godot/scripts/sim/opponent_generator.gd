@@ -14,10 +14,16 @@ const _JITTER_SPAN := 0.2
 
 
 static func generate_opponents(
-	rng: SeededRng, round_index: int, player_stats: PetStats, config: SeasonConfig
+	rng: SeededRng,
+	round_index: int,
+	player_stats: PetStats,
+	config: SeasonConfig,
+	factor_override: float = -1.0
 ) -> Array[PetConfig]:
 	var count := config.get_team_size_for_round(round_index)
-	var factor := config.get_budget_factor(round_index)
+	var factor := (
+		factor_override if factor_override >= 0.0 else config.get_budget_factor(round_index)
+	)
 	var opponents: Array[PetConfig] = []
 	for slot in range(count):
 		var archetype: BattleEnums.Archetype = (

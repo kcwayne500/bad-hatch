@@ -14,8 +14,17 @@ const DEFAULT_STOCKS := 2
 const DEFAULT_ROUNDS := 7
 const DEFAULT_TEAM_FROM_ROUND := 5
 const DEFAULT_TEAM_SIZE := 2
-const DEFAULT_BUDGET_START := 1.0
-const DEFAULT_BUDGET_END := 1.6
+const DEFAULT_BUDGET_START := 0.85
+## Championship factor sits at parity: with the +-10% per-stat budget jitter
+## this plays as a genuine coin flip, while any factor above ~1.05 turns the
+## hit-race math unwinnable for the player (empirically verified via the
+## season batch CLI, AC11).
+const DEFAULT_BUDGET_END := 1.0
+## Per-pet budget multiplier for team rounds (2v2): two opponents at factor f
+## focus-fire a single target, so parity-per-pet plays far harder than a solo
+## fight at the same factor. Empirically tuned via the season batch CLI so
+## team rounds land in the hard-but-fair band (AC11).
+const DEFAULT_TEAM_BUDGET_MULTIPLIER := 0.9
 const DEFAULT_STABLEMATE_TIER_OFFSET := 0.85
 
 var version: int = CURRENT_VERSION
@@ -26,6 +35,7 @@ var team_size: int = DEFAULT_TEAM_SIZE
 var budget_start: float = DEFAULT_BUDGET_START
 var budget_end: float = DEFAULT_BUDGET_END
 var stablemate_tier_offset: float = DEFAULT_STABLEMATE_TIER_OFFSET
+var team_budget_multiplier: float = DEFAULT_TEAM_BUDGET_MULTIPLIER
 var reward_shapes: Array = []
 
 
@@ -62,6 +72,9 @@ static func from_dict(dict: Dictionary) -> SeasonConfig:
 	var budget: Dictionary = dict.get("stat_budget", {})
 	cfg.budget_start = float(budget.get("start", DEFAULT_BUDGET_START))
 	cfg.budget_end = float(budget.get("end", DEFAULT_BUDGET_END))
+	cfg.team_budget_multiplier = float(
+		budget.get("team_multiplier", DEFAULT_TEAM_BUDGET_MULTIPLIER)
+	)
 	var stablemate: Dictionary = dict.get("stablemate", {})
 	cfg.stablemate_tier_offset = float(
 		stablemate.get("tier_offset", DEFAULT_STABLEMATE_TIER_OFFSET)
@@ -75,17 +88,15 @@ static func from_dict(dict: Dictionary) -> SeasonConfig:
 
 
 func _is_valid() -> bool:
-	if stocks < 1:
-		return false
-	if rounds < 1:
-		return false
-	if team_from_round < 2 or team_from_round > rounds:
-		return false
-	if team_size < 1:
-		return false
-	if budget_end <= budget_start:
-		return false
-	return true
+	return (
+		stocks >= 1
+		and rounds >= 1
+		and team_from_round >= 2
+		and team_from_round <= rounds
+		and team_size >= 1
+		and budget_end > budget_start
+		and team_budget_multiplier > 0.0
+	)
 
 
 func get_stocks() -> int:
@@ -113,6 +124,12 @@ func get_budget_factor(round_index: int) -> float:
 
 func get_stablemate_tier_offset() -> float:
 	return stablemate_tier_offset
+
+
+## Per-pet budget multiplier for team rounds (2v2), tuned so focus-fire
+## dynamics land team fights in the hard-but-fair band (AC11).
+func get_team_budget_multiplier() -> float:
+	return team_budget_multiplier
 
 
 func is_championship_round(round_index: int) -> bool:

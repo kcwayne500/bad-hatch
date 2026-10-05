@@ -62,7 +62,11 @@ func next_battle() -> BattleConfig:
 	var player_stats := raise.effective_stats()
 	var rng := SeededRng.new(battle_seed() + _OPPONENT_SEED_OFFSET)
 	var team_a: Array[PetConfig] = [_player_config()]
+	# Team rounds focus-fire: opponents get the ramp factor scaled down by the
+	# configured team multiplier so 2v2 parity stays beatable (AC11 tuning).
+	var factor := config.get_budget_factor(round_index)
 	if team_size == 2:
+		factor *= config.get_team_budget_multiplier()
 		team_a.append(
 			OpponentGenerator.generate_stablemate(
 				rng, player_stats, BattleEnums.Temperament.BOLD, config, "%s Mate" % raise.name
@@ -72,7 +76,7 @@ func next_battle() -> BattleConfig:
 		battle_seed(),
 		ArenaBounds.new(ARENA_WIDTH, ARENA_HEIGHT),
 		team_a,
-		OpponentGenerator.generate_opponents(rng, round_index, player_stats, config)
+		OpponentGenerator.generate_opponents(rng, round_index, player_stats, config, factor)
 	)
 
 

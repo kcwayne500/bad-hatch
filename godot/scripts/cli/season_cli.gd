@@ -32,7 +32,11 @@ static func run_season(season_seed: int, config: SeasonConfig, tick_limit: int) 
 		for pet in battle.team_b:
 			opponents.append(pet.name)
 		var stocks_before := flow.stocks
-		flow.report_result(result.winner)
+		# A tick-cap draw counts as a loss for the probe run: the pet did not
+		# win the round, so the season spends a stock (or ends) exactly as on
+		# an outright defeat.
+		var winner: int = result.winner if result.winner != null else BattleEnums.Team.B
+		flow.report_result(winner)
 		if not won and flow.stocks < stocks_before:
 			stocks_used += 1
 		(
@@ -150,11 +154,11 @@ static func render_batch_report(stats: Dictionary) -> String:
 	lines.append(
 		"Champions:    %d (%.1f%%)" % [stats.champions, 100.0 * stats.champions / stats.count]
 	)
-	lines.append("Round win rates:")
+	lines.append("Round attempt win rates:")
 	for r in range(stats.round_win_rates.size()):
 		lines.append(
 			(
-				"  Round %d: %.1f%% (%d arrived)"
+				"  Round %d: %.1f%% (%d attempts)"
 				% [r + 1, 100.0 * stats.round_win_rates[r], stats.round_arrivals[r]]
 			)
 		)

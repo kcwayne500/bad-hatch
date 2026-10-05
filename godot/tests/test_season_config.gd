@@ -19,10 +19,23 @@ func test_default_bracket_is_solo_until_round4_team_from_round5() -> void:
 	assert_eq(cfg.get_team_size_for_round(7), 2)
 
 
-func test_default_budget_factor_grows_from_1_to_1_6() -> void:
+func test_default_team_budget_multiplier_is_0_9() -> void:
+	assert_almost_eq(SeasonConfig.from_dict({}).get_team_budget_multiplier(), 0.9, 0.0001)
+
+
+func test_team_budget_multiplier_can_be_overridden() -> void:
+	var cfg := SeasonConfig.from_dict({"stat_budget": {"team_multiplier": 0.7}})
+	assert_almost_eq(cfg.get_team_budget_multiplier(), 0.7, 0.0001)
+
+
+func test_team_budget_multiplier_must_be_positive() -> void:
+	assert_null(SeasonConfig.from_dict({"stat_budget": {"team_multiplier": 0.0}}))
+
+
+func test_default_budget_factor_grows_from_0_85_to_1_0() -> void:
 	var cfg := SeasonConfig.from_dict({})
-	assert_almost_eq(cfg.get_budget_factor(1), 1.0, 0.0001)
-	assert_almost_eq(cfg.get_budget_factor(7), 1.6, 0.0001)
+	assert_almost_eq(cfg.get_budget_factor(1), 0.85, 0.0001)
+	assert_almost_eq(cfg.get_budget_factor(7), 1.0, 0.0001)
 	# Monotonic increase across the bracket.
 	var prev: float = cfg.get_budget_factor(1)
 	for round_index in range(2, 8):
