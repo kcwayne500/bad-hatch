@@ -17,7 +17,7 @@
   - RED: create `godot/tests/test_season_flow.gd` — 7-round progression (1–4 solo, 5–7 team), loss → same-round retry + stock spend, run end on 3rd loss, championship-loss run end, victory on round-7 win, determinism of state transitions for identical seeds/inputs, no double-advance.
   - GREEN: implement `godot/scripts/sim/season_flow.gd` (RefCounted, pure logic; owns bracket index, stocks, matchup construction from config, run-end state; BattleConfig assembly per round reusing seeded opponents once FR2 lands — stub pure function in this task).
   - Verify: suite green; commit `feat(sim): SeasonFlow bracket, stocks and run-end rules`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Scope: `git diff --name-only` since first commit of phase; every changed code file has a test file; run `gd-tools test --coverage --min 80`; announce test command; propose manual verification plan; await user yes; attach verification note; append `[checkpoint: <sha7>]`; commit plan update.
 
 ## Phase 2: Seeded Opponent Generation `[checkpoint: 2d4117b]`
@@ -30,7 +30,7 @@
   - RED: extend `godot/tests/test_opponent_generator.gd` (or new `test_stablemate.gd`) — same species as player pet, stats slightly below player tier per config offset, complementary temperament selection rule, determinism, correct team assignment in BattleConfig for rounds 5–7.
   - GREEN: extend generator + `SeasonFlow` to build 2v2 teams (player + stablemate vs 2 opponents).
   - Verify: sim-level integration test of a 2v2 battle via `simulator.gd` with 4 combatants; commit `feat(sim): seeded stablemate for 2v2 team fights`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol: test coverage of changed files, announced test command, manual verification plan, user confirmation, git note, `[checkpoint: <sha7>]`, plan commit.
 
 ## Phase 3: Reward Draft [checkpoint: 4ca1985]
@@ -39,7 +39,7 @@
   - RED: create `godot/tests/test_reward_draft.gd` — exactly 3 options per win in shapes A (2× one food), B (1+1 two foods), C (3× one food with deterministic rarer-type twist); options stable for same seed/round; claiming exactly one restocks `FoodInventory`; no double-dip; no draft offered after loss.
   - GREEN: implement `godot/scripts/sim/reward_draft.gd`; integrate into `SeasonFlow` win path (replacing/absorbing the old single `claim_reward` contract).
   - Verify: suite green; commit `feat(sim): deterministic 3-option reward draft`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol.
 
 ## Phase 4: Sim Collision Separation [checkpoint: 4e55dfd]
@@ -48,10 +48,10 @@
   - RED: create `godot/tests/test_collision_separation.gd` — two pets driven to the same point are deterministically separated (no overlap at any tick), separation respects arena bounds, replay determinism (identical MovedEvent streams for identical seeds), existing behaviors (chase/kite/timid retreat) unchanged; 2v2 surrounding behavior (both attackers can engage without stacking).
   - GREEN: implement deterministic repulsion in `simulator.gd`/`sim_pet.gd` (pure math, seeded-RNG-free where possible; body radius from config/stats).
   - Verify: full sim suite green; verify per-battle tick budget not inflated beyond threshold in a batch run; commit `feat(sim): deterministic collision separation`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol (note: sim change — run full regression + determinism replay test `test_deterministic_replay`).
 
-## Phase 5: Season CLI & Difficulty Verification
+## Phase 5: Season CLI & Difficulty Verification [checkpoint: ef7e620]
 
 - [x] Task: Season CLI `run` (FR8, AC1) `e368d1b`
   - RED: create `godot/tests/test_season_cli.gd` — arg parsing (run/--seed/--config), full-season headless execution, per-round report format, byte-identical output across two runs with same seed, error exits for bad args.
@@ -61,7 +61,7 @@
   - RED: extend tests — batch aggregation (count, per-round player win rates, average ticks, stocks-used distribution), deterministic aggregation, report file output to `reports/`.
   - GREEN: implement `batch --count N --seed-base N` mode + report writer.
   - Verify: run batch and confirm round-1 win rate ≈ guaranteed and championship rate lands in the target band; commit `feat(cli): season batch mode and difficulty report`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol; AC11 report archived under `reports/`.
 
 ## Phase 6: Full-Loop UI Migration
