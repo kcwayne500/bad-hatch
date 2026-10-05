@@ -64,7 +64,7 @@
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol; AC11 report archived under `reports/`.
 
-## Phase 6: Full-Loop UI Migration
+## Phase 6: Full-Loop UI Migration [checkpoint: 2617604]
 
 - [x] Task: Season theme (FR7, AC8) `04228f8`
   - RED: create `godot/tests/test_season_theme.gd` — theme resource builds pixel-game StyleBoxes (chunky borders, rounded panels, button states) with no missing required styles.
