@@ -33,7 +33,7 @@
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol: test coverage of changed files, announced test command, manual verification plan, user confirmation, git note, `[checkpoint: <sha7>]`, plan commit.
 
-## Phase 3: Reward Draft
+## Phase 3: Reward Draft [checkpoint: 4ca1985]
 
 - [x] Task: 3-option deterministic food draft (FR6, AC6) `4ca1985`
   - RED: create `godot/tests/test_reward_draft.gd` — exactly 3 options per win in shapes A (2× one food), B (1+1 two foods), C (3× one food with deterministic rarer-type twist); options stable for same seed/round; claiming exactly one restocks `FoodInventory`; no double-dip; no draft offered after loss.
