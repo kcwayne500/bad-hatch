@@ -56,6 +56,28 @@ func test_world_stores_bounds_and_seed() -> void:
 	assert_eq(world.seed, config.seed)
 
 
+func test_offset_spawns_stay_inside_the_arena() -> void:
+	var team_a: Array[PetConfig] = [_pet("A1"), _pet("A2"), _pet("A3")]
+	var team_b: Array[PetConfig] = [_pet("B1"), _pet("B2"), _pet("B3")]
+	var config := BattleConfig.new(7, ArenaBounds.new(20.0, 10.0), team_a, team_b)
+	var world := World.create(config)
+	for pet in world.pets:
+		assert_true(pet.position.y > 0.0 and pet.position.y < world.bounds.height)
+		assert_true(pet.position.x > 0.0 and pet.position.x < world.bounds.width)
+
+
+func test_teams_spawn_on_offset_depth_lines() -> void:
+	var world := World.create(_two_pet_config())
+	var a := _find_pet(world.pets, "Nugget")
+	var b := _find_pet(world.pets, "Biscuit")
+	# 1v1: both used to spawn on the same depth line, which made every fight
+	# read as a flat left-right shuffle. Team A now sits a tenth of the arena
+	# height north of the mid line and team B the same amount south, so
+	# engagement (and Timid retreat / Clever chase) runs diagonally.
+	assert_almost_eq(a.position.y, world.bounds.height * 0.4, 0.01)
+	assert_almost_eq(b.position.y, world.bounds.height * 0.6, 0.01)
+
+
 func test_pet_config_defaults() -> void:
 	var config := _pet("Nugget")
 	assert_eq(config.archetype, BattleEnums.Archetype.MELEE)

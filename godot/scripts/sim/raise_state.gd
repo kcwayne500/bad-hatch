@@ -51,11 +51,21 @@ var _base_stats: PetStats
 
 
 func _init(
-	base_stats: PetStats,
+	base_stats_value: PetStats,
 	pet_name: String = "Rusty",
 	species_value: PetConfig.Species = PetConfig.Species.FOX
 ) -> void:
-	_base_stats = base_stats
+	# RefCounted law: copy the caller's stats so later external mutation can
+	# never corrupt the raise baseline (the opponent budget anchors to it).
+	_base_stats = PetStats.new(
+		base_stats_value.max_hp,
+		base_stats_value.attack_damage,
+		base_stats_value.attack_cooldown_ticks,
+		base_stats_value.move_speed,
+		base_stats_value.attack_range,
+		base_stats_value.armor,
+		base_stats_value.dodge_chance
+	)
 	name = pet_name
 	species = species_value
 	diet_points = DietPoints.new()
@@ -133,6 +143,21 @@ func advance_interval() -> void:
 ## True once the pet has crossed the juvenile->prime boundary.
 func has_evolved() -> bool:
 	return evolution_interval >= EVOLUTION_INTERVAL
+
+
+## The untrained, un-evolved juvenile baseline. The opponent stat budget
+## anchors to this (not effective_stats) so raising is a real edge (spec FR2).
+## Returns a copy — RefCounted hand-outs must not alias the stored baseline.
+func base_stats() -> PetStats:
+	return PetStats.new(
+		_base_stats.max_hp,
+		_base_stats.attack_damage,
+		_base_stats.attack_cooldown_ticks,
+		_base_stats.move_speed,
+		_base_stats.attack_range,
+		_base_stats.armor,
+		_base_stats.dodge_chance
+	)
 
 
 ## Base stats with the trained power bonus folded into AttackDamage and, once

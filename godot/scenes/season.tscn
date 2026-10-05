@@ -1,0 +1,229 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/client/season_hub_panel.gd" id="1_season"]
+
+[node name="Season" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_season")
+
+[node name="NamePanel" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameBox" type="VBoxContainer" parent="NamePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="NamePanel/NameBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Battle Pets"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="NamePanel/NameBox"]
+layout_mode = 2
+text = "Seven rounds. Two stocks. One champion."
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="NamePanel/NameBox"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Name your pet"
+alignment = 1
+
+[node name="StartButton" type="Button" parent="NamePanel/NameBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Begin the Season"
+
+[node name="HubPanel" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="HubBox" type="VBoxContainer" parent="HubPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderCard" type="PanelContainer" parent="HubPanel/HubBox"]
+layout_mode = 2
+
+[node name="HeaderBox" type="VBoxContainer" parent="HubPanel/HubBox/HeaderCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RoundText" type="Label" parent="HubPanel/HubBox/HeaderCard/HeaderBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Round 1 of 7"
+horizontal_alignment = 1
+
+[node name="StocksText" type="Label" parent="HubPanel/HubBox/HeaderCard/HeaderBox"]
+layout_mode = 2
+text = "Stocks 2"
+horizontal_alignment = 1
+
+[node name="RoundChips" type="HBoxContainer" parent="HubPanel/HubBox/HeaderCard/HeaderBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="FormCard" type="PanelContainer" parent="HubPanel/HubBox"]
+layout_mode = 2
+
+[node name="FormBox" type="VBoxContainer" parent="HubPanel/HubBox/FormCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FormText" type="Label" parent="HubPanel/HubBox/FormCard/FormBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="LeanText" type="Label" parent="HubPanel/HubBox/FormCard/FormBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="ActionRow" type="HBoxContainer" parent="HubPanel/HubBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="FeedMeatButton" type="Button" parent="HubPanel/HubBox/ActionRow"]
+layout_mode = 2
+text = "Feed Meat"
+
+[node name="FeedFishButton" type="Button" parent="HubPanel/HubBox/ActionRow"]
+layout_mode = 2
+text = "Feed Fish"
+
+[node name="FeedGrainButton" type="Button" parent="HubPanel/HubBox/ActionRow"]
+layout_mode = 2
+text = "Feed Grain"
+
+[node name="TrainButton" type="Button" parent="HubPanel/HubBox/ActionRow"]
+layout_mode = 2
+text = "Train"
+
+[node name="MatchupCard" type="PanelContainer" parent="HubPanel/HubBox"]
+layout_mode = 2
+
+[node name="MatchupBox" type="VBoxContainer" parent="HubPanel/HubBox/MatchupCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MatchupTitle" type="Label" parent="HubPanel/HubBox/MatchupCard/MatchupBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Next Matchup"
+horizontal_alignment = 1
+
+[node name="MatchupText" type="Label" parent="HubPanel/HubBox/MatchupCard/MatchupBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="ToBattleButton" type="Button" parent="HubPanel/HubBox/MatchupCard/MatchupBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "To Battle!"
+
+[node name="RaiseLog" type="Label" parent="HubPanel/HubBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="BattlePanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BattleHost" type="Control" parent="BattlePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BattleLog" type="Label" parent="BattlePanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Battle begins..."
+horizontal_alignment = 1
+
+[node name="DraftPanel" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DraftBox" type="VBoxContainer" parent="DraftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DraftTitle" type="Label" parent="DraftPanel/DraftBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Victory! Claim your prize"
+horizontal_alignment = 1
+
+[node name="DraftRow" type="HBoxContainer" parent="DraftPanel/DraftBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="EndPanel" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndBox" type="VBoxContainer" parent="EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SummaryText" type="Label" parent="EndPanel/EndBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="EndPanel/EndBox"]
+layout_mode = 2
+text = "Back to the Shed"

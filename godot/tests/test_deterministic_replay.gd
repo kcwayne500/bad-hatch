@@ -18,6 +18,8 @@ func _command_repr(command) -> String:
 		return "Hp:%d:%d:%s:%s" % [command.tick, command.pet, command.hp, command.max_hp]
 	if command is BattleDirector.LogCommand:
 		return "Log:%d:%s" % [command.tick, command.message]
+	if command is BattleDirector.MoveCommand:
+		return "Move:%d:%d:%s" % [command.tick, command.pet, command.pos]
 	if command is BattleDirector.BattleEndCommand:
 		var winner_key: String = "null"
 		if command.winner != null:
@@ -39,8 +41,10 @@ func test_same_seed_produces_identical_transcripts():
 	var team_a: Array[PetConfig] = [
 		PetConfig.new("Rusty", PetStats.new(100.0, 35.0, 15, 1.0, 0.5, 0.0, 0.0))
 	]
-	var team_b: Array[PetConfig] = [PetConfig.new("Champion", SliceFlow.ladder[2].stats)]
-	var config := BattleConfig.new(SliceFlow.BASE_SEED, ArenaBounds.new(20.0, 10.0), team_a, team_b)
+	var team_b: Array[PetConfig] = [
+		PetConfig.new("Champion", PetStats.new(140.0, 13.0, 14, 1.2, 0.5, 1.0, 0.05))
+	]
+	var config := BattleConfig.new(20261002, ArenaBounds.new(20.0, 10.0), team_a, team_b)
 	var first := BattleDirector.map(_run(config).events)
 	var second := BattleDirector.map(_run(config).events)
 	assert_eq(first.size(), second.size())

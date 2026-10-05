@@ -12,7 +12,7 @@ func _stats(dodge: float, cooldown: int = 1) -> PetStats:
 func _sim(seed_value: int, beta_dodge: float) -> Simulator:
 	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", _stats(0.0))]
 	var team_b: Array[PetConfig] = [PetConfig.new("Beta", _stats(beta_dodge))]
-	return Simulator.new(BattleConfig.new(seed_value, ArenaBounds.new(20.0, 10.0), team_a, team_b))
+	return Simulator.new(BattleConfig.new(seed_value, ArenaBounds.new(19.0, 10.0), team_a, team_b))
 
 
 func _run_steps(sim: Simulator, steps: int) -> void:

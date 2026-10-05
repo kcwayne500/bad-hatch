@@ -121,7 +121,7 @@ func test_battle_scene_plays_through_named_nodes():
 
 	var player := controller.get_node("Player") as AnimatedSprite2D
 	var player_hp := controller.get_node("PlayerHp") as ProgressBar
-	var log_label := controller.get_node("Log") as Label
+	var log_label := controller.get_node("LogPanel/Log") as Label
 	assert_not_null(player)
 	assert_not_null(player_hp)
 	assert_not_null(log_label)

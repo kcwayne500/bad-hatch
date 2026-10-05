@@ -51,9 +51,12 @@ critters, then watch them actually fight.
   one interval or risk permanent wear) → KO'd (misses next battle). Injuries
   heal by Rest, not items — Rest competes with Feed/Train/Scout for slots.
 - **Opponent curve — ghost stat budget:** each round's ghost opponents are
-  drawn from a stat budget that grows per round (mirroring "a real player's
-  week-N pet"). The difficulty curve is inherent, ages naturally with the
-  player's roster, and the AI-filler system is invisible inside it.
+  drawn from a stat budget anchored to the pet's **base juvenile stats** and
+  rising fast after round 1 (early-pressure curve): an unraised pet is
+  eliminated around rounds 2–3, so raising — training and diet evolution —
+  is the mandatory strategic edge, not a cosmetic bonus. The ramp mirrors
+  "a real player's week-N pet" and the AI-filler system stays invisible
+  inside it. (Amended 2026-10-06 via the Tournament Season Loop track.)
 - **Round rewards — draft pick:** each round win offers 3 reward options
   (items, food stock, shed treats); the player picks 1. Post-battle becomes a
   build decision.
@@ -137,7 +140,11 @@ Breed a dynasty heir → Adopt again, one decision smarter.*
   - Speed controls (1x / 2x / skip)
   - Rewatches and replays
   - Practice simulation before committing
-- 2D side-view arena with skeletal-animated pets and dynamic 2D camera.
+- Bird's-eye arena in the *Digimon World Championship* style: full-screen
+  top-down painted floors, colored team rings under combatants, depth-based
+  movement so temperament (retreat, kite, chase) reads on the floor, and
+  z-sorted sprites. (Amended 2026-10-06 via the Tournament Season Loop
+  track; replaces the earlier side-view camera intent.)
 
 ### Competition & Meta
 - **Async ghost battles:** opponents are snapshots of other players' raised pets.
@@ -199,10 +206,12 @@ Breed a dynasty heir → Adopt again, one decision smarter.*
 - **Repo layout:** `art/workflows/` (versioned workflows + prompts),
   `art/bakeoff/` (throwaway), `art/species/<name>/` (masters + part layers,
   `hamster_base_<part>.png` naming), `art/ui/` (portraits, icons).
-- **Arenas:** Backyard Meadow + Tournament Hall — AI-painted parallax
-  backdrops (sky/far/mid/ground layers, BiRefNet split), clean horizontal
-  battle-line floor. UI: portraits are crops from approved masters; icons
-  are minimal flat vector, hand-finished.
+- **Arenas:** Backyard Meadow + Tournament Hall — AI-painted full-screen
+  top-down floors (one seamless edge-to-edge texture per arena, generated
+  via the ComfyUI pipeline), team rings drawn in code. UI: portraits are
+  crops from approved masters; icons are minimal flat vector,
+  hand-finished. (Amended 2026-10-06 from the earlier side-view parallax
+  bands via the Tournament Season Loop track.)
 
 ## Species Roster (v0)
 
