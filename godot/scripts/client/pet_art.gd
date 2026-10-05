@@ -7,10 +7,10 @@ extends RefCounted
 const ROOT := "res://art/procedural/"
 
 ## On-screen height, in pixels, of a species' juvenile. Battle sprites are
-## static and centred near the middle of a 560-tall arena with HP bars at the
-## top, so 240 keeps even the largest branch below the bars and inside the
-## arena. Larger also collides the two combatants in a 1280-wide arena.
-const TARGET_HEIGHT := 240.0
+## static and centred, so the target is the scaled height itself: 120 keeps
+## the pets small enough that the bird's-eye floor reads as roomy running
+## ground (integer scales stay crisp: hamster 4x/124px, fox 3x/123px).
+const TARGET_HEIGHT := 120.0
 
 ## Where feet rest. Sprites are centre-anchored, so each is raised by half its
 ## own scaled height to put every creature on the same ground line.

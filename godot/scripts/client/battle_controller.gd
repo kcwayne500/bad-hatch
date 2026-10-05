@@ -15,16 +15,15 @@ const KO_ANIM := "ko"
 # cap: an unresolved fight becomes a draw rather than replaying forever.
 const SIM_TICK_LIMIT := 1000
 
-# Screen mapping for the free-movement arena (spec FR4): sim-space x spans the
-# fighting strip, sim-space y reads as depth (smaller y = closer to camera).
-const SCREEN_LEFT := 140.0
-const SCREEN_RIGHT := 1012.0
-## Bird's-eye depth band (spec FR7/AC9 restyle): world y=0 is the near edge
-## (bottom of the floor), y=height the far edge. The band spans the floor so
-## temperament-driven movement — retreat, kiting, chase — is visibly
-## directional instead of crushed into a flat strip.
-const SCREEN_FRONT := 610.0
-const SCREEN_BACK := 290.0
+# Screen mapping for the bird's-eye arena (spec FR7/AC9): sim-space spans the
+# whole painted floor, sim-space y reads as depth (smaller y = closer to
+# camera). Left/right keep ~120px margins so wall-retreating sprites stay
+# fully visible; the depth band stops just under the framed log box so even
+# far-edge pets keep their heads on screen.
+const SCREEN_LEFT := 120.0
+const SCREEN_RIGHT := 1032.0
+const SCREEN_FRONT := 635.0
+const SCREEN_BACK := 185.0
 ## Team ring colors under each combatant (Digimon-style team identification).
 const RING_TEAM_A := Color(0.35, 0.65, 1.0, 0.85)
 const RING_TEAM_B := Color(1.0, 0.42, 0.32, 0.85)
