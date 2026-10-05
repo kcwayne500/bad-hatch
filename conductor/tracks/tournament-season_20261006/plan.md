@@ -35,7 +35,7 @@
 
 ## Phase 3: Reward Draft
 
-- [ ] Task: 3-option deterministic food draft (FR6, AC6)
+- [x] Task: 3-option deterministic food draft (FR6, AC6) `4ca1985`
   - RED: create `godot/tests/test_reward_draft.gd` — exactly 3 options per win in shapes A (2× one food), B (1+1 two foods), C (3× one food with deterministic rarer-type twist); options stable for same seed/round; claiming exactly one restocks `FoodInventory`; no double-dip; no draft offered after loss.
   - GREEN: implement `godot/scripts/sim/reward_draft.gd`; integrate into `SeasonFlow` win path (replacing/absorbing the old single `claim_reward` contract).
   - Verify: suite green; commit `feat(sim): deterministic 3-option reward draft`.
