@@ -21,6 +21,8 @@ const _ROUND_SEED_STRIDE := 1000
 ## Offsets the opponent roster stream from the battle sim stream so the two
 ## never share rng draws for the same attempt.
 const _OPPONENT_SEED_OFFSET := 17
+## Offsets the reward-draft stream from the battle/opponent streams.
+const _REWARD_SEED_OFFSET := 53
 
 var raise: RaiseState
 var season_seed: int
@@ -30,6 +32,7 @@ var stocks: int
 var season_over: bool = false
 var champion: bool = false
 var _attempt: int = 0
+var _reward_pending: bool = false
 
 
 func _init(
@@ -81,6 +84,7 @@ func report_result(winner: BattleEnums.Team) -> bool:
 	if season_over:
 		return false
 	if winner == BattleEnums.Team.A:
+		_reward_pending = true
 		if config.is_championship_round(round_index):
 			champion = true
 			season_over = true
@@ -98,3 +102,28 @@ func report_result(winner: BattleEnums.Team) -> bool:
 
 func _player_config() -> PetConfig:
 	return PetConfig.new(raise.name, raise.effective_stats())
+
+
+## True when a won round is owed a reward the player has not claimed yet.
+func can_claim_reward() -> bool:
+	return _reward_pending
+
+
+## The three deterministic draft options for the pending reward (spec FR6).
+## Stable until claimed; derived from the season seed and current round.
+func reward_options() -> Array:
+	var rng := SeededRng.new(season_seed + round_index * _ROUND_SEED_STRIDE + _REWARD_SEED_OFFSET)
+	return RewardDraft.generate(rng, config, raise.food_inventory)
+
+
+## Claims the option at `option_index` (one-shot). Returns false when no
+## reward is pending or the index is out of range; the draft is not consumed.
+func claim_reward(option_index: int) -> bool:
+	if not _reward_pending:
+		return false
+	var options := reward_options()
+	if option_index < 0 or option_index >= options.size():
+		return false
+	RewardDraft.apply(options[option_index], raise.food_inventory)
+	_reward_pending = false
+	return true
