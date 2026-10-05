@@ -142,7 +142,10 @@ func test_feed_buttons_drive_the_real_inventory() -> void:
 func test_to_battle_starts_the_round_battle() -> void:
 	var panel := _make_panel()
 	panel.start_game("Rusty")
-	(panel.get_node("HubPanel/HubBox/MatchupCard/MatchupBox/ToBattleButton") as Button).pressed.emit()
+	var to_battle := (
+		panel.get_node("HubPanel/HubBox/MatchupCard/MatchupBox/ToBattleButton") as Button
+	)
+	to_battle.pressed.emit()
 	assert_eq(panel.current_panel(), "battle")
 	assert_not_null(panel.battle)
 	assert_eq(panel.last_config.seed, panel.flow.next_battle().seed)
