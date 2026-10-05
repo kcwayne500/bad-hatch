@@ -4,7 +4,8 @@ A premium PC autobattler — *Digimon World Championship meets Super Auto Pets* 
 built in **Godot 4.7.2 / GDScript**.
 
 Raise a creature (feed it, train it, steer its diet), watch its diet decide its
-evolution branch, then send it up a deterministic real-time arena ladder.
+evolution branch, then send it into a deterministic real-time arena — a
+seven-round tournament season where the final is a genuine coin flip.
 
 ## Layout
 
@@ -25,12 +26,33 @@ cd godot
 godot --headless --script res://scripts/cli/battle_cli_main.gd -- run --config res://samples/melee-vs-ranged.json --seed 42
 ```
 
+## The season loop
+
+A run is a seven-round tournament: rounds 1–4 are 1v1, rounds 5–7 are 2v2
+with a seeded stablemate at your side. You carry two stocks — a loss costs
+one and retries the round; out of stocks, or losing the championship match,
+ends the run. Every win offers a deterministic three-option food draft.
+Opponents are generated from a stat budget that ramps with your pet, so the
+championship lands near 50/50 (verified by batch runs).
+
+Watch a full AI-vs-AI season, or measure the difficulty curve:
+
+```
+cd godot
+godot --headless --script res://scripts/cli/season_cli_main.gd -- run --seed 20261006
+godot --headless --script res://scripts/cli/season_cli_main.gd -- batch --count 500 --seed-base 5000 --report res://../reports/season-difficulty.md
+```
+
+Season shape (rounds, budgets, stocks, reward shapes) is data-driven — see
+`godot/scripts/sim/season_config.gd` and override any field with a JSON config
+via `--config`.
+
 ## Development
 
 Tooling is [gd-tools](https://pypi.org/project/gd-tools-cli/) — run from `godot/`:
 
 ```
-gd-tools test --coverage --min 80   # 250+ tests, deterministic sim included
+gd-tools test --coverage --min 80   # 340+ tests, deterministic sim included
 gd-tools lint
 gd-tools format
 ```
