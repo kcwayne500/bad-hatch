@@ -1,9 +1,10 @@
 extends GdToolsTest
-## Arena backdrops (spec FR7/AC9): AI-painted parallax scenery for the two
-## demo arenas. The backdrop is a ParallaxBackground with four depth layers
-## (Sky/Far/Mid/Ground) sliced from one coherent painted scene, and the
-## Ground layer's top edge is the battle line the creatures stand on.
-## Backdrops are ARENAS ONLY — creature art stays procedural (art provenance).
+## Arena presentation (spec FR7/AC9, Digimon-style restyle): battles render on
+## a bird's-eye painted floor that fills the screen — one full-screen texture
+## per arena, no sky or horizon. Each combatant stands on a code-drawn team
+## ring, pets are placed by depth and z-sorted, and the battle log sits in a
+## framed box at the top. Backdrops are ARENAS ONLY — creature art stays
+## procedural (art provenance).
 
 
 func _backdrop() -> ArenaBackdrop:
@@ -18,17 +19,6 @@ func _hamster_frames() -> SpriteFrames:
 	)
 
 
-func test_four_parallax_layers_named() -> void:
-	assert_eq(_backdrop().layer_names(), ["Sky", "Far", "Mid", "Ground"])
-
-
-func test_layers_deepen_toward_the_ground() -> void:
-	var scales: Array = _backdrop().layer_motion_scales()
-	assert_eq(scales.size(), 4)
-	for i in 3:
-		assert_true(scales[i] <= scales[i + 1], "the sky must move least, the ground most")
-
-
 func test_stage_for_round_maps_the_bracket() -> void:
 	assert_eq(ArenaBackdrop.stage_for_round(1), ArenaBackdrop.STAGE_MEADOW)
 	assert_eq(ArenaBackdrop.stage_for_round(4), ArenaBackdrop.STAGE_MEADOW)
@@ -36,35 +26,26 @@ func test_stage_for_round_maps_the_bracket() -> void:
 	assert_eq(ArenaBackdrop.stage_for_round(7), ArenaBackdrop.STAGE_HALL)
 
 
-func test_meadow_bands_exist_on_disk() -> void:
-	for band in ["sky", "far", "mid", "ground"]:
-		assert_true(
-			ResourceLoader.exists(ArenaBackdrop.band_path("meadow", band)),
-			"missing meadow band: %s" % band
-		)
+func test_meadow_floor_exists_on_disk() -> void:
+	assert_true(ResourceLoader.exists(ArenaBackdrop.floor_path("meadow")), "missing meadow floor")
 
 
-func test_hall_bands_exist_on_disk() -> void:
-	for band in ["sky", "far", "mid", "ground"]:
-		assert_true(
-			ResourceLoader.exists(ArenaBackdrop.band_path("hall", band)),
-			"missing hall band: %s" % band
-		)
+func test_hall_floor_exists_on_disk() -> void:
+	assert_true(ResourceLoader.exists(ArenaBackdrop.floor_path("hall")), "missing hall floor")
 
 
-func test_apply_stage_loads_the_painted_layers() -> void:
+func test_apply_stage_loads_the_painted_floor() -> void:
 	var backdrop := _backdrop()
 	assert_true(backdrop.apply_stage("meadow"))
-	for i in 4:
-		assert_not_null(backdrop.layer_texture(i), "layer %d has no texture" % i)
+	assert_not_null(backdrop.floor_texture(), "the meadow floor must load")
+	assert_eq(backdrop.current_stage, "meadow")
 	assert_true(backdrop.apply_stage("hall"))
-	assert_not_null(backdrop.layer_texture(0), "the hall swap must repaint the sky")
+	assert_not_null(backdrop.floor_texture(), "the hall swap must repaint the floor")
+	assert_eq(backdrop.current_stage, "hall")
 
 
-func test_ground_band_tops_out_on_the_battle_line() -> void:
-	var backdrop := _backdrop()
-	backdrop.apply_stage("meadow")
-	assert_almost_eq(backdrop.ground_top(), PetArt.GROUND_Y, 8.0)
+func test_apply_stage_rejects_a_missing_floor() -> void:
+	assert_false(_backdrop().apply_stage("volcano"))
 
 
 func test_battle_scene_installs_and_retargets_the_backdrop() -> void:

@@ -29,7 +29,12 @@ static func _place_team(
 	var placed: Array[WorldPet] = []
 	var x := bounds.width * 0.25 if team == BattleEnums.Team.A else bounds.width * 0.75
 	var spacing := bounds.height / float(configs.size() + 1)
+	# Depth offset: team A lines up a tenth of the arena height north of its
+	# slots, team B the same amount south, so engagements run diagonally and
+	# depth-wise temperament behavior (retreat, kiting, chase) is visible in
+	# the bird's-eye arena view. Deterministic — no RNG.
+	var depth_offset := -bounds.height * 0.1 if team == BattleEnums.Team.A else bounds.height * 0.1
 	for i in configs.size():
-		var y := spacing * float(i + 1)
+		var y := spacing * float(i + 1) + depth_offset
 		placed.append(WorldPet.new(first_id + i, configs[i], team, Vector2(x, y)))
 	return placed

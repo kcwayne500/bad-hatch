@@ -17,7 +17,7 @@ func _stats(
 func _lethal_sim() -> Simulator:
 	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", _stats(100.0, 100.0))]
 	var team_b: Array[PetConfig] = [PetConfig.new("Biscuit", _stats())]
-	return Simulator.new(BattleConfig.new(23, ArenaBounds.new(20.0, 10.0), team_a, team_b))
+	return Simulator.new(BattleConfig.new(23, ArenaBounds.new(19.0, 10.0), team_a, team_b))
 
 
 func _draw_sim() -> Simulator:

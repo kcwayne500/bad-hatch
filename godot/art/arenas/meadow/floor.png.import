@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://syfstdhexf3u"
-path="res://.godot/imported/far.png-0ab345e8daf1731ef1a36e7631cc60c9.ctex"
+uid="uid://4b6tbg4kmr2d"
+path="res://.godot/imported/floor.png-3b163d727d90b5a22f0c901933b2b209.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/arenas/meadow/far.png"
-dest_files=["res://.godot/imported/far.png-0ab345e8daf1731ef1a36e7631cc60c9.ctex"]
+source_file="res://art/arenas/meadow/floor.png"
+dest_files=["res://.godot/imported/floor.png-3b163d727d90b5a22f0c901933b2b209.ctex"]
 
 [params]
 

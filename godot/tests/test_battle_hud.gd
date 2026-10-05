@@ -182,7 +182,8 @@ func test_engaged_sprites_never_overlap_on_screen() -> void:
 			break
 	var positions: Array = battle.combatant_positions()
 	var needed: float = (
-		battle.combatant_half_width(0) + battle.combatant_half_width(1)
+		battle.combatant_half_width(0)
+		+ battle.combatant_half_width(1)
 		+ BattleController.VISUAL_MARGIN
 	)
 	assert_true(
@@ -198,3 +199,51 @@ func test_team_b_faces_toward_team_a() -> void:
 	var battle := _setup_team_battle(flow.next_battle(), 1)
 	assert_false(battle.combatant_facing(0), "team A faces right (art default)")
 	assert_true(battle.combatant_facing(1), "team B is flipped to face left")
+
+
+func test_every_combatant_gets_a_team_ring() -> void:
+	var flow := SeasonFlow.new(
+		RaiseState.new(PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)), 20261006
+	)
+	var battle := _setup_team_battle(flow.next_battle(), 1)
+	assert_eq(battle.combatant_ring_color(0), BattleController.RING_TEAM_A)
+	assert_eq(battle.combatant_ring_color(1), BattleController.RING_TEAM_B)
+
+
+func test_rings_follow_their_combatant_across_the_floor() -> void:
+	var flow := SeasonFlow.new(
+		RaiseState.new(PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)), 20261006
+	)
+	var battle := _setup_team_battle(flow.next_battle(), 1)
+	for i in 300:
+		battle.advance(1.0 / 30.0)
+		if battle.finished:
+			break
+	var positions: Array = battle.combatant_positions()
+	var rings: Array = battle.combatant_ring_positions()
+	# The ring marks the pet's feet on the floor: it must sit under the sprite
+	# (same x, at or below the sprite centre) and travel with it.
+	assert_almost_eq(rings[0].x, positions[0].x, 0.5)
+	assert_true(rings[0].y >= positions[0].y, "the ring sits under the sprite")
+
+
+func test_depth_maps_world_y_down_the_floor() -> void:
+	var flow := _team_flow()
+	var battle := _setup_team_battle(flow.next_battle(), 5)
+	var positions: Array = battle.combatant_positions()
+	# Team A spans two depth lines (world y 2.33 vs 5.67); the bird's-eye view
+	# must spread them far more than the old 80 px side-view strip did.
+	assert_true(
+		absf(positions[1].y - positions[0].y) > 80.0,
+		"world depth must map to visible floor depth, not a flat strip"
+	)
+
+
+func test_the_battle_log_sits_in_a_framed_box_at_the_top() -> void:
+	var flow := _team_flow()
+	var battle := _setup_team_battle(flow.next_battle(), 5)
+	assert_true(battle.log_label != null, "the battle scene must expose the log")
+	assert_true(
+		battle.log_label.get_global_rect().position.y < 120.0,
+		"the framed log box belongs at the top, Digimon-style"
+	)

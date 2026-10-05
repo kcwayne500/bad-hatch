@@ -13,7 +13,7 @@ func _ranged(attack_damage: float = 10.0, cooldown: int = 3, dodge: float = 0.0)
 func _sim(a: PetStats, b: PetStats) -> Simulator:
 	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", a, BattleEnums.Archetype.RANGED)]
 	var team_b: Array[PetConfig] = [PetConfig.new("Beta", b)]
-	return Simulator.new(BattleConfig.new(17, ArenaBounds.new(20.0, 10.0), team_a, team_b))
+	return Simulator.new(BattleConfig.new(17, ArenaBounds.new(19.0, 10.0), team_a, team_b))
 
 
 func _pet(sim: Simulator, team: BattleEnums.Team) -> SimPet:
@@ -45,7 +45,7 @@ func test_ranged_attack_spawns_projectile_no_instant_damage() -> void:
 	var sim := _sim(_ranged(), _ranged())
 	sim.step()
 	assert_eq(_count_event_type(sim, BattleEvents.ProjectileSpawnedEvent), 1)
-	# Distance 10 / speed 5 = 2 travel ticks: the hit has not landed yet.
+	# Spawn distance ~9.7 (offset spawns) / speed 5 = 2 travel ticks: no hit yet.
 	assert_eq(_pet(sim, BattleEnums.Team.B).current_hp, 100.0)
 
 

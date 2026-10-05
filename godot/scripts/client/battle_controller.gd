@@ -17,10 +17,17 @@ const SIM_TICK_LIMIT := 1000
 
 # Screen mapping for the free-movement arena (spec FR4): sim-space x spans the
 # fighting strip, sim-space y reads as depth (smaller y = closer to camera).
-const SCREEN_LEFT := 200.0
-const SCREEN_RIGHT := 1080.0
-const SCREEN_FRONT := 430.0
-const SCREEN_BACK := 350.0
+const SCREEN_LEFT := 140.0
+const SCREEN_RIGHT := 1012.0
+## Bird's-eye depth band (spec FR7/AC9 restyle): world y=0 is the near edge
+## (bottom of the floor), y=height the far edge. The band spans the floor so
+## temperament-driven movement — retreat, kiting, chase — is visibly
+## directional instead of crushed into a flat strip.
+const SCREEN_FRONT := 610.0
+const SCREEN_BACK := 290.0
+## Team ring colors under each combatant (Digimon-style team identification).
+const RING_TEAM_A := Color(0.35, 0.65, 1.0, 0.85)
+const RING_TEAM_B := Color(1.0, 0.42, 0.32, 0.85)
 ## Presentation-only minimum on-screen gap between combatant sprites. The sim
 ## lets melee pets stop at attack_range (well under a sprite width), so the
 ## view must push sprites apart or engaged pets render as one blob. The floor
@@ -42,7 +49,7 @@ var _commands: Array = []
 var _playhead := 0.0
 var _cursor := 0
 var _sides := {}
-var _combatants: Array = []  # [{id, sprite: AnimatedSprite2D, world_pos, raise}]
+var _combatants: Array = []  # [{id, sprite, ring, world_pos, raise, ring_color}]
 var _bounds: ArenaBounds = null
 
 
@@ -80,7 +87,7 @@ func setup_team(
 	frames_list: Array, config: BattleConfig, round_index: int, round_count: int = 7
 ) -> void:
 	hud = get_node_or_null("Hud") as BattleHud
-	log_label = get_node_or_null("Log") as Label
+	log_label = get_node_or_null("LogPanel/Log") as Label
 	begin(config)
 	_bounds = config.bounds
 	var backdrop := arena_backdrop()
@@ -93,6 +100,10 @@ func setup_team(
 		if spawned == null:
 			continue
 		var pet := spawned.pet
+		var ring_color := RING_TEAM_A if pet.team == BattleEnums.Team.A else RING_TEAM_B
+		var ring := Sprite2D.new()
+		ring.texture = _ring_texture(ring_color)
+		add_child(ring)
 		var sprite := AnimatedSprite2D.new()
 		sprite.name = "Combatant%d" % pet.id
 		if frames_index < frames_list.size():
@@ -107,6 +118,8 @@ func setup_team(
 				{
 					"id": pet.id,
 					"sprite": sprite,
+					"ring": ring,
+					"ring_color": ring_color,
 					"world_pos": pet.position,
 					"raise": 0.0,
 				}
@@ -173,6 +186,36 @@ func _layout_sprites() -> void:
 		var sprite: AnimatedSprite2D = entry["sprite"]
 		sprite.position = Vector2(positions[i].x, positions[i].y - entry["raise"])
 		sprite.z_index = 100 - roundi(entry["world_pos"].y * 10.0)
+		# The team ring marks the pet's feet on the floor: an ellipse squashed
+		# for perspective, one depth step behind its sprite so the pet reads as
+		# standing ON the ring.
+		var ring: Sprite2D = entry["ring"]
+		var diameter: float = half_widths[i] * 2.5
+		ring.scale = Vector2(diameter, diameter * 0.4) / 128.0
+		ring.position = positions[i]
+		ring.z_index = 99 - roundi(entry["world_pos"].y * 10.0)
+
+
+## A soft radial ring used for team identification under each combatant.
+static func _ring_texture(color: Color) -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.6, 0.82, 1.0])
+	gradient.colors = PackedColorArray(
+		[
+			Color(color, 0.0),
+			Color(color, 0.25),
+			Color(color, 0.9),
+			Color(color, 0.0),
+		]
+	)
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 128
+	tex.height = 128
+	return tex
 
 
 ## Half the on-screen width of a combatant's idle frame (sprites are centred
@@ -208,6 +251,20 @@ func combatant_facing(index: int) -> bool:
 ## Test/inspection surface: half the on-screen width of the sprite at `index`.
 func combatant_half_width(index: int) -> float:
 	return _sprite_half_width(_combatants[index])
+
+
+## Test/inspection surface: the team ring color of the combatant at `index`.
+func combatant_ring_color(index: int) -> Color:
+	return _combatants[index]["ring_color"]
+
+
+## Test/inspection surface: current floor position of each team ring, in
+## spawn order.
+func combatant_ring_positions() -> Array:
+	var positions: Array = []
+	for entry in _combatants:
+		positions.append((entry["ring"] as Sprite2D).position)
+	return positions
 
 
 ## Test/inspection surface: current screen position of every combatant sprite,
@@ -253,7 +310,7 @@ func setup(player_frames: SpriteFrames, enemy_frames: SpriteFrames, config: Batt
 		return
 	player.sprite_frames = player_frames
 	enemy.sprite_frames = enemy_frames
-	log_label = get_node("Log") as Label
+	log_label = get_node("LogPanel/Log") as Label
 	begin(config)
 	register_sides_from_spawns(
 		player, get_node("PlayerHp") as Range, enemy, get_node("EnemyHp") as Range

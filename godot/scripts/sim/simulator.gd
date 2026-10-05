@@ -10,6 +10,10 @@ extends RefCounted
 
 const PROJECTILE_SPEED := 5.0
 const TIMID_RETREAT_HP_FRACTION := 0.3
+## Attack-range tolerance: diagonal approaches can land a few ULP past the
+## exact range where the next movement step rounds away to nothing (see
+## _try_attack). Far below any readable distance, deterministic.
+const ATTACK_RANGE_EPSILON := 0.001
 ## Uniform body radius for pet-vs-pet separation (FR4). Uniform until sprite
 ## metrics exist; kept well below the default attack range so melee/ranged
 ## equilibrium distances never trigger separation jitter.
@@ -118,7 +122,15 @@ func _try_attack(pet: SimPet) -> void:
 	if target == null or not target.is_alive:
 		return
 	var on_cooldown := pet.ticks_since_last_attack < pet.config.stats.attack_cooldown_ticks
-	var out_of_range := pet.position.distance_to(target.position) > pet.config.stats.attack_range
+	# Range check carries a tiny tolerance: the melee approach stops AT range,
+	# but a diagonal approach lands at range +/- a few ULP that can exceed the
+	# float precision of the position itself, leaving a pet forever unable to
+	# close the gap (observed as a whole battle freezing at tick 6). One
+	# thousandth of a world unit is far below any readable distance.
+	var out_of_range := (
+		pet.position.distance_to(target.position)
+		> pet.config.stats.attack_range + ATTACK_RANGE_EPSILON
+	)
 	if on_cooldown or out_of_range:
 		return
 	pet.ticks_since_last_attack = 0

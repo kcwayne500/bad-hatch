@@ -71,7 +71,7 @@
         "secondTabWidth": 65
       },
       "widgets_values": [
-        "arena_hall_floor"
+        "arena_hall_floor_v2"
       ]
     },
     {
@@ -158,10 +158,10 @@
         "secondTabWidth": 65
       },
       "widgets_values": [
-        "Flat painted stone floor texture in a soft Ghibli anime illustration style, cozy storybook painterly brushwork, warm flagstones seen perfectly from the side, zero perspective, subtle hand-painted grain, soft torchlight glow, flat color blocking, no objects, no creatures, no text, fills the whole frame.",
-        1024,
-        256,
-        909,
+        "Seamless flat texture of warm stone flagstones seen perfectly from directly above, top-down orthographic game battle floor, painted Ghibli anime illustration style, cozy storybook painterly brushwork, even rounded flagstones with subtle hand-painted grain and soft warm lighting, the texture fills the entire frame edge to edge with no walls, no fences, no torches, no boundary, no objects, no horizon, no creatures, no text.",
+        1152,
+        648,
+        7171,
         8,
         "z_image_turbo_int8_convrot.safetensors",
         "qwen_3_4b_fp8_mixed.safetensors",

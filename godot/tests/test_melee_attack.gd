@@ -13,7 +13,7 @@ func _stats(attack_damage: float = 10.0, cooldown: int = 3, armor: float = 0.0) 
 func _sim(a: PetStats, b: PetStats) -> Simulator:
 	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", a)]
 	var team_b: Array[PetConfig] = [PetConfig.new("Beta", b)]
-	return Simulator.new(BattleConfig.new(13, ArenaBounds.new(20.0, 10.0), team_a, team_b))
+	return Simulator.new(BattleConfig.new(13, ArenaBounds.new(19.0, 10.0), team_a, team_b))
 
 
 func _pet(sim: Simulator, team: BattleEnums.Team) -> SimPet:

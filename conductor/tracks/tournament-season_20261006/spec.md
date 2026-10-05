@@ -36,6 +36,7 @@ Everything remains deterministic: identical seed → identical season. The sim s
 - Add pet-vs-pet collision separation to the simulator: pets exert deterministic repulsion when overlapping or within a minimum body radius, so creatures jostle and can surround targets in 2v2 without stacking on one point.
 - Pure deterministic math (no physics engine, no randomness beyond the seeded RNG); replay-identical and headless-testable.
 - Existing movement AI (chase, ranged kiting, Timid retreat, Clever targeting) and range-gated attacks are unchanged.
+- Spawn placement offsets the two teams in depth (team A on a northern line, team B on a southern line, deterministic — no RNG) so 1v1 engagements run diagonally across the arena and depth-wise temperament behavior is visible in the bird's-eye view. (Amended 2026-10-06 at user request.)
 
 ### FR5 — Data-driven season config
 - Season tuning lives in a versioned JSON config (e.g. `godot/samples/season_config.json`): bracket shape, rounds, stat-budget base + per-round growth factors, stablemate stat/tier offsets, reward drafts, stocks count.
@@ -56,7 +57,7 @@ Everything remains deterministic: identical seed → identical season. The sim s
 - **In-battle HUD**: name + HP bar per pet, round indicator; readable at 1× speed.
 - Reward draft: 3 clickable cards with food icons and amounts.
 - Run-end summary: rounds won, stocks left/lost, final diet branch; distinct champion vs defeat treatment.
-- Arena backdrops: AI-painted parallax Backyard Meadow + Tournament Hall (ComfyUI local pipeline; arenas/UI only, creatures stay procedural), mapped to early/late bracket stages; clean horizontal battle-line floor.
+- Arena backdrops: AI-painted bird's-eye floors for Backyard Meadow + Tournament Hall (ComfyUI local pipeline; arenas/UI only, creatures stay procedural), mapped to early/late bracket stages; clean horizontal battle-line floor.
 
 ### FR8 — Season CLI
 - New headless CLI `godot/scripts/cli/season_cli_main.gd` following the battle CLI pattern:
@@ -82,7 +83,7 @@ Everything remains deterministic: identical seed → identical season. The sim s
 - **AC6** — Reward draft: each round win yields exactly 3 deterministic options in the specified A/B/C shapes; claiming exactly one restocks inventory; options cannot be re-claimed; draft content is stable for the same seed/round.
 - **AC7** — SliceFlow is fully replaced: no `slice_flow.gd` in the tree; the panel runs the full season loop; all former slice coverage has a season equivalent; the full suite passes with the coverage gate.
 - **AC8** — UI is placeholder-free: season hub, matchup screen, in-battle HP/name HUD, 3-card reward draft, and run-end summary are all present, themed, and driven by real state (no mock data paths).
-- **AC9** — Arena backdrops: both parallax arenas render behind battles (meadow for early rounds, hall for late/championship) with a clean horizontal battle floor; creatures remain procedural art.
+- **AC9** - Arena presentation: battles render on a bird's-eye painted floor that fills the screen (Digimon World Championship style; amended 2026-10-06 from side-view parallax bands at user request): one full-screen top-down floor texture per arena (meadow for early rounds, hall for late/championship), no sky or horizon; each combatant stands on a code-drawn team ring (team A blue, team B red); pets are placed by depth (world y maps down the floor) and z-sorted by depth; the battle log renders in a framed box at the top; creatures remain procedural art. Spawn lines are offset in depth (team A north, team B south) so temperament-driven movement — retreat, kiting, chase — is visibly directional.
 - **AC10** — Season config JSON drives bracket shape/budgets/rewards; editing a value in the config changes season behavior (verified by a config-parsing test and a CLI spot-check).
 - **AC11** — Difficulty tuning report: batch CLI output showing round-by-round player win rates consistent with the ramp target, archived in `reports/`.
 

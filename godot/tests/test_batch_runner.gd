@@ -18,7 +18,7 @@ func _stats(
 func _template() -> BattleConfig:
 	var team_a: Array[PetConfig] = [PetConfig.new("Alpha", _stats(100.0, 100.0))]
 	var team_b: Array[PetConfig] = [PetConfig.new("Biscuit", _stats())]
-	return BattleConfig.new(500, ArenaBounds.new(20.0, 10.0), team_a, team_b)
+	return BattleConfig.new(500, ArenaBounds.new(19.0, 10.0), team_a, team_b)
 
 
 func test_batch_win_counts_sum_to_battle_count() -> void:
