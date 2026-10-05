@@ -135,6 +135,12 @@ func has_evolved() -> bool:
 	return evolution_interval >= EVOLUTION_INTERVAL
 
 
+## The untrained, un-evolved juvenile baseline. The opponent stat budget
+## anchors to this (not effective_stats) so raising is a real edge (spec FR2).
+func base_stats() -> PetStats:
+	return _base_stats
+
+
 ## Base stats with the trained power bonus folded into AttackDamage and, once
 ## the pet has evolved, the evolution branch's stat identity applied on top.
 func effective_stats() -> PetStats:

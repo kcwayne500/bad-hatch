@@ -132,3 +132,23 @@ func test_mid_season_defeat_does_not_end_run_but_exhausted_stocks_do() -> void:
 	# The next defeat with zero stocks ends the run.
 	assert_false(flow.report_result(BattleEnums.Team.B))
 	assert_true(flow.season_over)
+
+
+func test_opponents_stay_anchored_to_base_stats_when_the_pet_trains() -> void:
+	# Raising must be a real edge (spec FR2, user amendment 2026-10-06): the
+	# stat budget anchors to the pet's BASE juvenile stats, so training cannot
+	# scale the enemies up with the player.
+	var flow := _new_flow()
+	var untrained_opponent: PetConfig = flow.next_battle().team_b[0]
+	flow.raise.train()
+	var trained_opponent: PetConfig = flow.next_battle().team_b[0]
+	assert_eq(
+		trained_opponent.stats.attack_damage,
+		untrained_opponent.stats.attack_damage,
+		"opponent damage must not scale with the player's training"
+	)
+	assert_eq(
+		trained_opponent.stats.max_hp,
+		untrained_opponent.stats.max_hp,
+		"opponent hp must not scale with the player's training"
+	)

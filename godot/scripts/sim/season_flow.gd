@@ -61,7 +61,14 @@ func next_battle() -> BattleConfig:
 	if season_over:
 		return null
 	var team_size := config.get_team_size_for_round(round_index)
+	# Opponents ramp from the pet's BASE juvenile stats, not its effective
+	# stats: anchoring to effective stats would scale enemies up with every
+	# training session and evolution, making raising mathematically
+	# irrelevant. Anchored to base, the ramp models a "week-N pet of a real
+	# player" (product.md) and raising becomes the strategic edge. The
+	# stablemate stays relative to effective stats — an ally keeps pace.
 	var player_stats := raise.effective_stats()
+	var anchor_stats := raise.base_stats()
 	var rng := SeededRng.new(battle_seed() + _OPPONENT_SEED_OFFSET)
 	var team_a: Array[PetConfig] = [_player_config()]
 	# Team rounds focus-fire: opponents get the ramp factor scaled down by the
@@ -78,7 +85,7 @@ func next_battle() -> BattleConfig:
 		battle_seed(),
 		ArenaBounds.new(ARENA_WIDTH, ARENA_HEIGHT),
 		team_a,
-		OpponentGenerator.generate_opponents(rng, round_index, player_stats, config, factor)
+		OpponentGenerator.generate_opponents(rng, round_index, anchor_stats, config, factor)
 	)
 
 

@@ -23,9 +23,10 @@ Everything remains deterministic: identical seed → identical season. The sim s
 - Determinism: season state transitions derive from the seed and player inputs only; same seed + same actions → identical season.
 
 ### FR2 — Seeded opponent generation (ghost stat budget)
-- Opponent stats are generated from a **stat budget relative to the player pet's effective stats** multiplied by a per-round growth factor (round 1 ≈ ×1.0 → round 7 ≈ ×1.6), configured in the season JSON config.
+- Opponent stats are generated from a **stat budget relative to the player pet's BASE juvenile stats** (see amendment below) multiplied by a per-round growth factor (round 1 ≈ ×1.0 → round 7 ≈ ×1.6), configured in the season JSON config.
 - Budget-to-stat conversion is deterministic (seeded RNG, same seeded-RNG conventions as the sim) and distributes the budget into HP / attack / cooldown / speed / range / armor / dodge per archetype.
 - The budget envelope keeps opponents plausible as "a real player's week-N pet"; AI-filler composition is invisible to the player.
+- **Amendment 2026-10-06 (user):** the budget anchors to the pet's BASE stats, not effective stats — anchoring to effective stats scaled enemies up with every training session and evolution, making raising mathematically irrelevant ("i always win without doing anything"). Anchored to base, the ramp models a week-N pet and raising (training bonus, diet evolution) becomes the strategic edge. Stablemates stay relative to effective stats. Difficulty re-verified: do-nothing probe unchanged (champions 50.0% over 150 seasons).
 - Difficulty pacing target: round 1 a near-guaranteed win, ramping to a hard, roughly coin-flip championship. Verified with the season CLI (FR8) batch reports.
 
 ### FR3 — 2v2 team fights & stablemate
