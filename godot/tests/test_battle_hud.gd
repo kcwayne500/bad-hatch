@@ -169,3 +169,28 @@ func _setup_team_battle(config: BattleConfig, round_index: int = 5) -> BattleCon
 	add_child(battle)
 	battle.setup_team(_frames_for(config), config, round_index, 7)
 	return battle
+
+
+func test_engaged_sprites_never_overlap_on_screen() -> void:
+	var flow := SeasonFlow.new(
+		RaiseState.new(PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)), 20261006
+	)
+	var battle := _setup_team_battle(flow.next_battle(), 1)
+	for i in 600:
+		battle.advance(1.0 / 30.0)
+		if battle.finished:
+			break
+	var positions: Array = battle.combatant_positions()
+	assert_true(
+		absf(positions[1].x - positions[0].x) >= BattleController.MIN_VISUAL_GAP - 0.001,
+		"two engaged pets must read as separate sprites, not one blob"
+	)
+
+
+func test_team_b_faces_toward_team_a() -> void:
+	var flow := SeasonFlow.new(
+		RaiseState.new(PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0)), 20261006
+	)
+	var battle := _setup_team_battle(flow.next_battle(), 1)
+	assert_false(battle.combatant_facing(0), "team A faces right (art default)")
+	assert_true(battle.combatant_facing(1), "team B is flipped to face left")

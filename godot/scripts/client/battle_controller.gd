@@ -21,6 +21,11 @@ const SCREEN_LEFT := 200.0
 const SCREEN_RIGHT := 1080.0
 const SCREEN_FRONT := 430.0
 const SCREEN_BACK := 350.0
+## Presentation-only minimum on-screen gap between combatant sprites. The sim
+## lets melee pets stop at attack_range (well under a sprite width), so the
+## view must push sprites apart or engaged pets render as one blob. The sim
+## never sees this — it only affects where sprites are drawn.
+const MIN_VISUAL_GAP := 96.0
 
 var log_label: Label = null
 var finished := false
@@ -91,6 +96,8 @@ func setup_team(
 		if frames_index < frames_list.size():
 			sprite.sprite_frames = frames_list[frames_index]
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		# Creature art faces right by default; team B turns to face team A.
+		sprite.flip_h = pet.team == BattleEnums.Team.B
 		add_child(sprite)
 		(
 			_combatants
@@ -135,11 +142,30 @@ func dress_combatant(index: int, dir: String, scale: int) -> void:
 	_place_combatant(entry)
 
 
-func _place_combatant(entry: Dictionary) -> void:
-	var screen := _world_to_screen(entry["world_pos"])
-	var sprite: AnimatedSprite2D = entry["sprite"]
-	sprite.position = Vector2(screen.x, screen.y - entry["raise"])
-	sprite.z_index = 100 - roundi(entry["world_pos"].y * 10.0)
+func _place_combatant(_entry: Dictionary) -> void:
+	_layout_sprites()
+
+
+## Screen-space layout: every world position maps onto the fighting strip,
+## then a presentation-only pass pushes overlapping sprites apart along x so
+## engaged pets read as two creatures. Sim positions stay authoritative — the
+## separation never feeds back into the sim.
+func _layout_sprites() -> void:
+	var positions: Array = []
+	for entry in _combatants:
+		positions.append(_world_to_screen(entry["world_pos"]))
+	for i in positions.size():
+		for j in range(i + 1, positions.size()):
+			var gap := MIN_VISUAL_GAP - absf(positions[j].x - positions[i].x)
+			if gap > 0.0:
+				var dir := 1.0 if positions[j].x >= positions[i].x else -1.0
+				positions[i].x -= dir * gap / 2.0
+				positions[j].x += dir * gap / 2.0
+	for i in _combatants.size():
+		var entry: Dictionary = _combatants[i]
+		var sprite: AnimatedSprite2D = entry["sprite"]
+		sprite.position = Vector2(positions[i].x, positions[i].y - entry["raise"])
+		sprite.z_index = 100 - roundi(entry["world_pos"].y * 10.0)
 
 
 func _world_to_screen(pos: Vector2) -> Vector2:
@@ -153,6 +179,13 @@ func _world_to_screen(pos: Vector2) -> Vector2:
 ## Test/inspection surface: number of spawned combatant sprites.
 func combatant_count() -> int:
 	return _combatants.size()
+
+
+## Test/inspection surface: whether the sprite at `index` is flipped to face
+## left (team B) or keeps the art's right-facing default (team A).
+func combatant_facing(index: int) -> bool:
+	var sprite: AnimatedSprite2D = _combatants[index]["sprite"]
+	return sprite.flip_h
 
 
 ## Test/inspection surface: current screen position of every combatant sprite,

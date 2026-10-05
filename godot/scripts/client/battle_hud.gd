@@ -20,6 +20,9 @@ func _team_column(team: BattleEnums.Team) -> VBoxContainer:
 	if _columns.is_empty():
 		var layout := HBoxContainer.new()
 		layout.set_anchors_preset(Control.PRESET_FULL_RECT)
+		# The round indicator owns a top strip; rows start below it so the
+		# label can never overlap the first name.
+		layout.offset_top = 30.0
 		layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(layout)
 		for side in 2:
@@ -109,7 +112,10 @@ func set_round(round_index: int, round_count: int) -> void:
 		_round_label = Label.new()
 		_round_label.name = "RoundLabel"
 		_round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_round_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		# Own full-width strip at the top, clear of the combatant rows.
+		_round_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		_round_label.offset_top = 4.0
+		_round_label.offset_bottom = 26.0
 		add_child(_round_label)
 	_round_label.text = "Round %d of %d" % [round_index, round_count]
 
