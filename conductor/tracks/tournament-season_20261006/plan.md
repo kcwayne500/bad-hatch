@@ -108,3 +108,8 @@
   - Verify: docs diff review; commit `docs: tournament season loop documentation`.
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Final checkpoint per workflow: full-suite green + coverage gate + lint/format; manual verification plan (full season in the real game, champion and defeat paths); user confirmation; git note; `[checkpoint: <sha7>]`; plan commit.
+## Phase: Review Fixes
+
+- [x] Task: Apply review suggestions `5c73234`
+  - High: hide legacy battle side-UI on the team path; Medium: config validation, reward seed keying, base-stats copies, arena-split dedup; quick Lows: dead code, stale docstrings, shared juvenile defaults, typed vars.
+  - Verify: gd-tools test --coverage --min 80, gd-tools lint, gd-tools format --check all clean.
