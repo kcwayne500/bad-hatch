@@ -40,6 +40,7 @@ var _panels := {}
 var _battle_host: Node = null
 var _food_buttons := {}
 var _chips: Array = []
+var _draft_cards: Array = []
 var _reported := true
 
 
@@ -104,11 +105,12 @@ func _on_start_pressed() -> void:
 
 
 ## Begin a run. An empty/whitespace name falls back to "Rusty" (slice parity).
-func start_game(pet_name: String = "") -> void:
+## Tests pass explicit `base_stats` to script deterministic outcomes.
+func start_game(pet_name: String = "", base_stats: PetStats = null) -> void:
 	var chosen := pet_name.strip_edges() if pet_name != "" else ""
+	var stats := base_stats if base_stats != null else default_base_stats()
 	flow = SeasonFlow.new(
-		RaiseState.new(default_base_stats(), chosen if chosen != "" else "Rusty", PLAYER_SPECIES),
-		SEASON_SEED
+		RaiseState.new(stats, chosen if chosen != "" else "Rusty", PLAYER_SPECIES), SEASON_SEED
 	)
 	raise_log_text.text = "%s enters the season!" % flow.raise.name
 	_show("HubPanel")
@@ -222,6 +224,9 @@ func _paint_diet_hint() -> void:
 
 
 func _matchup_summary() -> String:
+	if flow.season_over:
+		# A finished season has no next battle to preview.
+		return "The season is over."
 	var config: BattleConfig = flow.next_battle()
 	var names: Array[String] = []
 	for pet in config.team_b:
@@ -251,21 +256,55 @@ func begin_battle() -> void:
 	battle = packed.instantiate() as BattleController
 	_battle_host.add_child(battle)
 	last_config = flow.next_battle()
+	# Per-combatant dressing in spawn order (team A first): the player and the
+	# stablemate share the player's species/branch art; season opponents pick
+	# baked roster creatures deterministically by (round, slot).
 	var player_dir := PetArt.player_dir(flow.raise.species, flow.raise.evolution_branch)
 	var player_scale := PetArt.species_scale(flow.raise.species)
-	# Season opponents have no name-keyed art: (round, slot) picks a baked
-	# roster creature deterministically. Task: in-battle HUD replaces the fixed
-	# Player/Enemy pair with per-combatant dressing.
-	var opponent_dir := PetArt.season_opponent_dir(flow.round_index, 0)
-	var opponent_scale := PetArt.species_scale(PetArt.season_opponent_species(flow.round_index, 0))
-	battle.setup(
-		SpriteFramesBuilder.build(player_dir), SpriteFramesBuilder.build(opponent_dir), last_config
-	)
-	battle.dress("Player", player_dir, player_scale)
-	battle.dress("Enemy", opponent_dir, opponent_scale)
+	var dressings := []
+	for i in last_config.team_a.size():
+		dressings.append({"dir": player_dir, "scale": player_scale})
+	for slot in last_config.team_b.size():
+		var dir := PetArt.season_opponent_dir(flow.round_index, slot)
+		(
+			dressings
+			. append(
+				{
+					"dir": dir,
+					"scale":
+					PetArt.species_scale(PetArt.season_opponent_species(flow.round_index, slot)),
+				}
+			)
+		)
+	var frames := []
+	for dressing in dressings:
+		frames.append(SpriteFramesBuilder.build(dressing["dir"]))
+	battle.setup_team(frames, last_config, flow.round_index, _chips.size())
+	for i in dressings.size():
+		battle.dress_combatant(i, dressings[i]["dir"], dressings[i]["scale"])
 	battle.log_label = battle_log_text
 	_reported = false
 	_show("BattlePanel")
+
+
+## Resolves a finished battle's outcome against the season flow and routes to
+## the right screen. A timed-out draw resolves as a defeat: nobody won the
+## round, so the run pays a stock (or ends) exactly as on an outright loss —
+## otherwise draws would allow infinite free retries.
+func _resolve_battle_outcome(winner, draw_note: String = "") -> void:
+	var counted: BattleEnums.Team = winner if winner != null else BattleEnums.Team.B
+	var survived := flow.report_result(counted)
+	if flow.champion:
+		_show_end(_summary_text())
+	elif not survived:
+		_show_end(_summary_text())
+	elif counted == BattleEnums.Team.A:
+		# Every win pends its reward draft (spec FR6).
+		_show_draft()
+	elif draw_note != "":
+		_show_round_end(draw_note)
+	else:
+		_show_round_end("Defeat. Feed, train, and try the round again!")
 
 
 func _process(delta: float) -> void:
@@ -282,25 +321,107 @@ func tick(delta: float) -> void:
 	_reported = true
 	var winner = battle.winner
 	if winner == null:
-		# The sim times out into a draw; calling it a defeat would contradict
-		# the "Draw!" line already on screen.
-		_show_round_end("%s's bout ended in a draw. Try the round again." % flow.raise.name)
+		# The sim times out into a draw; calling it a clean defeat would
+		# contradict the "Draw!" line already on screen, but the round is
+		# still lost — the note keeps the two stories straight.
+		_resolve_battle_outcome(
+			winner,
+			"%s's bout ended in a draw. The round is lost — restock and retry!" % flow.raise.name
+		)
 		return
-	var survived := flow.report_result(winner)
+	_resolve_battle_outcome(winner)
+
+
+## Builds the three deterministic reward cards from the pending draft. The
+## options come straight from RewardDraft.generate via the flow — the panel
+## never invents prizes.
+func _show_draft() -> void:
+	_clear_draft_cards()
+	var row := get_node("DraftPanel/DraftBox/DraftRow") as HBoxContainer
+	var options := flow.reward_options()
+	for i in options.size():
+		var card := PanelContainer.new()
+		var box := VBoxContainer.new()
+		box.custom_minimum_size = Vector2(200, 0)
+		card.add_child(box)
+		var title := Label.new()
+		title.text = "Option %s" % ["A", "B", "C"][i]
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(title)
+		var desc := Label.new()
+		desc.text = _option_text(options[i])
+		desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(desc)
+		var claim := Button.new()
+		claim.text = "Claim"
+		claim.pressed.connect(claim_draft.bind(i))
+		box.add_child(claim)
+		row.add_child(card)
+		_draft_cards.append(card)
+	_show("DraftPanel")
+
+
+func _clear_draft_cards() -> void:
+	var row := get_node("DraftPanel/DraftBox/DraftRow") as HBoxContainer
+	for child in row.get_children():
+		row.remove_child(child)
+		child.queue_free()
+	_draft_cards.clear()
+
+
+static func _option_text(option: Array) -> String:
+	var parts: Array[String] = []
+	for entry in option:
+		parts.append("+%d %s" % [entry["amount"], _food_label(entry["food"])])
+	return ", ".join(parts)
+
+
+## Claims the drafted reward at `option_index` (one-shot per win). A successful
+## claim restocks the real inventory and returns the player to the hub.
+func claim_draft(option_index: int) -> bool:
+	if flow == null or not flow.can_claim_reward():
+		return false
+	if not flow.claim_reward(option_index):
+		return false
+	raise_log_text.text = "Stocked up! The draft is spent."
+	_show("HubPanel")
+	refresh_hub()
+	return true
+
+
+## Test/inspection surface: number of drafted reward cards.
+func draft_card_count() -> int:
+	return _draft_cards.size()
+
+
+## Test/inspection surface: the visible text of each draft card.
+func draft_texts() -> Array[String]:
+	var row := get_node("DraftPanel/DraftBox/DraftRow") as HBoxContainer
+	var texts: Array[String] = []
+	for card in row.get_children():
+		var box := (card as PanelContainer).get_child(0) as VBoxContainer
+		texts.append(
+			"%s\n%s" % [(box.get_child(0) as Label).text, (box.get_child(1) as Label).text]
+		)
+	return texts
+
+
+## The run-end summary: everything it reports is read from the finished flow —
+## champion runs and defeated runs get visibly different treatment.
+func _summary_text() -> String:
+	var stocks_lost: int = flow.config.get_stocks() - flow.stocks
+	var form := flow.raise.evolution_name
+	if form == "":
+		form = "no evolution yet"
 	if flow.champion:
-		_show_end("%s is the season CHAMPION!" % flow.raise.name)
-	elif not survived:
-		_show_end("The season ends here. %s fought %d rounds." % [flow.raise.name, flow.rounds_won])
-	elif flow.can_claim_reward():
-		# Reward draft screens land in the next task; until then the win is
-		# acknowledged on the hub without granting anything.
-		raise_log_text.text = "Victory! The prize awaits..."
-		_show("HubPanel")
-		refresh_hub()
-	else:
-		raise_log_text.text = "Victory! On to the next round."
-		_show("HubPanel")
-		refresh_hub()
+		return (
+			"CHAMPION!\n%s took the title!\nRounds won: %d · Stocks left: %d · Final form: %s"
+			% [flow.raise.name, flow.rounds_won, flow.stocks, form]
+		)
+	return (
+		"The season ends here.\nRounds won: %d · Stocks left: %d · Stocks lost: %d · Final form: %s"
+		% [flow.rounds_won, flow.stocks, stocks_lost, form]
+	)
 
 
 ## A round that must be retried: back to the hub with a log line.
@@ -323,6 +444,28 @@ func retry() -> void:
 		return
 	_show("HubPanel")
 	refresh_hub()
+
+
+## Full AI-assisted season through the real UI path (headless-test parity with
+## the slice playthrough): battles via tick(), rewards auto-claimed (option 0),
+## defeats retried while stocks last. Returns "OK: ..." or "FAIL: ...".
+func run_headless_playthrough() -> String:
+	start_game("Rusty")
+	var rounds := 0
+	while flow != null and not flow.season_over:
+		rounds += 1
+		if rounds > 100:
+			return "FAIL: season did not finish"
+		begin_battle()
+		for i in 20000:
+			tick(1.0 / 30.0)
+			if current_panel() != "battle":
+				break
+		if current_panel() == "battle":
+			return "FAIL: battle did not finish"
+		if current_panel() == "draft":
+			claim_draft(0)
+	return "OK: playthrough complete, champion=%s" % flow.champion
 
 
 func _clear_battle() -> void:
