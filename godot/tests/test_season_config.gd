@@ -32,10 +32,10 @@ func test_team_budget_multiplier_must_be_positive() -> void:
 	assert_null(SeasonConfig.from_dict({"stat_budget": {"team_multiplier": 0.0}}))
 
 
-func test_default_budget_factor_grows_from_0_85_to_1_0() -> void:
+func test_default_budget_factor_grows_from_0_85_to_1_07() -> void:
 	var cfg := SeasonConfig.from_dict({})
 	assert_almost_eq(cfg.get_budget_factor(1), 0.85, 0.0001)
-	assert_almost_eq(cfg.get_budget_factor(7), 1.0, 0.0001)
+	assert_almost_eq(cfg.get_budget_factor(7), 1.07, 0.0001)
 	# Monotonic increase across the bracket.
 	var prev: float = cfg.get_budget_factor(1)
 	for round_index in range(2, 8):

@@ -17,9 +17,10 @@ const DEFAULT_TEAM_SIZE := 2
 const DEFAULT_BUDGET_START := 0.85
 ## Championship factor sits at parity: with the +-10% per-stat budget jitter
 ## this plays as a genuine coin flip, while any factor above ~1.05 turns the
-## hit-race math unwinnable for the player (empirically verified via the
-## season batch CLI, AC11).
-const DEFAULT_BUDGET_END := 1.0
+## Championship parity: 1.07 empirically bisects to a ~50% champion rate
+## and a ~51% round-7 attempt win rate over 150-season batches (AC11;
+## re-tuned after the bird's-eye geometry pivot flattened the curve).
+const DEFAULT_BUDGET_END := 1.07
 ## Per-pet budget multiplier for team rounds (2v2): two opponents at factor f
 ## focus-fire a single target, so parity-per-pet plays far harder than a solo
 ## fight at the same factor. Empirically tuned via the season batch CLI so
