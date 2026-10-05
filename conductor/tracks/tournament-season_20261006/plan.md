@@ -82,7 +82,7 @@
   - RED: create `godot/tests/test_season_panel_flow.gd` — full loop through panel: matchup → battle → 3-card draft (clickable, one-shot) → next round → run-end summary (rounds won, stocks left/lost, final diet branch; distinct champion vs defeat treatment); SliceFlow absence asserted (script no longer loadable); migrated panel has no slice_flow.gd references.
   - GREEN: implement draft cards + summary views; migrate `slice_flow_panel.gd` → season panel; **delete `godot/scripts/sim/slice_flow.gd`**; replace slice-specific tests with season equivalents.
   - Verify: `gd-tools test --coverage --min 80` full suite; grep confirms zero `slice_flow` references; commit `feat(ui): full season loop UI and SliceFlow retirement`.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol (manual verification plan includes running the real game scene and completing a full season by hand).
 
 ## Phase 7: Arena Backdrops [checkpoint: efae27a]
