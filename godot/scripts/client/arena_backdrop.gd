@@ -8,9 +8,10 @@ extends Sprite2D
 
 const STAGE_MEADOW := "meadow"
 const STAGE_HALL := "hall"
+## Display names for the two demo stages, keyed by stage_for_round values —
+## the single round→arena table the hub reuses for its header text.
+const STAGE_NAMES := {STAGE_MEADOW: "Backyard Meadow", STAGE_HALL: "Tournament Hall"}
 const ARENA_ROOT := "res://art/arenas/"
-const VIEW_WIDTH := 1152.0
-const VIEW_HEIGHT := 648.0
 
 var current_stage := ""
 

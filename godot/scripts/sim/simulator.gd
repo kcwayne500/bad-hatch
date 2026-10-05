@@ -32,7 +32,7 @@ var _spawns: Array[WorldPet]
 var _projectiles: Array[Projectile] = []
 var _ko_announced := {}
 var _battle_over := false
-var _winner = null
+var _winner: Variant = null
 
 
 func _init(config: BattleConfig) -> void:
@@ -40,6 +40,10 @@ func _init(config: BattleConfig) -> void:
 	_rng = SeededRng.new(config.seed)
 	_spawns = World.create(config).pets
 	for spawn in _spawns:
+		assert(
+			spawn.config.stats.attack_range > BODY_RADIUS * 2.0,
+			"attack_range must exceed the collision diameter (2 x BODY_RADIUS) or melee can never connect"
+		)
 		pets.append(SimPet.new(spawn))
 
 
@@ -189,9 +193,11 @@ func select_target(pet: SimPet) -> SimPet:
 
 ## Deterministic pet-vs-pet collision separation (FR4): overlapping alive
 ## pets are pushed apart symmetrically, pure math with no RNG draws so
+## Deterministic collision pass: any two alive pets closer than the collision
+## diameter are pushed symmetrically apart (half the overlap each), so sprites
+## can never occupy the same floor spot. Pure math with zero RNG draws, so
 ## replays stay byte-identical. Exactly coincident pets split along +x by
-## id order. Public despite internal use, mirroring the C# `internal`
-## SelectTarget exposed for tests.
+## id order.
 func resolve_collisions() -> void:
 	var alive: Array[SimPet] = []
 	for pet in pets:

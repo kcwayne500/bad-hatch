@@ -12,6 +12,19 @@ func _new_rusty() -> RaiseState:
 	return RaiseState.new(_base_stats(), "Rusty")
 
 
+func test_base_stats_are_copied_in_and_out() -> void:
+	# RefCounted law: the raise baseline must be insulated from callers —
+	# mutating the stats passed in, or the anchor handed out, must not
+	# corrupt the opponent budget anchor (review Medium).
+	var stats := PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.1, 0.0)
+	var raise := RaiseState.new(stats, "Rusty")
+	stats.attack_damage = 999.0
+	assert_eq(raise.base_stats().attack_damage, 10.0, "constructor must copy")
+	var anchor: PetStats = raise.base_stats()
+	anchor.attack_damage = 999.0
+	assert_eq(raise.base_stats().attack_damage, 10.0, "hand-out must copy")
+
+
 func test_new_state_starts_at_day1_with_baseline_meters() -> void:
 	var raise := _new_rusty()
 	assert_eq(raise.day, 1)

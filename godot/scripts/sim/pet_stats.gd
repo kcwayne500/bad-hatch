@@ -31,3 +31,10 @@ func _init(
 	attack_range = attack_range_value
 	armor = armor_value
 	dodge_chance = dodge_chance_value
+
+
+## The canonical unraised juvenile baseline shared by the season hub's new
+## game and the CLI probe pet (armor 0.10 so the TANK branch's +30% is a
+## real move — one place, so sim and UI probes never drift apart).
+static func juvenile_defaults() -> PetStats:
+	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.1, 0.0)

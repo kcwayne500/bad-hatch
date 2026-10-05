@@ -168,3 +168,17 @@ func test_raising_creates_a_real_edge_over_the_late_bracket() -> void:
 		budget_opponent.stats.attack_damage * 2.0,
 		"trained damage must more than double the round-7 budget copy"
 	)
+
+
+func test_back_to_back_wins_seed_different_reward_drafts() -> void:
+	# The draft must key on the round that was WON, not the round at claim
+	# time: a round-6 win pends a draft, and winning the championship without
+	# claiming must not reuse the round-7 seed for the round-6 prize
+	# (review Medium).
+	var flow := _new_flow()
+	flow.round_index = 6
+	flow.report_result(BattleEnums.Team.A)
+	var first: Array = flow.reward_options()
+	flow.report_result(BattleEnums.Team.A)
+	var second: Array = flow.reward_options()
+	assert_ne(first, second, "two different won rounds must not share one reward seed")

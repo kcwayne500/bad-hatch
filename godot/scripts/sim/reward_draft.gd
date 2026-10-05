@@ -10,7 +10,8 @@ extends RefCounted
 ## Option shapes come from SeasonConfig; generation is pure and replay-safe.
 
 
-## Returns 3 options; each option is an Array of {"food": FoodType, "amount": int}
+## Returns one option per configured shape (three with the defaults); each
+## option is an Array of {"food": FoodType, "amount": int}
 ## entries. Rng draw order is fixed (A's food, B's first food, B's second-food
 ## offset) so the same seed and inventory reproduce identical options.
 static func generate(rng: SeededRng, config: SeasonConfig, inventory: FoodInventory) -> Array:

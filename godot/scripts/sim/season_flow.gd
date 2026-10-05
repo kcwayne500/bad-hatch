@@ -35,6 +35,10 @@ var champion: bool = false
 var rounds_won: int = 0
 var _attempt: int = 0
 var _reward_pending: bool = false
+## The round whose win pends the current reward draft — reward seeds key on
+## the round WON, not the round at claim time (review fix: back-to-back wins
+## without an intervening claim must not reuse one seed for two prizes).
+var _reward_round: int = 0
 
 
 func _init(
@@ -46,6 +50,7 @@ func _init(
 	stocks = config.get_stocks()
 
 
+## True when the current round fields two pets per side (2v2 team rounds).
 func is_team_round() -> bool:
 	return config.get_team_size_for_round(round_index) > 1
 
@@ -57,16 +62,17 @@ func battle_seed() -> int:
 	return season_seed + round_index * _ROUND_SEED_STRIDE + _attempt
 
 
+## Build the next battle (null once the season has ended). Opponents ramp
+## from the pet's BASE juvenile stats, not its effective stats: anchoring to
+## effective stats would scale enemies up with every training session and
+## evolution, making raising mathematically irrelevant. Anchored to base, the
+## ramp models a "week-N pet of a real player" (product.md) and raising
+## becomes the strategic edge. The stablemate stays relative to effective
+## stats — an ally keeps pace.
 func next_battle() -> BattleConfig:
 	if season_over:
 		return null
 	var team_size := config.get_team_size_for_round(round_index)
-	# Opponents ramp from the pet's BASE juvenile stats, not its effective
-	# stats: anchoring to effective stats would scale enemies up with every
-	# training session and evolution, making raising mathematically
-	# irrelevant. Anchored to base, the ramp models a "week-N pet of a real
-	# player" (product.md) and raising becomes the strategic edge. The
-	# stablemate stays relative to effective stats — an ally keeps pace.
 	var player_stats := raise.effective_stats()
 	var anchor_stats := raise.base_stats()
 	var rng := SeededRng.new(battle_seed() + _OPPONENT_SEED_OFFSET)
@@ -99,6 +105,7 @@ func report_result(winner: BattleEnums.Team) -> bool:
 	if winner == BattleEnums.Team.A:
 		rounds_won += 1
 		_reward_pending = true
+		_reward_round = round_index
 		if config.is_championship_round(round_index):
 			champion = true
 			season_over = true
@@ -123,10 +130,12 @@ func can_claim_reward() -> bool:
 	return _reward_pending
 
 
-## The three deterministic draft options for the pending reward (spec FR6).
-## Stable until claimed; derived from the season seed and current round.
+## The deterministic draft options for the pending reward (spec FR6).
+## Stable until claimed; derived from the season seed and the round that was
+## WON (not the round at claim time, which advances past wins). Options also
+## depend on the live food inventory (the rare-twist shape reads stock).
 func reward_options() -> Array:
-	var rng := SeededRng.new(season_seed + round_index * _ROUND_SEED_STRIDE + _REWARD_SEED_OFFSET)
+	var rng := SeededRng.new(season_seed + _reward_round * _ROUND_SEED_STRIDE + _REWARD_SEED_OFFSET)
 	return RewardDraft.generate(rng, config, raise.food_inventory)
 
 

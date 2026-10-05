@@ -6,8 +6,6 @@ extends RefCounted
 ## main(); run_season, run_batch and the render/write helpers hold the
 ## testable logic, mirroring BattleCli.
 
-const PROBE_STATS := "PetStats.new(100, 10, 15, 1.0, 0.5, 0, 0)"
-
 const USAGE := """usage:
   run   --seed <n> [--config <json>] [--ticks <n>]
   batch --count <n> --seed-base <n> [--config <json>] [--ticks <n>] [--report <path>]"""
@@ -18,7 +16,7 @@ const USAGE := """usage:
 ## option 0 after every win. Returns a plain Dictionary so reports and batch
 ## aggregation stay testable without Godot types.
 static func run_season(season_seed: int, config: SeasonConfig, tick_limit: int) -> Dictionary:
-	var raise := RaiseState.new(PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.0, 0.0), "Rusty")
+	var raise := RaiseState.new(PetStats.juvenile_defaults(), "Rusty")
 	var flow := SeasonFlow.new(raise, season_seed, config)
 	var rounds: Array = []
 	var stocks_used := 0

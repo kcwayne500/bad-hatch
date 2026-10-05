@@ -2,11 +2,14 @@ class_name OpponentGenerator
 extends RefCounted
 ## Seeded opponent & stablemate generation (tournament-season spec FR2/FR3).
 ##
-## Opponents are derived from the player's effective stats through a per-round
-## stat budget (SeasonConfig.get_budget_factor) with seeded per-stat jitter,
-## so difficulty scales with the roster, AI filler stays invisible inside the
-## budget, and the same season seed always reproduces the same roster.
-## Pure functions, no Godot scene types, headless-testable.
+## Opponents are derived from the player's BASE juvenile stats through a
+## per-round stat budget (SeasonConfig.get_budget_factor) with seeded
+## per-stat jitter, so difficulty scales with the roster, AI filler stays
+## invisible inside the budget, and the same season seed always reproduces
+## the same roster. The budget anchors to base stats so raising is a real
+## edge (spec FR2 amendment). `factor_override` (>= 0) replaces the config
+## ramp — SeasonFlow passes the team-scaled factor; tests use -1.0 to read
+## the default ramp. Pure functions, no Godot scene types, headless-testable.
 
 ## Seeded jitter band applied per stat around the budget-scaled baseline.
 const _JITTER_MIN := 0.9

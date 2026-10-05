@@ -83,10 +83,12 @@ func register_sides_from_spawns(
 ## sprite travel driven by MoveCommands — the deterministic sim is a
 ## free-movement arena, so the view must show pets actually moving.
 func setup_team(
-	frames_list: Array, config: BattleConfig, round_index: int, round_count: int = 7
+	frames_list: Array, config: BattleConfig, round_index: int, round_count: int
 ) -> void:
 	hud = get_node_or_null("Hud") as BattleHud
 	log_label = get_node_or_null("LogPanel/Log") as Label
+	if hud != null:
+		_hide_legacy_side_ui()
 	begin(config)
 	_bounds = config.bounds
 	var backdrop := arena_backdrop()
@@ -180,6 +182,10 @@ func _layout_sprites() -> void:
 				var dir := 1.0 if positions[j].x >= positions[i].x else -1.0
 				positions[i].x -= dir * gap / 2.0
 				positions[j].x += dir * gap / 2.0
+	# The push itself can carry sprites past the fighting strip's side
+	# margins; clamp afterwards so retreating pets never leave the floor.
+	for position in positions:
+		position.x = clampf(position.x, SCREEN_LEFT, SCREEN_RIGHT)
 	for i in _combatants.size():
 		var entry: Dictionary = _combatants[i]
 		var sprite: AnimatedSprite2D = entry["sprite"]
@@ -276,16 +282,16 @@ func combatant_positions() -> Array:
 
 
 ## Test/inspection surface: the round indicator text ("" when no HUD).
-## The painted parallax arena (spec FR7/AC9), or null when the battle scene
+func round_text() -> String:
+	return hud.round_text() if hud != null else ""
+
+
+## The painted bird's-eye floor (spec FR7/AC9), or null when the battle scene
 ## ships without one.
 func arena_backdrop() -> ArenaBackdrop:
 	if _backdrop == null:
 		_backdrop = get_node_or_null("ArenaBackdrop") as ArenaBackdrop
 	return _backdrop
-
-
-func round_text() -> String:
-	return hud.round_text() if hud != null else ""
 
 
 ## Advance playback by the given wall-clock seconds.
@@ -298,6 +304,17 @@ func advance(seconds: float) -> void:
 		_cursor += 1
 	if _cursor >= _commands.size():
 		finished = true
+
+
+## The fixed-side Player/Enemy fixtures and the top log panel are legacy
+## slice-era presentation: the team path renders per-combatant sprites, its
+## own HUD rows, and routes logs to the hub's bottom strip, so the stale
+## nodes must not keep drawing full-HP bars over the arena (review fixes).
+func _hide_legacy_side_ui() -> void:
+	for legacy_name in ["Player", "PlayerHp", "Enemy", "EnemyHp", "LogPanel"]:
+		var legacy := get_node_or_null(legacy_name) as Node
+		if legacy != null:
+			legacy.visible = false
 
 
 ## Convenience wiring for the battle scene: look up the named view nodes,
@@ -314,19 +331,6 @@ func setup(player_frames: SpriteFrames, enemy_frames: SpriteFrames, config: Batt
 	register_sides_from_spawns(
 		player, get_node("PlayerHp") as Range, enemy, get_node("EnemyHp") as Range
 	)
-
-
-## Pixel-art presentation for one side: nearest filtering (Godot's default is
-## linear, which blurs small upscaled art into mush), the species' integer
-## scale, and the sprite raised so its feet sit on the shared ground line. Safe
-## to call any time after setup; nothing renders until advance().
-func dress(side: String, dir: String, scale: int) -> void:
-	var sprite := get_node(side) as AnimatedSprite2D
-	if sprite == null:
-		return
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2(scale, scale)
-	sprite.position.y = PetArt.ground_offset(dir, scale)
 
 
 func _apply(command) -> void:

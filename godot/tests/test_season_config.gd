@@ -130,3 +130,18 @@ func test_is_championship_round() -> void:
 	var cfg := SeasonConfig.from_dict({})
 	assert_false(cfg.is_championship_round(6))
 	assert_true(cfg.is_championship_round(7))
+
+
+func test_hardened_validation_rejects_unsound_configs() -> void:
+	# The sim and draft read config fields directly; unsound values must be
+	# rejected at parse time, not crash mid-season (review Medium).
+	# A zero start makes round-1 opponents divide by zero in the generator.
+	assert_null(SeasonConfig.from_dict({"stat_budget": {"start": 0.0}}))
+	# SeasonFlow only fields stablemates for 2-pet teams; a 3-pet round would
+	# fight 1v3 with no team multiplier.
+	assert_null(SeasonConfig.from_dict({"team_rounds": {"team_size": 3}}))
+	# The draft reads shape["rare_twist"] and amounts[i] directly; malformed
+	# shapes must be rejected at parse time.
+	assert_null(SeasonConfig.from_dict({"reward_shapes": [{"amounts": [2]}]}))
+	assert_null(SeasonConfig.from_dict({"reward_shapes": [{"amounts": [], "rare_twist": false}]}))
+	assert_null(SeasonConfig.from_dict({"reward_shapes": ["junk"]}))

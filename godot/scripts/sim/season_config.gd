@@ -58,7 +58,7 @@ static func _default_reward_shapes() -> Array:
 
 
 static func from_json_string(json_text: String) -> SeasonConfig:
-	var parsed = JSON.parse_string(json_text)
+	var parsed: Variant = JSON.parse_string(json_text)
 	if not parsed is Dictionary:
 		return null
 	return from_dict(parsed)
@@ -85,7 +85,7 @@ static func from_dict(dict: Dictionary) -> SeasonConfig:
 	cfg.stablemate_tier_offset = float(
 		stablemate.get("tier_offset", DEFAULT_STABLEMATE_TIER_OFFSET)
 	)
-	var custom_shapes = dict.get("reward_shapes", null)
+	var custom_shapes: Variant = dict.get("reward_shapes", null)
 	if custom_shapes is Array:
 		cfg.reward_shapes = custom_shapes.duplicate(true)
 	if not cfg._is_valid():
@@ -93,6 +93,9 @@ static func from_dict(dict: Dictionary) -> SeasonConfig:
 	return cfg
 
 
+## Every field the sim/draft read directly must be sane at parse time —
+## invalid documents parse to null silently (no push_error) so expected
+## validation failures keep the test runner's engine-error gate green.
 func _is_valid() -> bool:
 	return (
 		stocks >= 1
@@ -100,10 +103,35 @@ func _is_valid() -> bool:
 		and team_from_round >= 2
 		and team_from_round <= rounds
 		and team_size >= 1
+		and team_size <= 2
+		and budget_start > 0.0
 		and budget_end > budget_start
 		and budget_power > 0.0
 		and team_budget_multiplier > 0.0
+		and _shapes_valid()
 	)
+
+
+## Each reward shape must be a Dictionary with a non-empty "amounts" array
+## and a boolean "rare_twist" — the draft indexes both directly, so a
+## malformed shape would crash a won round mid-season. Validates the
+## configured shapes (which default to the FR6 trio).
+func _shapes_valid() -> bool:
+	if reward_shapes.is_empty():
+		return false
+	for shape in reward_shapes:
+		if not _shape_valid(shape):
+			return false
+	return true
+
+
+static func _shape_valid(shape: Variant) -> bool:
+	if not shape is Dictionary:
+		return false
+	var amounts: Variant = shape.get("amounts", null)
+	if not amounts is Array or (amounts as Array).is_empty():
+		return false
+	return shape.get("rare_twist", null) is bool
 
 
 func get_stocks() -> int:
@@ -119,7 +147,10 @@ func get_team_size_for_round(round_index: int) -> int:
 	return team_size if round_index >= team_from_round else 1
 
 
-## Ghost stat-budget growth factor: linear ramp from budget_start at round 1
+## Ghost stat-budget growth factor for `round_index`: rises from budget_start
+## at round 1 toward budget_end at the final round along the early-pressure
+## curve `start + (end - start) * pow(t, budget_power)` (power < 1 front-loads
+## pressure; power 1.0 restores the plain linear ramp).
 ## to budget_end at the final round (spec FR2).
 func get_budget_factor(round_index: int) -> float:
 	assert(round_index >= 1 and round_index <= rounds)

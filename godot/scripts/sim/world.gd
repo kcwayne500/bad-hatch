@@ -35,6 +35,7 @@ static func _place_team(
 	# the bird's-eye arena view. Deterministic — no RNG.
 	var depth_offset := -bounds.height * 0.1 if team == BattleEnums.Team.A else bounds.height * 0.1
 	for i in configs.size():
-		var y := spacing * float(i + 1) + depth_offset
+		# Clamped so a large roster can never spawn outside the bounds.
+		var y := clampf(spacing * float(i + 1) + depth_offset, 0.0, bounds.height)
 		placed.append(WorldPet.new(first_id + i, configs[i], team, Vector2(x, y)))
 	return placed

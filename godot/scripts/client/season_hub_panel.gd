@@ -45,18 +45,18 @@ var _reported := true
 
 
 ## Default starter stats (slice parity). Armor starts at 0.10 so the TANK
-## branch's +30% armor is a real stat move rather than 0.0 * 1.3.
+## branch's +30% armor is a real stat move rather than 0.0 * 1.3. Delegates
+## to PetStats.juvenile_defaults() so the sim-side CLI probe never drifts.
 static func default_base_stats() -> PetStats:
-	return PetStats.new(100.0, 10.0, 15, 1.0, 0.5, 0.1, 0.0)
+	return PetStats.juvenile_defaults()
 
 
 ## Arena name for a bracket stage: solo rounds play in the meadow, team rounds
-## in the hall (Phase 7 maps the parallax backdrops to this same split).
+## in the hall. Delegates to ArenaBackdrop so the stage split lives in one
+## table (review fix: three parallel round→arena mappings).
 static func arena_name_for_round(round_index: int) -> String:
-	var config := SeasonConfig.from_dict({})
-	if config.get_team_size_for_round(round_index) > 1:
-		return ARENA_HALL
-	return ARENA_MEADOW
+	var stage := ArenaBackdrop.stage_for_round(round_index)
+	return ArenaBackdrop.STAGE_NAMES[stage]
 
 
 func _ready() -> void:
@@ -132,7 +132,9 @@ func round_chip_count() -> int:
 ## Chip state for round i (0-based): "done", "current", or "future".
 func round_chip_state(index: int) -> String:
 	var round_number: int = index + 1
-	if flow != null and flow.season_over and flow.champion:
+	if flow == null:
+		return "future"
+	if flow.season_over and flow.champion:
 		return "done"
 	if round_number < flow.round_index:
 		return "done"
@@ -345,7 +347,7 @@ func _show_draft() -> void:
 		box.custom_minimum_size = Vector2(200, 0)
 		card.add_child(box)
 		var title := Label.new()
-		title.text = "Option %s" % ["A", "B", "C"][i]
+		title.text = "Option %s" % char(65 + i)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(title)
 		var desc := Label.new()

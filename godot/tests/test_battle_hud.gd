@@ -247,3 +247,15 @@ func test_the_battle_log_sits_in_a_framed_box_at_the_top() -> void:
 		battle.log_label.get_global_rect().position.y < 120.0,
 		"the framed log box belongs at the top, Digimon-style"
 	)
+
+
+func test_team_path_hides_the_legacy_side_ui() -> void:
+	# The fixed-side Player/Enemy fixtures and the top log panel are legacy
+	# slice-era presentation: the team path renders per-combatant sprites and
+	# must not leave stale full-HP bars or a frozen log panel drawing over the
+	# arena (review findings High-1/High-2).
+	var flow := _team_flow()
+	var battle := _setup_team_battle(flow.next_battle(), 5)
+	for legacy_name in ["Player", "PlayerHp", "Enemy", "EnemyHp", "LogPanel"]:
+		var legacy := battle.get_node(legacy_name) as Node
+		assert_false(legacy.visible, "%s must be hidden on the team path" % legacy_name)
