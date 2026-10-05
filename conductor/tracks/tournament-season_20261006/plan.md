@@ -100,7 +100,7 @@
 
 ## Phase 8: Final Verification & AC Sweep
 
-- [ ] Task: Full acceptance-criteria sweep
+- [x] Task: Full acceptance-criteria sweep `d526dd7`
   - Run every AC verification: byte-identical CLI reruns (AC1), stocks semantics (AC2), generator determinism/pacing (AC3), 2v2 attribution (AC4), no-overlap + replay stability (AC5), draft contract (AC6), SliceFlow gone + suite green (AC7), placeholder-free UI pass (AC8), both arenas visible (AC9), config-driven behavior (AC10), difficulty report archived (AC11).
   - Verify: `gd-tools test --coverage --min 80`, `gd-tools lint`, `gd-tools format --check` all clean; commit `test(season): acceptance criteria sweep and final gates`.
 - [ ] Task: Docs & polish notes
