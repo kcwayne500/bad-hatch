@@ -87,11 +87,11 @@
 
 ## Phase 7: Arena Backdrops
 
-- [ ] Task: Backyard Meadow parallax arena (FR7, AC9)
+- [x] Task: Backyard Meadow parallax arena (FR7, AC9) `5ef6aba`
   - RED: create `godot/tests/test_arena_backdrop.gd` — backdrop resource exposes layers (sky/far/mid/ground) per layer contract; meadow mapped to early rounds in `SeasonFlow`/client mapping.
   - GREEN: generate/assemble parallax art via ComfyUI pipeline (local, arenas-only per product.md; `$env:Path` + `comfy --json workflow run`); implement `godot/scripts/client/arena_backdrop.gd` with ParallaxBackground; wire into battle scene; clean horizontal battle-line floor alignment.
   - Verify: suite green; visual check via scene screenshot; commit `feat(art): backyard meadow parallax arena`.
-- [ ] Task: Tournament Hall arena + stage mapping (FR7, AC9)
+- [x] Task: Tournament Hall arena + stage mapping (FR7, AC9) `5ef6aba`
   - RED: extend backdrop tests — hall mapped to late/championship rounds; mapping deterministic from config/round.
   - GREEN: generate hall art; wire stage→arena mapping (rounds 1–4 meadow, 5–7 hall or per config).
   - Verify: suite green; visual check; commit `feat(art): tournament hall parallax arena and stage mapping`.
