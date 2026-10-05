@@ -42,7 +42,7 @@
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - Per workflow checkpoint protocol.
 
-## Phase 4: Sim Collision Separation
+## Phase 4: Sim Collision Separation [checkpoint: 4e55dfd]
 
 - [x] Task: Pet-vs-pet collision separation (FR4, AC5) `4e55dfd`
   - RED: create `godot/tests/test_collision_separation.gd` — two pets driven to the same point are deterministically separated (no overlap at any tick), separation respects arena bounds, replay determinism (identical MovedEvent streams for identical seeds), existing behaviors (chase/kite/timid retreat) unchanged; 2v2 surrounding behavior (both attackers can engage without stacking).
