@@ -28,6 +28,7 @@ var winner = null
 ## The per-combatant HUD (name + HP rows + round indicator); null for the
 ## legacy fixed-side path.
 var hud: BattleHud = null
+var _backdrop: ArenaBackdrop = null
 
 var _events: Array = []
 var _commands: Array = []
@@ -75,6 +76,9 @@ func setup_team(
 	log_label = get_node_or_null("Log") as Label
 	begin(config)
 	_bounds = config.bounds
+	var backdrop := arena_backdrop()
+	if backdrop != null:
+		backdrop.apply_stage(ArenaBackdrop.stage_for_round(round_index))
 	var frames_index := 0
 	var descriptors := []
 	for event in _events:
@@ -161,6 +165,14 @@ func combatant_positions() -> Array:
 
 
 ## Test/inspection surface: the round indicator text ("" when no HUD).
+## The painted parallax arena (spec FR7/AC9), or null when the battle scene
+## ships without one.
+func arena_backdrop() -> ArenaBackdrop:
+	if _backdrop == null:
+		_backdrop = get_node_or_null("ArenaBackdrop") as ArenaBackdrop
+	return _backdrop
+
+
 func round_text() -> String:
 	return hud.round_text() if hud != null else ""
 
