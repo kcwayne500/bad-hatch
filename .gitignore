@@ -49,3 +49,8 @@ tools/ppc/.inspect/
 # Dead ComfyUI creature art, kept on disk only (no backup exists yet).
 # Pending a real backup elsewhere before it is safe to delete.
 _attic/
+
+# Local Phase 1 exports and generated copies of notices
+/dist/
+/godot/licenses/
+/godot/.godot/export_credentials.cfg

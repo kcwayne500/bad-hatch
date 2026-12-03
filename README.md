@@ -1,4 +1,20 @@
-# Battle Pets
+# Bad Hatch
+
+*Bad eggs. Worse decisions.*
+
+Phase 1 preserves the playable Battle Pets tournament for evaluation. Start a season, name a hamster, feed and train it, then enter the first battle. A refresh or restart starts a fresh run.
+
+**[Play in your browser](https://kcwayne500.github.io/bad-hatch/)** · [Download native evaluation builds](https://github.com/kcwayne500/bad-hatch/releases/tag/phase-1)
+
+From a Linux x86_64 checkout, run `scripts/setup.sh`, then `scripts/test.sh`. Build the browser version with `scripts/build.sh web` and preview it with `python3 scripts/serve.py`. Full platform prerequisites and commands are in [deployment](docs/DEPLOYMENT.md).
+
+- [Architecture and reusable systems](docs/ARCHITECTURE.md)
+- [Upstream revision, restore instructions and test results](docs/UPSTREAM_BASELINE.md)
+- [Licenses and asset provenance](docs/LICENSE_AUDIT.md)
+- [Bad Hatch roadmap](docs/BAD_HATCH_ROADMAP.md)
+- [Contributor instructions](AGENTS.md)
+
+## Battle Pets upstream guide
 
 A premium PC autobattler — *Digimon World Championship meets Super Auto Pets* —
 built in **Godot 4.7.2 / GDScript**.

@@ -9,7 +9,7 @@ extends SceneTree
 
 signal test_call_completed
 
-const PROTOCOL_VERSION := 3
+const PROTOCOL_VERSION := 4
 const TEST_CONTEXT_SCRIPT = preload("res://addons/gd-tools-test/gd_tools_test_context.gd")
 const PARAMETER_NAMING = preload("res://addons/gd-tools-test/gd_tools_parameter_naming.gd")
 
@@ -35,6 +35,9 @@ var _coverage_omissions: Array = []
 var _log_path := ""
 var _current_windowed := false
 var _screenshot_path := ""
+# Logger trap armed around each test body so script runtime errors that
+# abort the body are attributed to the exact test that triggered them.
+var _script_error_trap: _GdToolsScriptErrorTrap = null
 
 
 func _init() -> void:
@@ -292,12 +295,17 @@ func _run_test(
 	var attempt := 1
 	var total_duration := 0.0
 	var final_result: Dictionary = {}
+	var first_failure_message := ""
 
 	while true:
 		var attempt_result: Dictionary = await _run_test_attempt(
-			suite_context, script, test_name, test_data
+			suite_context, script, test_name, test_data, suite_name
 		)
 		total_duration += float(attempt_result.get("duration_seconds", 0.0))
+		if attempt == 1:
+			var attempt_status := str(attempt_result.get("status", "error"))
+			if attempt_status == "failed" or attempt_status == "timeout":
+				first_failure_message = str(attempt_result.get("message", ""))
 		final_result = attempt_result
 		var status := str(final_result.get("status", "error"))
 		var retryable := status == "failed" or status == "timeout"
@@ -315,7 +323,8 @@ func _run_test(
 		final_result.get("diagnostics", {}),
 		attempt,
 		str(final_result.get("started_at", "")),
-		str(final_result.get("finished_at", ""))
+		str(final_result.get("finished_at", "")),
+		first_failure_message
 	)
 	_emit_event(
 		{
@@ -325,12 +334,17 @@ func _run_test(
 			"status": final_status,
 			"attempts": attempt,
 			"worker_slot": _worker_slot,
+			"first_failure_message": first_failure_message,
 		}
 	)
 
 
 func _run_test_attempt(
-	suite_context: GdToolsTest, script: GDScript, test_name: String, test_data: Dictionary
+	suite_context: GdToolsTest,
+	script: GDScript,
+	test_name: String,
+	test_data: Dictionary,
+	suite_name: String,
 ) -> Dictionary:
 	var test_context = _new_test_context(script, suite_context)
 	if test_context == null:
@@ -369,12 +383,21 @@ func _run_test_attempt(
 		await _await_test_call(test_context, "before_each")
 		timed_out = _test_timeout_reached
 
+	var script_errors: Array = []
 	if not timed_out:
 		if test_context.has_method(method_name):
 			test_context._gd_tools_case_index = int(test_data.get("parameters_index", 0))
+			test_context._gd_tools_snapshot_suite_name = suite_name
+			test_context._gd_tools_snapshot_test_name = test_name
+			if _script_error_trap == null:
+				_script_error_trap = _GdToolsScriptErrorTrap.new()
+			_script_error_trap.hits.clear()
+			OS.add_logger(_script_error_trap)
 			await _await_test_call(
 				test_context, method_name, test_data.get("parameters_values", [])
 			)
+			OS.remove_logger(_script_error_trap)
+			script_errors = _script_error_trap.hits.duplicate()
 			if _test_timeout_reached:
 				timed_out = true
 		else:
@@ -409,6 +432,17 @@ func _run_test_attempt(
 	var failures: Array[Dictionary] = test_context.get_failures()
 	var status := "failed" if not failures.is_empty() else "passed"
 	var message := _failure_message(failures)
+	if not script_errors.is_empty():
+		# A script runtime error aborts the test body mid-execution, so every
+		# later assertion silently never ran: neither "passed" nor "failed"
+		# can be trusted, and the verdict is reported as an infrastructure
+		# error like hook failures and timeouts.
+		status = "error"
+		message = _script_error_message(script_errors)
+		if not failures.is_empty():
+			message = "%s; assertion failures recorded before the abort: %s" % [
+				message, _failure_message(failures)
+			]
 	if status == "passed" and test_context.is_skipped():
 		# A skip is only reported when nothing actually failed, so a recorded
 		# failure always outranks it. Cleanup failures and timeouts still
@@ -431,6 +465,14 @@ func _run_test_attempt(
 		status = "timeout"
 		message = "Test timed out after %.3f seconds" % timeout_seconds
 	var diagnostics := {"failures": failures}
+	var snapshots_written: Array[String] = test_context._gd_tools_snapshots_written
+	if not snapshots_written.is_empty():
+		diagnostics["snapshots_written"] = snapshots_written
+	var snapshots_updated: Array[String] = test_context._gd_tools_snapshots_updated
+	if not snapshots_updated.is_empty():
+		diagnostics["snapshots_updated"] = snapshots_updated
+	if test_context._gd_tools_snapshots_matched > 0:
+		diagnostics["snapshots_matched"] = test_context._gd_tools_snapshots_matched
 	if _current_windowed and status in ["failed", "timeout", "error"]:
 		var screenshot_result := await _capture_failure_screenshot(test_context, test_name)
 		if not bool(screenshot_result.get("ok", false)):
@@ -721,7 +763,8 @@ func _record_test_result(
 	diagnostics: Dictionary,
 	attempts: int = 1,
 	started_at: String = "",
-	finished_at: String = ""
+	finished_at: String = "",
+	first_failure_message: String = ""
 ) -> void:
 	if status == "failed" or status == "timeout":
 		_run_status = "failed"
@@ -740,9 +783,20 @@ func _record_test_result(
 				"diagnostics": diagnostics,
 				"started_at": started_at,
 				"finished_at": finished_at,
+				"first_failure_message": first_failure_message,
 			}
 		)
 	)
+
+
+func _script_error_message(script_errors: Array) -> String:
+	var first: Dictionary = script_errors[0]
+	var message := "Script error aborted the test: %s (at %s:%d)" % [
+		str(first.get("code", "")), str(first.get("file", "")), int(first.get("line", 0))
+	]
+	if script_errors.size() > 1:
+		message += " (+%d more script error(s))" % (script_errors.size() - 1)
+	return message
 
 
 func _failure_message(failures: Array[Dictionary]) -> String:
@@ -936,3 +990,24 @@ func _write_result() -> void:
 	var rename_error := DirAccess.rename_absolute(temporary_path, result_path)
 	if rename_error != OK:
 		push_error("Unable to finalize native result: %s" % result_path)
+
+
+## Captures engine-reported script runtime errors while a single test body
+## runs. Godot 4.5+ delivers script errors to registered Loggers with
+## ERROR_TYPE_SCRIPT, so the runner can attribute body aborts to the exact
+## test that triggered them instead of relying on post-run log scanning.
+class _GdToolsScriptErrorTrap extends Logger:
+	var hits: Array = []
+
+	func _log_error(
+		function: String,
+		file: String,
+		line: int,
+		code: String,
+		rationale: String,
+		editor_notify: bool,
+		error_type: int,
+		script_backtraces: Array
+	) -> void:
+		if error_type == Logger.ERROR_TYPE_SCRIPT:
+			hits.append({"code": str(code), "file": str(file), "line": line})

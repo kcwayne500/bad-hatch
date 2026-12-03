@@ -22,6 +22,20 @@ var _gd_tools_signal_watchers: Dictionary = {}
 var _gd_tools_case_index := 0
 var _gd_tools_parameter_names: Array = []
 var _gd_tools_parameter_values: Array = []
+var _gd_tools_snapshot_suite_name := ""
+var _gd_tools_snapshot_test_name := ""
+var _gd_tools_snapshot_call_count := 0
+var _gd_tools_snapshots_written: Array[String] = []
+var _gd_tools_snapshots_updated: Array[String] = []
+var _gd_tools_snapshots_matched := 0
+
+const _GD_TOOLS_SNAPSHOT_SERIALIZER := preload(
+	"res://addons/gd-tools-test/gd_tools_snapshot_serializer.gd"
+)
+const _GD_TOOLS_SNAPSHOT_STORE := preload(
+	"res://addons/gd-tools-test/gd_tools_snapshot_store.gd"
+)
+const _GD_TOOLS_SNAPSHOT_DEFAULT_BASE := "res://.gd-tools/snapshots"
 
 
 func _gd_tools_record_failure(
@@ -550,6 +564,8 @@ func _gd_tools_stub_register(
 				"args": args.duplicate(),
 				"action": action,
 				"value": value,
+				# Sequence position for `return_seq` stubs; unused otherwise.
+				"position": 0,
 			}
 		)
 	)
@@ -575,6 +591,53 @@ static func _gd_tools_stub_specificity(pattern: Array, call_args: Array) -> int:
 		if element != call_args[index]:
 			return -1
 	return 1 if wildcard else 2
+
+
+static func _gd_tools_args_match(pattern: Array, call_args: Array) -> bool:
+	## Return whether an argument pattern matches a recorded call.
+	##
+	## Elements equal to the string "any" act as per-element wildcards,
+	## matching any value; every other element must compare equal. The
+	## pattern must have the same size as the recorded call. This helper
+	## is the single source of truth for argument matching, shared by
+	## stub dispatch and spy assertions.
+	return _gd_tools_stub_specificity(pattern, call_args) >= 0
+
+
+## Maximum number of recorded calls listed in spy assertion failure
+## diagnostics. Beyond this, a summary line reports the omitted calls so
+## failure output stays readable.
+const _GD_TOOLS_CALL_LISTING_LIMIT := 8
+
+
+func _gd_tools_calls_listing(method: String, calls: Array) -> String:
+	## Render a bounded, indexed listing of recorded calls for diagnostics.
+	var lines: Array[String] = ['Recorded calls for "%s":' % method]
+	var shown := mini(calls.size(), _GD_TOOLS_CALL_LISTING_LIMIT)
+	for index in range(shown):
+		lines.append("  call %d: %s" % [index, calls[index]])
+	if calls.size() > shown:
+		lines.append("  ... and %d more call(s)" % (calls.size() - shown))
+	return "\n".join(lines)
+
+
+func _gd_tools_args_diff(expected_args: Array, actual_args: Array) -> String:
+	## Render a per-argument expected-vs-actual diff for a failed match.
+	##
+	## Only concrete mismatched positions are listed; "any" wildcard
+	## positions never mismatch and are skipped.
+	var lines: Array[String] = []
+	var shared := mini(expected_args.size(), actual_args.size())
+	for index in range(shared):
+		var expected = expected_args[index]
+		if expected is String and str(expected) == "any":
+			continue
+		var actual = actual_args[index]
+		if expected != actual:
+			lines.append(
+				"  argument %d: expected %s, but was %s" % [index, expected, actual]
+			)
+	return "\n".join(lines)
 
 
 func _gd_tools_stub_find(double_id: int, method: String, call_args: Array) -> Dictionary:
@@ -637,6 +700,7 @@ func assert_not_called(target: Object, method: String, message: String = "") -> 
 					'Expected "%s" to have never been called, but it was called %d time(s).'
 					% [method, calls.size()]
 				)
+				+ "\n" + _gd_tools_calls_listing(method, calls)
 			),
 			calls.size(),
 			0
@@ -647,7 +711,8 @@ func assert_call_count(target: Object, method: String, count: int, message: Stri
 	## Assert that a double recorded exactly `count` calls to `method`.
 	if _gd_tools_assert_target_is_double(target, "assert_call_count"):
 		return
-	var actual := _gd_tools_double_calls(target, method).size()
+	var calls: Array = _gd_tools_double_calls(target, method)
+	var actual := calls.size()
 	if actual != count:
 		_gd_tools_record_failure(
 			"assert_call_count",
@@ -657,6 +722,7 @@ func assert_call_count(target: Object, method: String, count: int, message: Stri
 					'Expected "%s" to have been called %d time(s), but it was called %d time(s).'
 					% [method, count, actual]
 				)
+				+ "\n" + _gd_tools_calls_listing(method, calls)
 			),
 			actual,
 			count
@@ -669,7 +735,9 @@ func assert_call_arguments(
 	## Assert the arguments of one recorded call on a double.
 	##
 	## `call_index` selects the recorded call (0 is the first); -1, the
-	## default, selects the most recent call.
+	## default, selects the most recent call. Elements of `expected_args`
+	## equal to the string "any" act as per-element wildcards, matching
+	## any recorded value, mirroring `stub()` argument patterns.
 	if _gd_tools_assert_target_is_double(target, "assert_call_arguments"):
 		return
 	var calls: Array = _gd_tools_double_calls(target, method)
@@ -690,7 +758,7 @@ func assert_call_arguments(
 		)
 		return
 	var actual_args: Array = calls[call_index]
-	if actual_args != expected_args:
+	if not _gd_tools_args_match(expected_args, actual_args):
 		_gd_tools_record_failure(
 			"assert_call_arguments",
 			_gd_tools_detail(
@@ -699,10 +767,100 @@ func assert_call_arguments(
 					'Expected "%s" call %d arguments %s, but was %s.'
 					% [method, call_index, expected_args, actual_args]
 				)
+				+ "\n" + _gd_tools_args_diff(expected_args, actual_args)
 			),
 			actual_args,
 			expected_args
 		)
+
+
+func assert_property_is(
+	target: Object, property: String, expected: Variant, message: String = ""
+) -> void:
+	## Assert that `target` currently holds `expected` in `property`.
+	##
+	## Works on any Object, including doubles and real instances: the value
+	## is read via `get()` after the code under test ran. There is no
+	## property-access interception in GDScript (declared members bypass
+	## `_get`/`_set`), so this asserts values rather than access events.
+	if not property in target:
+		_gd_tools_record_failure(
+			"assert_property_is",
+			_gd_tools_detail(
+				message,
+				'Expected property "%s" to exist, but the object has no such property.'
+				% property
+			),
+			null,
+			expected
+		)
+		return
+	var actual: Variant = target.get(property)
+	if actual != expected:
+		_gd_tools_record_failure(
+			"assert_property_is",
+			_gd_tools_detail(
+				message,
+				'Expected property "%s" to be %s, but was %s.'
+				% [property, str(expected), str(actual)]
+			),
+			actual,
+			expected
+		)
+
+
+func assert_call_order(target: Object, methods: Array, message: String = "") -> void:
+	## Assert that a double's calls happened in the expected relative order.
+	##
+	## The check is subsequence-based: every listed method must appear in the
+	## recorder in the given order, while calls to methods that are not
+	## listed are ignored. Repeated methods are consumed first-match. On
+	## failure the message shows the actual recorded order (bounded).
+	if _gd_tools_assert_target_is_double(target, "assert_call_order"):
+		return
+	var mock: Object = target.get("__gd_tools")
+	var recorded: Array = []
+	for call in mock.get("calls"):
+		recorded.append(str(call.get("method", "")))
+	var expected: Array = []
+	for method in methods:
+		expected.append(str(method))
+	var cursor := 0
+	for check in expected:
+		var found := false
+		while cursor < recorded.size():
+			if recorded[cursor] == check:
+				found = true
+				cursor += 1
+				break
+			cursor += 1
+		if not found:
+			var detail: String
+			if not recorded.has(check):
+				detail = (
+					'Expected calls in order %s, but "%s" was never called; the actual order was %s.'
+					% [expected, check, _gd_tools_order_listing(recorded)]
+				)
+			else:
+				detail = (
+					"Expected calls in order %s, but the actual order was %s."
+					% [expected, _gd_tools_order_listing(recorded)]
+				)
+			_gd_tools_record_failure(
+				"assert_call_order", _gd_tools_detail(message, detail), expected, recorded
+			)
+			return
+
+
+func _gd_tools_order_listing(recorded: Array) -> String:
+	## Render the recorded method order for failure diagnostics, capped so
+	## long streams stay readable.
+	if recorded.size() <= _GD_TOOLS_CALL_LISTING_LIMIT:
+		return str(recorded)
+	var shown: Array = recorded.slice(0, _GD_TOOLS_CALL_LISTING_LIMIT)
+	return "%s ... and %d more call(s)" % [
+		str(shown), recorded.size() - _GD_TOOLS_CALL_LISTING_LIMIT
+	]
 
 
 func _gd_tools_assert_target_is_double(target: Object, assertion: String) -> bool:
@@ -1179,3 +1337,181 @@ func _gd_tools_disconnect_wait() -> void:
 		_gd_tools_wait_timer.timeout.disconnect(_gd_tools_wait_resolved.emit)
 	_gd_tools_wait_signal = null
 	_gd_tools_wait_timer = null
+
+
+## Assert that a value matches its stored snapshot, writing it on first run.
+##
+## The first run for a given snapshot name stores the canonical rendering of
+## [param value] and passes; later runs compare against the stored file and
+## fail with a line diff when the rendering drifts. I/O problems and
+## malformed snapshot files fail closed: they record a failure instead of
+## silently passing. Automatic names follow the ``<test>_<call_index>``
+## convention; pass [param name] to override it.
+func assert_snapshot(value, name: String = "") -> void:
+	var suite_name := _gd_tools_snapshot_suite_name
+	var test_name := _gd_tools_snapshot_test_name
+	if suite_name.is_empty() or test_name.is_empty():
+		_gd_tools_record_failure(
+			"assert_snapshot",
+			"Expected a snapshot context, but assert_snapshot requires the native runner.",
+			str(value),
+			""
+		)
+		return
+	var snapshot_name := name
+	if snapshot_name.is_empty():
+		_gd_tools_snapshot_call_count += 1
+		snapshot_name = "%s_%d" % [test_name, _gd_tools_snapshot_call_count]
+	if (
+		"/" in snapshot_name
+		or "\\" in snapshot_name
+		or snapshot_name == "."
+		or snapshot_name == ".."
+	):
+		_gd_tools_record_failure(
+			"assert_snapshot",
+			"Expected a snapshot name without path separators, but \"%s\" contains one." % snapshot_name,
+			snapshot_name,
+			""
+		)
+		return
+	var rendered := _GD_TOOLS_SNAPSHOT_SERIALIZER.render(value)
+	var existing := _GD_TOOLS_SNAPSHOT_STORE.read(
+		_gd_tools_snapshot_base_dir(), suite_name, test_name, snapshot_name
+	)
+	if bool(existing.get("ok", false)):
+		var stored := str(existing.get("value", ""))
+		if stored == rendered:
+			_gd_tools_snapshots_matched += 1
+			return
+		if _gd_tools_snapshot_update_mode():
+			if _gd_tools_rewrite_snapshot(
+				suite_name, test_name, snapshot_name, rendered
+			):
+				_gd_tools_snapshots_updated.append(
+					"%s/%s/%s" % [suite_name, test_name, snapshot_name]
+				)
+			return
+		_gd_tools_record_failure(
+			"assert_snapshot",
+			(
+				"Expected snapshot %s to match the stored snapshot, but the rendered output differs.\n%s\n"
+				+ "Run gd-tools test --snapshot-update to accept the new output."
+			)
+				% [snapshot_name, _gd_tools_snapshot_diff(stored, rendered)],
+			rendered,
+			stored,
+		)
+		return
+	var read_error := str(existing.get("error", "io"))
+	if read_error == "not_found":
+		pass
+	elif _gd_tools_snapshot_update_mode() and read_error == "malformed":
+		# A broken stored snapshot cannot be trusted as a baseline, so
+		# update mode replaces it the same way as a mismatch.
+		if _gd_tools_rewrite_snapshot(
+			suite_name, test_name, snapshot_name, rendered
+		):
+			_gd_tools_snapshots_updated.append(
+				"%s/%s/%s" % [suite_name, test_name, snapshot_name]
+			)
+		return
+	else:
+		_gd_tools_record_failure(
+			"assert_snapshot",
+			"Snapshot read failed: %s" % str(existing.get("message", "unknown error")),
+			rendered,
+			""
+		)
+		return
+	var write_result := _GD_TOOLS_SNAPSHOT_STORE.write(
+		_gd_tools_snapshot_base_dir(), suite_name, test_name, snapshot_name, rendered
+	)
+	if not bool(write_result.get("ok", false)):
+		_gd_tools_record_failure(
+			"assert_snapshot",
+			"Snapshot write failed: %s" % str(write_result.get("message", "unknown error")),
+			rendered,
+			""
+		)
+		return
+	_gd_tools_snapshots_written.append("%s/%s/%s" % [suite_name, test_name, snapshot_name])
+
+
+## Snapshots updated (rewritten) by this test attempt, as ``suite/test/name``.
+func get_snapshots_updated() -> Array[String]:
+	return _gd_tools_snapshots_updated.duplicate()
+
+
+func _gd_tools_snapshot_update_mode() -> bool:
+	return OS.get_environment("GD_TOOLS_SNAPSHOT_UPDATE") == "1"
+
+
+func _gd_tools_rewrite_snapshot(
+	suite_name: String, test_name: String, snapshot_name: String, rendered: String
+) -> bool:
+	var write_result := _GD_TOOLS_SNAPSHOT_STORE.write(
+		_gd_tools_snapshot_base_dir(), suite_name, test_name, snapshot_name, rendered
+	)
+	if bool(write_result.get("ok", false)):
+		return true
+	_gd_tools_record_failure(
+		"assert_snapshot",
+		"Snapshot write failed: %s" % str(write_result.get("message", "unknown error")),
+		rendered,
+		""
+	)
+	return false
+
+
+## Snapshots written by this test attempt, as ``suite/test/name`` paths.
+func get_snapshots_written() -> Array[String]:
+	return _gd_tools_snapshots_written.duplicate()
+
+
+func _gd_tools_snapshot_base_dir() -> String:
+	var base_dir := OS.get_environment("GD_TOOLS_SNAPSHOT_BASE")
+	if base_dir.is_empty():
+		return _GD_TOOLS_SNAPSHOT_DEFAULT_BASE
+	return base_dir
+
+
+## Render a unified-style line diff between stored and rendered snapshots.
+func _gd_tools_snapshot_diff(stored: String, rendered: String) -> String:
+	var old_lines := stored.split("\n")
+	var new_lines := rendered.split("\n")
+	var rows := old_lines.size()
+	var cols := new_lines.size()
+	var table: Array = []
+	for _row in range(rows + 1):
+		var line := []
+		line.resize(cols + 1)
+		line.fill(0)
+		table.append(line)
+	for i in range(rows - 1, -1, -1):
+		for j in range(cols - 1, -1, -1):
+			if old_lines[i] == new_lines[j]:
+				table[i][j] = int(table[i + 1][j + 1]) + 1
+			else:
+				table[i][j] = max(int(table[i + 1][j]), int(table[i][j + 1]))
+	var out: Array[String] = []
+	var i := 0
+	var j := 0
+	while i < rows and j < cols:
+		if old_lines[i] == new_lines[j]:
+			out.append("  " + str(old_lines[i]))
+			i += 1
+			j += 1
+		elif int(table[i + 1][j]) >= int(table[i][j + 1]):
+			out.append("+ " + str(new_lines[j]))
+			j += 1
+		else:
+			out.append("- " + str(old_lines[i]))
+			i += 1
+	while i < rows:
+		out.append("- " + str(old_lines[i]))
+		i += 1
+	while j < cols:
+		out.append("+ " + str(new_lines[j]))
+		j += 1
+	return "\n".join(PackedStringArray(out))
