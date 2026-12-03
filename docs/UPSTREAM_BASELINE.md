@@ -27,7 +27,7 @@ git worktree add --detach ../battle-pets-original upstream-baseline-2026-12-02
 | Battle and season CLIs | Sample melee-vs-ranged battle, seed 42, Team A won in 121 ticks. Season seed 20261006 won rounds 1 and 2 and ended in round 3 after spending both stocks. The CLI printed ObjectDB/resource retention diagnostics on shutdown. |
 | Browser gameplay | Chromium with WebGL 2 on the public HTTPS URL displayed the title and hub. Training raised attack from 10 to 15 in the local build. Feeding spent inventory. On the published game, nine actions evolved Rusty into a Brawler Hamster. The meadow fight rendered both creatures and ended in a three-option victory draft. Claiming a reward opened round 2. Refresh returned to the title. |
 | Linux | Exported an executable with an embedded pack, launched it under X11/Xvfb with Mesa software rendering and exercised the normal main scene. |
-| Android package | Debug APK with launcher entry, API 24 minimum, arm64-v8a and x86_64 libraries, embedded notices and verified APK Signature Schemes v2 and v3. |
+| Android package | Debug APK with launcher entry, API 24 minimum, arm64-v8a and x86_64 libraries, embedded notices and verified APK Signature Schemes v2 and v3. A fresh Android 30 x86_64 emulator reached ADB, but its package service did not become ready in 10 minutes of software CPU emulation. Gameplay on Android remains unverified. |
 | Web serving | Pages serves the HTML, JavaScript, Wasm, pack and license file with HTTP 200 and the expected content types. The release runs single-threaded. |
 
 ## Known limits
